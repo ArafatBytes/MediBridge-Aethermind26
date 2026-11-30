@@ -1,0 +1,341 @@
+/* Landing page look: soft studio light, editorial serif type, glass cards.
+   Colours stay theme-aware, so the landing page follows the six themes too. */
+
+.lp {
+  --lp-bg: #f2f4f3;
+  --lp-ink: #0d1c1c;
+  --lp-muted: #52625f;
+  --lp-faint: #5d6c69;
+  --lp-card: rgb(255 255 255 / 0.74);
+  --lp-card-solid: #ffffff;
+  --lp-line: rgb(13 28 28 / 0.08);
+  --lp-line-strong: rgb(13 28 28 / 0.14);
+  --lp-pill: #0d1c1c;
+  --lp-on-pill: #ffffff;
+  --lp-glow-1: #9be5d3;
+  --lp-glow-2: #fdd3a1;
+  --lp-glow-3: #d9d5fb;
+  --lp-ray: rgb(255 255 255 / 0.32);
+  --lp-shadow: 0 1px 1px rgb(13 28 28 / 0.04), 0 12px 32px -12px rgb(13 28 28 / 0.18);
+  --lp-shadow-lg: 0 2px 4px rgb(13 28 28 / 0.04), 0 40px 80px -24px rgb(11 70 70 / 0.32);
+  --lp-damp: calc(0.45 / var(--mb-text-scale, 1) + 0.55);
+
+  background: var(--lp-bg);
+  color: var(--lp-ink);
+  /* Decorative layers may poke past the edge; the page itself never scrolls sideways. */
+  overflow-x: clip;
+}
+
+[data-theme='dark'] .lp {
+  --lp-bg: #0a1414;
+  --lp-ink: #ecf3f1;
+  --lp-muted: #a7b7b4;
+  --lp-faint: #8a9c99;
+  --lp-card: rgb(22 36 36 / 0.72);
+  --lp-card-solid: #142222;
+  --lp-line: rgb(236 243 241 / 0.09);
+  --lp-line-strong: rgb(236 243 241 / 0.18);
+  --lp-pill: #ecf3f1;
+  --lp-on-pill: #0a1414;
+  --lp-glow-1: #0f5d55;
+  --lp-glow-2: #6b3d12;
+  --lp-glow-3: #2c2a5c;
+  --lp-ray: rgb(255 255 255 / 0.04);
+  --lp-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --lp-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 40px 80px -24px rgb(0 0 0 / 0.7);
+}
+
+[data-theme='contrast'] .lp {
+  --lp-bg: #ffffff;
+  --lp-ink: #000000;
+  --lp-muted: #1a1a1a;
+  --lp-faint: #333333;
+  --lp-card: #ffffff;
+  --lp-card-solid: #ffffff;
+  --lp-line: #000000;
+  --lp-line-strong: #000000;
+  --lp-pill: #000000;
+  --lp-glow-1: transparent;
+  --lp-glow-2: transparent;
+  --lp-glow-3: transparent;
+  --lp-ray: transparent;
+  --lp-shadow: none;
+  --lp-shadow-lg: none;
+}
+
+[data-theme='mono'] .lp {
+  --lp-glow-1: #d4d4d4;
+  --lp-glow-2: #e5e5e5;
+  --lp-glow-3: #cfcfcf;
+}
+
+/* ---------- Type ---------- */
+
+.lp-display {
+  font-family: var(--mb-font-serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lp-display:lang(en) {
+  letter-spacing: -0.022em;
+}
+
+/* Bangla needs room above and below the headstroke for vowel signs. */
+.lp-display:lang(bn) {
+  line-height: 1.3;
+}
+
+.lp-h1 {
+  font-size: calc(clamp(2.75rem, 1.7rem + 3.9vw, 5.1rem) * var(--lp-damp));
+}
+
+.lp-h1:lang(bn) {
+  font-size: calc(clamp(2.3rem, 1.4rem + 3.6vw, 4.5rem) * var(--lp-damp));
+}
+
+.lp-h2 {
+  font-size: calc(clamp(2.2rem, 1.5rem + 2.8vw, 4rem) * var(--lp-damp));
+}
+
+.lp-h2:lang(bn) {
+  font-size: calc(clamp(1.9rem, 1.35rem + 2.1vw, 3.2rem) * var(--lp-damp));
+}
+
+.lp-stat {
+  font-size: calc(clamp(2.6rem, 1.8rem + 2.6vw, 4.25rem) * var(--lp-damp));
+}
+
+.lp-italic {
+  font-style: italic;
+  background: linear-gradient(100deg, var(--mb-brand) 10%, #13968a 55%, var(--mb-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Italic glyphs lean out of their box; padding stops the gradient clipping them. */
+  padding-inline: 0.06em 0.12em;
+  margin-inline: -0.06em -0.12em;
+}
+
+.lp-italic-light,
+[data-theme='dark'] .lp-italic {
+  background-image: linear-gradient(100deg, #5eead4 10%, #2dd4bf 55%, #fbbf24 100%);
+}
+
+[data-theme='contrast'] .lp-italic,
+[data-theme='mono'] .lp-italic {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+.lp-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--lp-muted);
+}
+
+.lp-eyebrow:lang(en) {
+  letter-spacing: 0.14em;
+}
+
+.lp-eyebrow:lang(bn) {
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+/* ---------- Surfaces ---------- */
+
+.lp-glass {
+  background: var(--lp-card);
+  border: 1px solid var(--lp-line);
+  box-shadow: var(--lp-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+[data-theme='contrast'] .lp-glass {
+  border-width: 2px;
+}
+
+.lp-card {
+  background: var(--lp-card-solid);
+  border: 1px solid var(--lp-line);
+  box-shadow: var(--lp-shadow);
+}
+
+[data-theme='contrast'] .lp-card {
+  border-width: 2px;
+}
+
+/* Soft blurred colour fields behind the hero (the "studio light"). */
+.lp-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lp-aurora > span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.9;
+  animation: lp-drift 22s ease-in-out infinite alternate;
+}
+
+.lp-aurora > span:nth-child(1) {
+  width: 46rem;
+  height: 30rem;
+  left: -12rem;
+  top: 8rem;
+  background: var(--lp-glow-1);
+}
+
+.lp-aurora > span:nth-child(2) {
+  width: 40rem;
+  height: 28rem;
+  right: -10rem;
+  top: 16rem;
+  background: var(--lp-glow-2);
+  animation-delay: -7s;
+}
+
+.lp-aurora > span:nth-child(3) {
+  width: 36rem;
+  height: 24rem;
+  left: 30%;
+  top: -10rem;
+  background: var(--lp-glow-3);
+  animation-delay: -14s;
+}
+
+@keyframes lp-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4rem, -2rem, 0) scale(1.12);
+  }
+}
+
+/* Vertical light rays, faded top and bottom. */
+.lp-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 46px, var(--lp-ray) 46px 92px);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(70% 60% at 50% 45%, #000 20%, transparent 75%);
+}
+
+/* Film grain keeps big gradients from banding and adds a printed feel. */
+.lp-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme='dark'] .lp-grain {
+  mix-blend-mode: screen;
+  opacity: 0.08;
+}
+
+[data-theme='contrast'] .lp-grain,
+[data-theme='contrast'] .lp-rays {
+  display: none;
+}
+
+/* Fine dotted grid for section backdrops. */
+.lp-dots {
+  background-image: radial-gradient(circle at 1px 1px, var(--lp-line-strong) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* ---------- Marquee ---------- */
+
+.lp-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.lp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lp-marquee 48s linear infinite;
+}
+
+.lp-marquee:hover .lp-marquee-track,
+.lp-marquee:focus-within .lp-marquee-track,
+.lp-marquee[data-paused='true'] .lp-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes lp-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- Small motifs ---------- */
+
+/* Scanning beam over the prescription in "How it works". */
+.lp-scan-beam {
+  animation: lp-scan 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes lp-scan {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(calc(var(--lp-scan-h, 300px) - 100%));
+  }
+}
+
+.lp-pulse {
+  animation: lp-pulse 2s ease-out infinite;
+}
+
+@keyframes lp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--mb-danger) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.lp-march {
+  stroke-dasharray: 5 6;
+  animation: mb-march 1.1s linear infinite;
+}
+
+/* Under reduced motion every loop stops (the global rule shortens durations;
+   this also removes the loop so nothing flickers). */
+html[data-motion='reduce'] .lp-aurora > span,
+html[data-motion='reduce'] .lp-marquee-track,
+html[data-motion='reduce'] .lp-scan-beam,
+html[data-motion='reduce'] .lp-pulse,
+html[data-motion='reduce'] .lp-march {
+  animation: none !important;
+}
+
+html[data-motion='reduce'] .lp-marquee-track {
+  flex-wrap: wrap;
+  width: auto;
+  justify-content: center;
+}
+
+html[data-motion='reduce'] .lp-dup {
+  display: none;
+}

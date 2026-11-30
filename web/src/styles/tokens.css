@@ -86,8 +86,11 @@
   --mb-shadow-3: 0 24px 48px -16px rgb(11 79 79 / 0.28), 0 8px 16px -8px rgb(11 79 79 / 0.12);
 
   /* Type */
-  --mb-font-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
-  --mb-font-display: 'Anek Bangla Variable', 'Hind Siliguri', system-ui, sans-serif;
+  /* Latin glyphs come from the first font, Bangla glyphs fall through to the
+     Bangla font, so one stack serves both scripts. */
+  --mb-font-body: 'Geist Variable', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --mb-font-display: 'Geist Variable', 'Anek Bangla Variable', 'Hind Siliguri', system-ui, sans-serif;
+  --mb-font-serif: 'Instrument Serif', 'Tiro Bangla', Georgia, serif;
   --mb-font-dyslexic: 'OpenDyslexic', 'Hind Siliguri', sans-serif;
   --mb-text-scale: 1;
 }

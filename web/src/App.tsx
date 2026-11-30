@@ -29,7 +29,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        lazy: () => import('@/features/landing/LandingPlaceholder').then((m) => ({ Component: m.LandingPlaceholder })),
+        lazy: () => import('@/features/landing/LandingPage').then((m) => ({ Component: m.LandingPage })),
       },
       {
         path: 'design',

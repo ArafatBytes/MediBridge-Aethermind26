@@ -13,12 +13,13 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 ### Next up (in order)
 
-1. Screen 2 · Plain-Bangla explainer: read-along audio, picture schedule, questions for the doctor
-2. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
-3. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
-4. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
-5. Landing page; the simulated "paper → node" upload; the guided tour and persona switcher
-6. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
+1. **Waiting for team approval of the new landing page.** The in-app screens will then be restyled in the same visual language (serif headlines, soft light, glass cards, pill buttons) before any new screen is built
+2. Screen 2 · Plain-Bangla explainer: read-along audio, picture schedule, questions for the doctor
+3. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
+4. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
+5. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
+6. The simulated "paper → node" upload; the guided tour and persona switcher
+7. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
 
 ---
 
@@ -45,7 +46,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 | # | Step | Status | Notes |
 |---|---|---|---|
 | 1 | Core components | 🚧 | Done: Button, Card, Chip, record glyphs, theme picker, text-size slider, language switch, settings switches, app shell, sheet, toasts, skeletons, avatars. Still to build: the tick button and the audio player. |
-| 2 | Landing page | ⏳ | A temporary start page is in place, with a "Try the demo as Rima" button |
+| 2 | Landing page | ✅ | Redesigned: hero with a live product stage, feature marquee, five interactive "bridge" cards, an auto-playing "how it works", an accessibility playground, impact numbers and a closing call to action. Awaiting team sign-off |
 | 3 | Core flow and guided tour | 🚧 | Home (Today) is built. The four screens still to come show a temporary "on its way" page until they land. |
 | 4 | Screen 1 · Timeline | ✅ | TL-05–13, plus the record detail page with the original "scan" (TL-10, TL-11) |
 | 5 | Screen 2 · Explainer | ⏳ | EX-01–06 |
@@ -91,6 +92,23 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 - Focus Mode hides everything except the current screen and shows a "Turn off Focus Mode" button (AX-10).
 - The Accessibility quick panel (AX-18) opens as a sheet from every screen, with text size, theme, Simple Mode, dyslexia text, Focus Mode, animation and language.
 
+**Landing page (`/`)**
+- Visual language: editorial serif headlines (Instrument Serif for English, Tiro Bangla for Bangla), Geist for body text, soft studio-light gradients with faint light rays and film grain, glass cards and dark pill buttons with an arrow in a circle.
+- **Navigation:** a floating pill bar that turns to glass on scroll, with a sliding highlight on the section you are reading, a language toggle and "Try the demo". Phones get a full menu sheet.
+- **Hero:** the headline reveals word by word. Below it, a product stage: Rima's phone showing the Home screen, surrounded by floating cards (Abba's timeline, a dose-taken notification, the HbA1c result in plain words, a B+ blood request) and Doel. The cards drift with the mouse in layers, and the stage straightens as it scrolls into view.
+- **Feature marquee:** a dark strip of twelve features that pauses on hover.
+- **Three bridges:** five live cards using the real mock data and rules.
+  - Abba's timeline: pick a record (by mouse or arrow keys) to light its chain.
+  - A "Report says / MediBridge says" toggle.
+  - A picture schedule with "Mark night dose taken", which moves the weekly ring from 12/14 to 13/14.
+  - The family circle.
+  - A blood-group picker that re-ranks donors with the real 120-day rule.
+- **How it works:** three steps that advance every six seconds, with a pause button; it also pauses on hover and stops under reduced motion. The steps show the prescription being scanned, the five medicines decoded, and the new record landing on the timeline with the family notified. The page says plainly that reading is simulated.
+- **Accessibility playground:** try all six themes, text size up to 200% and dyslexia-friendly text on a live medicine card, then apply them to the whole app in one tap.
+- **Why it matters:** four counting figures from the proposal's §2, with their source and the SDG 3 tag.
+- **Closing call to action and footer:** "Spend a day with Rima's family", the demo and design-system links, a note that the family is invented, and a link to the source code.
+- Every animation respects reduced motion, and decorative mock-ups are hidden from screen readers behind one plain description.
+
 **Home (Today), Rima's view**
 - A greeting with today's date in Bangla.
 - A missed-dose alert for Abba's dose last night (FC-03), with "Call Abba" (simulated with a toast) and "See details".
@@ -120,9 +138,9 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 **Quality checks passing on this commit**
 - TypeScript strict mode: no errors
 - ESLint, including `jsx-a11y` and the React hooks rules: no errors
-- axe-core (WCAG 2.2 AA tags) on `/`, `/design`, `/home`, `/timeline` and `/records/…`, including the open sheets, across all six themes in both languages: **0 violations**. One near-miss fixed: amber text on the light amber background measured 4.49:1, so the token was darkened to `#A14A07`, about 5.4:1.
+- axe-core (WCAG 2.2 AA tags) on the new landing page: desktop and phone, both languages, all six themes, 200% text, reduced motion and the open phone menu, **0 violations**. Also on `/design`, `/home`, `/timeline` and `/records/…`, including the open sheets, across all six themes in both languages: **0 violations**. One near-miss fixed: amber text on the light amber background measured 4.49:1, so the token was darkened to `#A14A07`, about 5.4:1.
 - Reflow at 200% text on 320px and 360px phones: **no horizontal scrolling**. Tab labels and large headings grow a little less than body text, so they still fit.
-- Production build: the main script is about 143 KB gzipped, and each page loads as a separate chunk
+- Production build: the shared script is about 149 KB gzipped; each page loads as its own chunk (the landing page is about 32 KB gzipped)
 
 ---
 
@@ -130,6 +148,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | Date | Change |
 |---|---|
+| 30 Nov 2026 | Landing page redesigned after team feedback (Phase 1, step 2), and new fonts across the app: Geist (body text), Instrument Serif and Tiro Bangla (display headings) |
 | 30 Nov 2026 | Screen 1: the health timeline (desktop Figure 1 with story mode, phone spine, list view, filters, person switcher, HbA1c trend) and the record detail page (sample scans, registry chips, picture schedule, lab flags with "Why?", linked records) |
 | 30 Nov 2026 | App shell (top bar, bottom tabs, desktop side rail, skip link, Focus Mode exit), the Accessibility quick panel, the Home (Today) screen, the "Why am I seeing this?" sheet, and sheet, toast, skeleton and avatar components |
 | 30 Nov 2026 | Doel character with five poses (added to `/design`); the invented family's mock data; the `DataSource` interface with TanStack Query hooks; and the donor matching rules (compatibility, a 120-day gap, ranking) |

@@ -59,6 +59,7 @@
 
   --font-sans: var(--mb-font-body);
   --font-display: var(--mb-font-display);
+  --font-serif: var(--mb-font-serif);
 
   --radius-sm: var(--mb-radius-sm);
   --radius-md: var(--mb-radius);

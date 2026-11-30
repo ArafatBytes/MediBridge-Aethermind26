@@ -8,6 +8,12 @@ import '@fontsource/hind-siliguri/600.css'
 import '@fontsource/hind-siliguri/700.css'
 import '@fontsource-variable/anek-bangla/index.css'
 import '@fontsource/opendyslexic/400.css'
+import '@fontsource-variable/geist/wght.css'
+// Editorial headings: Instrument Serif for Latin, Tiro Bangla (Bengali subset only) for Bangla.
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource/tiro-bangla/bengali-400.css'
+import '@fontsource/tiro-bangla/bengali-400-italic.css'
 
 import './styles/index.css'
 import './i18n'

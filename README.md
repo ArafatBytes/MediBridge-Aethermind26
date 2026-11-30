@@ -94,7 +94,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | d3-scale, d3-time, d3-shape | ISC | Timeline and chart geometry |
 | Lucide | ISC | Icons |
 | clsx and tailwind-merge | MIT | Combining class names |
-| Hind Siliguri, Anek Bangla and OpenDyslexic fonts (via Fontsource) | SIL Open Font License | Bangla and Latin text; the dyslexia-friendly option |
+| Geist, Instrument Serif, Tiro Bangla, Hind Siliguri, Anek Bangla and OpenDyslexic fonts (via Fontsource) | SIL Open Font License | Body text, editorial headings in English and Bangla, and the dyslexia-friendly option |
 | ESLint, typescript-eslint, eslint-plugin-jsx-a11y, eslint-plugin-react-hooks | MIT | Code and accessibility linting |
 | Playwright and axe-core | Apache-2.0 / MPL-2.0 | Screenshots and automated accessibility checks during development |
 
