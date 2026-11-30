@@ -100,7 +100,7 @@ function LabRow({ value, onWhy }: { value: LabValue; onWhy: () => void }) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="font-semibold">{L(value.label)}</p>
         <p className="tabular lp-display text-[1.9rem] leading-none">
-          {formatNumber(value.value, lang)}
+          {formatNumber(value.value, lang, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}
           <span className="text-sm font-normal text-muted" lang="en">
             {' '}
             {value.unit}

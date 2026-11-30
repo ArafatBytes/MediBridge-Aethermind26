@@ -4,7 +4,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | | |
 |---|---|
-| **Last updated** | Mon 30 Nov 2026 |
+| **Last updated** | Tue 1 Dec 2026 |
 | **Current phase** | Phase 1: Round 1 mock-up, deck and video (due **Sat 5 Dec**) |
 | **Live mock-up** | Not deployed yet (connect the repo to Vercel or Netlify with root directory `web`) |
 | **Code rule in force** | Frontend mock-up and docs only until 11 Dec, 12:00 PM ([plan §1](IMPLEMENTATION_PLAN.md#1-rules-and-dates-that-shape-the-plan)) |
@@ -13,12 +13,11 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 ### Next up (in order)
 
-1. Screen 2 · Plain-Bangla explainer: read-along audio, picture schedule, questions for the doctor
-2. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
-3. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
-4. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
-5. The simulated "paper → node" upload; the guided tour and persona switcher
-6. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
+1. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
+2. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
+3. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
+4. The simulated "paper → node" upload; the guided tour and persona switcher
+5. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
 
 ---
 
@@ -44,11 +43,11 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | # | Step | Status | Notes |
 |---|---|---|---|
-| 1 | Core components | 🚧 | Done: Button, Card, Chip, record glyphs, theme picker, text-size slider, language switch, settings switches, app shell, sheet, toasts, skeletons, avatars. Still to build: the tick button and the audio player. |
+| 1 | Core components | 🚧 | Done: Button, Card, Chip, record glyphs, theme picker, text-size slider, language switch, settings switches, app shell, sheet, toasts, skeletons, avatars. Still to build: the tick button. The read-along player is done (Screen 2). |
 | 2 | Landing page | ✅ | Redesigned: hero with a live product stage, feature marquee, five interactive "bridge" cards, an auto-playing "how it works", an accessibility playground, impact numbers and a closing call to action. Approved by the team on 30 Nov; its look is now the app-wide design language |
 | 3 | Core flow and guided tour | 🚧 | Home (Today) is built. The four screens still to come show a temporary "on its way" page until they land. |
 | 4 | Screen 1 · Timeline | ✅ | TL-05–13, plus the record detail page with the original "scan" (TL-10, TL-11) |
-| 5 | Screen 2 · Explainer | ⏳ | EX-01–06 |
+| 5 | Screen 2 · Explainer | ✅ | EX-01–06 at `/records/:id/explain`, for every prescription and lab report. Recorded human voice clips still to come from the team |
 | 6 | Screen 3 · Family dashboard | ⏳ | FC-01–07, HR-07 |
 | 7 | Screen 4 · Blood request | ⏳ | BB-03–11 |
 | 8 | Screen 5 · Accessibility panel | 🚧 | The controls exist and already work (themes, text size, Simple Mode, dyslexia, motion). The panel screen itself is still to build. |
@@ -141,7 +140,25 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 - Medicines: the brand as printed (Seclo 20), then its generic name and strength (Omeprazole 20 mg), with a "Registry verified" chip that stamps in (TL-11). Each also shows what it is for in plain words, a picture schedule (sun, midday sun, moon and tablet count, EX-03) and before or after food.
 - Lab results show "High" or "Normal" with an icon and words. "Why?" opens the measured value, the reference rule, what it means and the rule's source (SUP-06).
 - Also shown: the verified blood group, hospital stays, vaccines, and linked records in both directions.
-- Actions: "Explain in plain Bangla" (leads to Screen 2, coming next) and "Turn on reminders" (a toast with the real dose times taken from the prescription).
+- Actions: "Explain in plain Bangla" (opens Screen 2) and "Turn on reminders" (a toast with the real dose times taken from the prescription).
+
+**Screen 2 · Plain-language explainer (`/records/:id/explain`)**
+- Works for every prescription and lab report. The text is built from the record's structured facts, so nothing in it is made up:
+  - who wrote the prescription and when, and what it is for
+  - the blood test that led to it, with its out-of-range values
+  - each brand turned into its generic name and strength, its purpose, and "1 in the morning and 1 at night, after food" (EX-01)
+  - each lab value with its range, its meaning and whether it is above, below or within the range
+- **Facts first (EX-05):**
+  - Every sentence carries small numbered links to the facts it comes from: the record, the diagnosis, each medicine, each lab value, the linked record and the safety rules.
+  - A "Written only from these facts" card lists all of them, and says that in the build the language model must cite a fact or say nothing.
+- **Read-along with Doel (EX-02, EX-06):**
+  - A dark player card. Doel speaks while the text plays; the current sentence shows large in the card and is highlighted in the text.
+  - There is a progress bar with one segment per sentence; previous, next and start-again buttons; a Slower or Normal speed; and an option to scroll along with the reading.
+  - It uses the device's own voice through the browser's built-in speech feature, and names that voice. It also says plainly that device voices can sound robotic or carry an Indian accent.
+  - With no voice for the language, Doel highlights each sentence at a reading pace instead.
+- **Picture schedule (EX-03):** every medicine card has the sun, midday sun and moon tiles with tablet counts and a food chip. A sticky "day at a glance" card groups the medicines by morning, midday and night; for lab reports it is a "results at a glance" card instead.
+- **Questions for the doctor (EX-04):** the questions come from rules, for example a low-sugar question when gliclazide is prescribed, or a goal question when HbA1c is high. You tick which ones to ask, and "Send to the family" is simulated.
+- **Safety:** a "not medical advice" note, and safety lines such as "never stop a medicine without asking the doctor", each citing its starter rule.
 
 **For the team to double-check before the demo:** the five brand → generic mappings against the DGDA registry, the lab reference ranges, the EPI schedule, and the 120-day gap between donations. All of these are marked as starter rules for the physician adviser.
 
@@ -158,6 +175,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | Date | Change |
 |---|---|
+| 1 Dec 2026 | Screen 2: the plain-language explainer, with fact-cited sentences, the read-along player with Doel, picture schedules, questions for the doctor and the facts list. Lab values now keep their decimal (creatinine 1.0) |
 | 30 Nov 2026 | Timeline, trend card and record detail restyled in the approved look |
 | 30 Nov 2026 | The approved landing look made app-wide: global look tokens, pill buttons, softer cards, floating sheets, a glass shell (top bar, phone dock, desktop rail) and a restyled Home screen |
 | 30 Nov 2026 | Landing page redesigned after team feedback (Phase 1, step 2), and new fonts across the app: Geist (body text), Instrument Serif and Tiro Bangla (display headings) |

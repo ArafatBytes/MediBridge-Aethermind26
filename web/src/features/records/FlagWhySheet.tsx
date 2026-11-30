@@ -25,7 +25,7 @@ export function FlagWhySheet({ value, onClose }: { value: LabValue | null; onClo
               <div className="bg-surface-2 p-4">
                 <p className="text-sm font-semibold text-muted">{t('flagWhy.value')}</p>
                 <p className="mt-0.5 text-2xl font-bold">
-                  {L(value.label)} {formatNumber(value.value, lang)}
+                  {L(value.label)} {formatNumber(value.value, lang, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}
                   <span className="text-base font-semibold text-muted" lang="en">
                     {' '}
                     {value.unit}
