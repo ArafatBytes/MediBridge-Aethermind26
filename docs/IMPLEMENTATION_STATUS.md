@@ -13,7 +13,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 ### Next up (in order)
 
-1. **Waiting for team approval of the new landing page.** The in-app screens will then be restyled in the same visual language (serif headlines, soft light, glass cards, pill buttons) before any new screen is built
+1. Restyle the in-app screens in the approved landing-page look: shell and Home ✅; Timeline and record detail next
 2. Screen 2 · Plain-Bangla explainer: read-along audio, picture schedule, questions for the doctor
 3. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
 4. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
@@ -46,7 +46,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 | # | Step | Status | Notes |
 |---|---|---|---|
 | 1 | Core components | 🚧 | Done: Button, Card, Chip, record glyphs, theme picker, text-size slider, language switch, settings switches, app shell, sheet, toasts, skeletons, avatars. Still to build: the tick button and the audio player. |
-| 2 | Landing page | ✅ | Redesigned: hero with a live product stage, feature marquee, five interactive "bridge" cards, an auto-playing "how it works", an accessibility playground, impact numbers and a closing call to action. Awaiting team sign-off |
+| 2 | Landing page | ✅ | Redesigned: hero with a live product stage, feature marquee, five interactive "bridge" cards, an auto-playing "how it works", an accessibility playground, impact numbers and a closing call to action. Approved by the team on 30 Nov; its look is now the app-wide design language |
 | 3 | Core flow and guided tour | 🚧 | Home (Today) is built. The four screens still to come show a temporary "on its way" page until they land. |
 | 4 | Screen 1 · Timeline | ✅ | TL-05–13, plus the record detail page with the original "scan" (TL-10, TL-11) |
 | 5 | Screen 2 · Explainer | ⏳ | EX-01–06 |
@@ -109,8 +109,13 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 - **Closing call to action and footer:** "Spend a day with Rima's family", the demo and design-system links, a note that the family is invented, and a link to the source code.
 - Every animation respects reduced motion, and decorative mock-ups are hidden from screen readers behind one plain description.
 
+**App-wide look (approved 30 Nov)**
+- The landing page's style is now the app's design language. It lives in `web/src/styles/look.css` as theme tokens, so all six themes keep working.
+- Buttons are pills. The main button is a dark ink pill. Cards have 24px corners, soft neutral shadows and hairline borders. Sheets float as rounded panels, with serif titles.
+- The shell has a frosted-glass top bar, a floating glass dock with a sliding highlight on phones, and a glass side rail with a dark "Add a record" pill on desktop. A soft studio light sits behind every screen.
+
 **Home (Today), Rima's view**
-- A greeting with today's date in Bangla.
+- A serif greeting with Rima's name in the gradient italic, and today's date in Bangla.
 - A missed-dose alert for Abba's dose last night (FC-03), with "Call Abba" (simulated with a toast) and "See details".
 - Abba's card: today's morning and night doses, each status shown with an icon and words (MED-04), and a weekly adherence ring at 12 of 14 (MED-05).
 - Ayra's next vaccine, MR dose 2, due in 10 days (VX-01).
@@ -148,6 +153,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | Date | Change |
 |---|---|
+| 30 Nov 2026 | The approved landing look made app-wide: global look tokens, pill buttons, softer cards, floating sheets, a glass shell (top bar, phone dock, desktop rail) and a restyled Home screen |
 | 30 Nov 2026 | Landing page redesigned after team feedback (Phase 1, step 2), and new fonts across the app: Geist (body text), Instrument Serif and Tiro Bangla (display headings) |
 | 30 Nov 2026 | Screen 1: the health timeline (desktop Figure 1 with story mode, phone spine, list view, filters, person switcher, HbA1c trend) and the record detail page (sample scans, registry chips, picture schedule, lab flags with "Why?", linked records) |
 | 30 Nov 2026 | App shell (top bar, bottom tabs, desktop side rail, skip link, Focus Mode exit), the Accessibility quick panel, the Home (Today) screen, the "Why am I seeing this?" sheet, and sheet, toast, skeleton and avatar components |

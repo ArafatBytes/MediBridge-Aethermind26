@@ -1,13 +1,19 @@
-/* Landing page look: soft studio light, editorial serif type, glass cards.
-   Colours stay theme-aware, so the landing page follows the six themes too. */
+/* The MediBridge look (approved on the landing page, used app-wide): soft
+   studio light, editorial serif type, glass cards and dark pill buttons.
+   The --lp-* values are theme tokens like --mb-*, so nested theme previews
+   stay accurate. `.lp` paints a page in this look. */
 
-.lp {
+:root,
+[data-theme='default'],
+[data-theme='cvd-rg'],
+[data-theme='cvd-by'],
+[data-theme='mono'] {
   --lp-bg: #f2f4f3;
   --lp-ink: #0d1c1c;
   --lp-muted: #52625f;
   --lp-faint: #5d6c69;
   --lp-card: rgb(255 255 255 / 0.74);
-  --lp-card-solid: #ffffff;
+  --lp-card-solid: var(--mb-surface);
   --lp-line: rgb(13 28 28 / 0.08);
   --lp-line-strong: rgb(13 28 28 / 0.14);
   --lp-pill: #0d1c1c;
@@ -19,20 +25,21 @@
   --lp-shadow: 0 1px 1px rgb(13 28 28 / 0.04), 0 12px 32px -12px rgb(13 28 28 / 0.18);
   --lp-shadow-lg: 0 2px 4px rgb(13 28 28 / 0.04), 0 40px 80px -24px rgb(11 70 70 / 0.32);
   --lp-damp: calc(0.45 / var(--mb-text-scale, 1) + 0.55);
+}
 
+.lp {
   background: var(--lp-bg);
   color: var(--lp-ink);
   /* Decorative layers may poke past the edge; the page itself never scrolls sideways. */
   overflow-x: clip;
 }
 
-[data-theme='dark'] .lp {
+[data-theme='dark'] {
   --lp-bg: #0a1414;
   --lp-ink: #ecf3f1;
   --lp-muted: #a7b7b4;
   --lp-faint: #8a9c99;
   --lp-card: rgb(22 36 36 / 0.72);
-  --lp-card-solid: #142222;
   --lp-line: rgb(236 243 241 / 0.09);
   --lp-line-strong: rgb(236 243 241 / 0.18);
   --lp-pill: #ecf3f1;
@@ -45,13 +52,13 @@
   --lp-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 40px 80px -24px rgb(0 0 0 / 0.7);
 }
 
-[data-theme='contrast'] .lp {
+[data-theme='contrast'] {
   --lp-bg: #ffffff;
   --lp-ink: #000000;
   --lp-muted: #1a1a1a;
   --lp-faint: #333333;
   --lp-card: #ffffff;
-  --lp-card-solid: #ffffff;
+  --lp-card-solid: var(--mb-surface);
   --lp-line: #000000;
   --lp-line-strong: #000000;
   --lp-pill: #000000;
@@ -63,7 +70,7 @@
   --lp-shadow-lg: none;
 }
 
-[data-theme='mono'] .lp {
+[data-theme='mono'] {
   --lp-glow-1: #d4d4d4;
   --lp-glow-2: #e5e5e5;
   --lp-glow-3: #cfcfcf;
@@ -338,4 +345,35 @@ html[data-motion='reduce'] .lp-marquee-track {
 
 html[data-motion='reduce'] .lp-dup {
   display: none;
+}
+
+/* In-app page titles: the landing serif at a working size. */
+.lp-title {
+  font-size: calc(clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem) * var(--lp-damp));
+}
+
+.lp-title:lang(bn) {
+  font-size: calc(clamp(1.8rem, 1.35rem + 1.7vw, 2.75rem) * var(--lp-damp));
+}
+
+/* The app's soft studio light: fixed behind every in-app screen, dimmer than the landing hero. */
+.lp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+[data-theme='dark'] .lp-backdrop {
+  opacity: 0.35;
+}
+
+/* Section titles inside the app. */
+.lp-h3 {
+  font-size: calc(clamp(1.65rem, 1.35rem + 0.9vw, 2.1rem) * var(--lp-damp));
+}
+
+.lp-h3:lang(bn) {
+  font-size: calc(clamp(1.45rem, 1.25rem + 0.6vw, 1.75rem) * var(--lp-damp));
 }

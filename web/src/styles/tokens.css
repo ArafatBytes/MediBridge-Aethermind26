@@ -21,13 +21,13 @@
   color-scheme: light;
 
   /* Surfaces and text */
-  --mb-bg: #f5faf9;
+  --mb-bg: #f2f4f3;
   --mb-surface: #ffffff;
-  --mb-surface-2: #eef6f4;
-  --mb-line: #c7dedb;
-  --mb-line-soft: #e1eeec;
-  --mb-ink: #1c2430;
-  --mb-muted: #475569;
+  --mb-surface-2: #f0f4f3;
+  --mb-line: #d3dddb;
+  --mb-line-soft: #e6ecea;
+  --mb-ink: #0d1c1c;
+  --mb-muted: #4f5f5c;
 
   /* Brand (teal) */
   --mb-brand: #0b5e5e;
@@ -76,14 +76,14 @@
   --mb-doel-accent: #f59e0b;
 
   /* Shape and depth */
-  --mb-radius-sm: 0.5rem;
-  --mb-radius: 0.875rem;
-  --mb-radius-lg: 1.25rem;
-  --mb-radius-xl: 1.75rem;
+  --mb-radius-sm: 0.625rem;
+  --mb-radius: 1rem;
+  --mb-radius-lg: 1.5rem;
+  --mb-radius-xl: 2rem;
   --mb-border-w: 1px;
-  --mb-shadow-1: 0 1px 2px rgb(11 79 79 / 0.06), 0 1px 3px rgb(11 79 79 / 0.08);
-  --mb-shadow-2: 0 6px 16px -4px rgb(11 79 79 / 0.14), 0 2px 6px -2px rgb(11 79 79 / 0.08);
-  --mb-shadow-3: 0 24px 48px -16px rgb(11 79 79 / 0.28), 0 8px 16px -8px rgb(11 79 79 / 0.12);
+  --mb-shadow-1: 0 1px 1px rgb(13 28 28 / 0.03), 0 6px 18px -10px rgb(13 28 28 / 0.14);
+  --mb-shadow-2: 0 1px 1px rgb(13 28 28 / 0.04), 0 12px 32px -12px rgb(13 28 28 / 0.18);
+  --mb-shadow-3: 0 2px 4px rgb(13 28 28 / 0.04), 0 40px 80px -24px rgb(11 70 70 / 0.32);
 
   /* Type */
   /* Latin glyphs come from the first font, Bangla glyphs fall through to the
@@ -97,9 +97,9 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --mb-bg: #0a1517;
-  --mb-surface: #0f1e21;
-  --mb-surface-2: #142a2e;
+  --mb-bg: #0a1414;
+  --mb-surface: #122020;
+  --mb-surface-2: #172a2a;
   --mb-line: #24403f;
   --mb-line-soft: #1a3134;
   --mb-ink: #e6efef;

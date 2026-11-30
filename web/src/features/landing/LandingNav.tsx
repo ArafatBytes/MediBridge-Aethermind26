@@ -40,10 +40,10 @@ function useActiveSection() {
   return active
 }
 
-function Wordmark() {
+export function Wordmark({ to = '/', className }: { to?: string; className?: string }) {
   const lang = useLang()
   return (
-    <Link to="/" className="flex min-w-0 items-center gap-2.5 rounded-full" aria-label="MediBridge, মেডিব্রিজ">
+    <Link to={to} className={cn('flex min-w-0 items-center gap-2.5 rounded-full', className)} aria-label="MediBridge, মেডিব্রিজ">
       <DoelMark size={34} className="shrink-0 rounded-[10px]" />
       <span className="flex min-w-0 flex-col leading-none">
         <span className="truncate text-[1.08rem] font-semibold tracking-[-0.01em]" lang="en">

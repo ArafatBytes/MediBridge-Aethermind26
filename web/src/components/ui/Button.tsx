@@ -2,7 +2,7 @@ import { Slot } from 'radix-ui'
 import type { ComponentPropsWithoutRef } from 'react'
 import { cn } from '@/lib/cn'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'accent' | 'danger'
+type Variant = 'primary' | 'brand' | 'secondary' | 'ghost' | 'accent' | 'danger'
 type Size = 'sm' | 'md' | 'lg'
 
 // Labels may wrap and buttons grow taller, so nothing overflows at 200% text
@@ -13,9 +13,13 @@ const base =
   'active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand text-on-brand shadow-1 hover:bg-brand-hover hover:shadow-2',
-  secondary: 'border-theme border-line bg-surface text-brand-strong hover:border-brand hover:bg-brand-soft',
-  ghost: 'text-brand-strong hover:bg-brand-soft',
+  // The dark ink pill from the approved landing page.
+  primary:
+    'bg-[var(--lp-pill)] text-[var(--lp-on-pill)] shadow-[0_10px_26px_-12px_rgb(13_28_28/0.6)] hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-14px_rgb(13_28_28/0.6)]',
+  brand: 'bg-brand text-on-brand shadow-1 hover:bg-brand-hover hover:shadow-2',
+  secondary:
+    'border-theme border-[var(--lp-line-strong)] bg-[var(--lp-card)] text-ink backdrop-blur-md hover:bg-surface hover:border-[var(--lp-ink)]/30',
+  ghost: 'text-ink hover:bg-[var(--lp-line)]',
   accent: 'bg-accent-bright text-on-accent shadow-1 hover:shadow-2 hover:brightness-[0.97]',
   danger: 'bg-danger text-on-brand shadow-1 hover:shadow-2 hover:brightness-110',
 }

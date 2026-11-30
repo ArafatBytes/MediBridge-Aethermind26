@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn'
 type Tone = 'neutral' | 'brand' | 'accent' | 'danger' | 'info'
 
 const tones: Record<Tone, string> = {
-  neutral: 'bg-surface-2 text-ink border-line-soft',
+  neutral: 'bg-surface-2 text-ink border-[var(--lp-line-strong)]',
   brand: 'bg-brand-soft text-brand-strong border-brand/25',
   accent: 'bg-accent-soft text-accent-strong border-accent/30',
   danger: 'bg-danger-soft text-danger border-danger/25',

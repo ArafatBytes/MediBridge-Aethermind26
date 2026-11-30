@@ -7,7 +7,6 @@ import { HowItWorks } from './HowItWorks'
 import { LandingNav } from './LandingNav'
 import { Marquee } from './Marquee'
 import { FinalCta, Footer, Impact } from './Outro'
-import './landing.css'
 
 /** The public landing page (Phase 1, step 2). */
 export function LandingPage() {

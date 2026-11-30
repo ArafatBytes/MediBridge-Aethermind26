@@ -1,11 +1,12 @@
-import { ArrowRight, CircleCheck, Clock, Droplet, HeartHandshake, Moon, Phone, Plus, Sun, Syringe, TriangleAlert } from 'lucide-react'
-import { motion } from 'motion/react'
+import { ArrowRight, CircleCheck, Clock, Droplet, HeartHandshake, Moon, Phone, Plus, Sun, TriangleAlert } from 'lucide-react'
+import { motion, useReducedMotionConfig } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { DoelBadge } from '@/components/brand/Doel'
+import { Doel } from '@/components/brand/Doel'
 import { RecordGlyph } from '@/components/glyphs/RecordGlyph'
 import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { PersonAvatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -22,16 +23,28 @@ import { dayPart, formatClock } from '@/lib/time'
 import { AdherenceRing } from './AdherenceRing'
 import { WhySheet } from './WhySheet'
 
-const rise = {
-  hidden: { opacity: 0, y: 12 },
-  show: (i: number) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i, duration: 0.4, ease: [0.2, 0, 0, 1] as const } }),
-}
+const EASE = [0.22, 1, 0.36, 1] as const
 
+/** Cards rise and un-blur in order on arrival. */
 function Reveal({ index, children, className }: { index: number; children: ReactNode; className?: string }) {
+  const reduced = useReducedMotionConfig()
   return (
-    <motion.div variants={rise} initial="hidden" animate="show" custom={index} className={className}>
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 18, filter: 'blur(6px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ delay: 0.06 * index, duration: 0.6, ease: EASE }}
+      className={className}
+    >
       {children}
     </motion.div>
+  )
+}
+
+function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <h2 id={id} className="lp-display lp-h3">
+      {children}
+    </h2>
   )
 }
 
@@ -41,16 +54,16 @@ function DoseStatus({ event }: { event?: DoseEvent }) {
   const lang = useLang()
   if (!event) return null
   const map = {
-    taken: { Icon: CircleCheck, cls: 'text-brand-strong' },
-    missed: { Icon: TriangleAlert, cls: 'text-danger' },
-    due: { Icon: Clock, cls: 'text-accent-strong' },
-    upcoming: { Icon: Clock, cls: 'text-muted' },
+    taken: { Icon: CircleCheck, cls: 'bg-brand-soft text-brand-strong' },
+    missed: { Icon: TriangleAlert, cls: 'bg-danger-soft text-danger' },
+    due: { Icon: Clock, cls: 'bg-accent-soft text-accent-strong' },
+    upcoming: { Icon: Clock, cls: 'bg-surface text-muted ring-1 ring-[var(--lp-line-strong)]' },
   }[event.status]
   return (
-    <span className={cn('inline-flex items-center gap-1.5 text-sm font-semibold', map.cls)}>
-      <map.Icon className="size-[1.15em] shrink-0" aria-hidden />
+    <span className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold', map.cls)}>
+      <map.Icon className="size-[1.1em] shrink-0" aria-hidden />
       {t(`dose.status.${event.status}`)}
-      {event.takenAt && <span className="font-normal text-muted">· {formatClock(event.takenAt, lang)}</span>}
+      {event.takenAt && <span className="font-normal opacity-80">· {formatClock(event.takenAt, lang)}</span>}
     </span>
   )
 }
@@ -60,17 +73,17 @@ function SlotRow({ slot, event }: { slot: DoseSlot; event?: DoseEvent }) {
   const lang = useLang()
   const SlotIcon = slot.id === 'night' ? Moon : Sun
   return (
-    <li className="flex items-center gap-3 py-3">
+    <li className="flex items-center gap-3 rounded-[18px] bg-surface-2 p-3">
       <span
         className={cn(
-          'grid size-11 shrink-0 place-items-center rounded-full',
+          'grid size-12 shrink-0 place-items-center rounded-[14px]',
           slot.id === 'night' ? 'bg-info-soft text-info' : 'bg-accent-soft text-accent-strong',
         )}
       >
         <SlotIcon className="size-5" aria-hidden />
       </span>
       {/* The status sits on the right when there is room and drops below on narrow phones. */}
-      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <div className="min-w-0">
           <p className="font-semibold leading-snug">
             {t(`dose.slot.${slot.id}`)}
@@ -93,24 +106,27 @@ function DoseCard({ person, slots, events }: { person: Person; slots: DoseSlot[]
   const taken = week.filter((e) => e.status === 'taken').length
 
   return (
-    <Card className="p-5">
-      <div className="flex items-start gap-4">
-        <PersonAvatar person={person} size={48} />
+    <Card className="p-5 sm:p-6">
+      <div className="flex items-center gap-4">
+        <PersonAvatar person={person} size={52} />
         <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-bold leading-snug">{L(person.shortName)}</h3>
+          <h3 className="text-[1.3rem] font-semibold leading-snug">{L(person.shortName)}</h3>
           <p className="text-sm text-muted">
             {L(person.name)} · {L(person.city)}
           </p>
         </div>
-        <AdherenceRing taken={taken} total={week.length} />
+        <div className="flex flex-col items-center gap-1">
+          <AdherenceRing taken={taken} total={week.length} size={80} />
+          <span className="text-xs font-semibold text-muted">{t('home.thisWeek')}</span>
+        </div>
       </div>
-      <p className="mt-4 text-sm font-semibold text-muted">{t('home.dosesToday')}</p>
-      <ul className="divide-y divide-line-soft">
+      <p className="lp-eyebrow mt-5">{t('home.dosesToday')}</p>
+      <ul className="mt-3 space-y-2">
         {slots.map((slot) => (
           <SlotRow key={slot.id} slot={slot} event={events.find((e) => e.date === today && e.slot === slot.id)} />
         ))}
       </ul>
-      <Button asChild variant="ghost" size="sm" className="-ml-2 mt-2">
+      <Button asChild variant="secondary" size="sm" className="mt-4">
         <Link to="/family">
           {t('home.seeFamily')}
           <ArrowRight aria-hidden />
@@ -128,19 +144,21 @@ function VaccineCard({ person, due }: { person: Person; due: VaccineDue }) {
   const days = daysBetween(toISODate(now), due.dueDate)
   return (
     <Card className="flex items-center gap-4 p-5">
-      <PersonAvatar person={person} size={48} />
+      <span className="grid size-14 shrink-0 place-items-center rounded-[18px] bg-vax-soft">
+        <RecordGlyph type="vax" size={28} />
+      </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-muted">
+        <p className="flex items-center gap-2 text-sm font-semibold text-muted">
+          <PersonAvatar person={person} size={22} />
           {L(person.shortName)} · {t('home.nextVaccine')}
         </p>
-        <p className="font-bold leading-snug">{L(due.name)}</p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted">
-          <Syringe className="size-[1.1em]" aria-hidden />
-          {t('home.inDays', { days: formatNumber(days, lang) })} ·{' '}
-          {formatDate(due.dueDate, lang, { day: 'numeric', month: 'long' })}
-        </p>
+        <p className="mt-0.5 font-semibold leading-snug">{L(due.name)}</p>
+        <p className="text-sm text-muted">{formatDate(due.dueDate, lang, { day: 'numeric', month: 'long' })}</p>
       </div>
-      <RecordGlyph type="vax" size={26} />
+      <p className="shrink-0 text-center leading-none">
+        <span className="lp-display block text-[2.4rem] text-vax tabular">{formatNumber(days, lang)}</span>
+        <span className="mt-1 block text-xs font-semibold text-muted">{t('home.daysLeft')}</span>
+      </p>
     </Card>
   )
 }
@@ -149,25 +167,27 @@ function MissedDoseAlert({ person }: { person: Person }) {
   const { t } = useTranslation()
   const L = useLocalized()
   return (
-    <div role="alert" className="rounded-lg border-theme border-danger/30 bg-danger-soft p-5">
-      <div className="flex items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-danger text-on-brand">
-          <TriangleAlert className="size-5" aria-hidden />
+    <div
+      role="alert"
+      className="relative overflow-hidden rounded-lg border-theme border-danger/25 bg-surface p-5 shadow-2 sm:p-6"
+      style={{ backgroundImage: 'linear-gradient(105deg, var(--mb-danger-soft), transparent 70%)' }}
+    >
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="lp-pulse grid size-12 [animation-iteration-count:3] shrink-0 place-items-center rounded-[16px] bg-danger text-surface">
+          <TriangleAlert className="size-6" aria-hidden />
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-lg font-bold leading-snug text-danger">
-            {t('home.missedTitle', { of: L(person.forms.possessive) })}
-          </p>
-          <p className="mt-1 text-ink">{t('home.missedBody')}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button variant="danger" size="sm" onClick={() => toast({ title: t('home.callToast'), tone: 'neutral' })}>
-              <Phone aria-hidden />
-              {t('home.call', { to: L(person.forms.objective) })}
-            </Button>
-            <Button asChild variant="secondary" size="sm">
-              <Link to="/family">{t('home.seeFamily')}</Link>
-            </Button>
-          </div>
+        <div className="min-w-0 flex-[1_1_16rem]">
+          <p className="text-[1.15rem] font-semibold leading-snug text-danger">{t('home.missedTitle', { of: L(person.forms.possessive) })}</p>
+          <p className="mt-0.5 text-ink">{t('home.missedBody')}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="danger" onClick={() => toast({ title: t('home.callToast'), tone: 'neutral' })}>
+            <Phone aria-hidden />
+            {t('home.call', { to: L(person.forms.objective) })}
+          </Button>
+          <Button asChild variant="secondary">
+            <Link to="/family">{t('home.seeFamily')}</Link>
+          </Button>
         </div>
       </div>
     </div>
@@ -177,36 +197,37 @@ function MissedDoseAlert({ person }: { person: Person }) {
 function ReminderCard({ onWhy }: { onWhy: () => void }) {
   const { t } = useTranslation()
   return (
-    <Card className="overflow-hidden">
-      <div className="flex items-start gap-3 bg-brand-soft p-5">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-brand-strong">
-          <HeartHandshake className="size-5" aria-hidden />
-        </span>
-        <div className="min-w-0">
-          <h2 className="font-bold leading-snug text-brand-strong">{t('home.reminderTitle')}</h2>
-          <p className="mt-1 text-ink">{t('home.reminderBody')}</p>
-        </div>
-      </div>
-      <div className="px-5 py-3">
-        <Button variant="ghost" size="sm" className="-ml-2" onClick={onWhy} aria-haspopup="dialog">
-          {t('home.why')}
-        </Button>
-      </div>
+    <Card className="p-5 sm:p-6">
+      <span className="grid size-11 place-items-center rounded-full bg-brand-soft text-brand-strong">
+        <HeartHandshake className="size-5" aria-hidden />
+      </span>
+      <h2 className="mt-4 text-[1.15rem] font-semibold leading-snug">{t('home.reminderTitle')}</h2>
+      <p className="mt-1.5 text-muted">{t('home.reminderBody')}</p>
+      <Button variant="secondary" size="sm" className="mt-4" onClick={onWhy} aria-haspopup="dialog">
+        {t('home.why')}
+      </Button>
     </Card>
   )
 }
 
+/** Doel's tip on a dark card, like the landing page's closing section. */
 function DoelTip() {
   const { t } = useTranslation()
   return (
-    <Card className="flex items-start gap-4 p-5">
-      <DoelBadge size={64} pose="happy" />
-      <div className="min-w-0">
-        <h2 className="font-bold leading-snug text-brand-strong">{t('home.tipTitle')}</h2>
-        <p className="mt-1">{t('home.tip')}</p>
-        <p className="mt-2 text-sm text-muted">{t('home.tipNote')}</p>
+    <div className="relative overflow-hidden rounded-lg bg-[#0b1717] p-5 text-white shadow-3 sm:p-6">
+      <span aria-hidden className="absolute -left-16 -top-16 size-56 rounded-full bg-[#0f766e] opacity-60 blur-[60px]" />
+      <span aria-hidden className="absolute -bottom-20 -right-10 size-56 rounded-full bg-[#b45309] opacity-45 blur-[60px]" />
+      <div className="relative flex items-start gap-4">
+        <span className="grid size-16 shrink-0 place-items-center rounded-full bg-white/95">
+          <Doel pose="happy" size={48} />
+        </span>
+        <div className="min-w-0">
+          <h2 className="font-semibold leading-snug">{t('home.tipTitle')}</h2>
+          <p className="mt-1.5 text-white/85">{t('home.tip')}</p>
+          <p className="mt-2 text-sm text-white/65">{t('home.tipNote')}</p>
+        </div>
       </div>
-    </Card>
+    </div>
   )
 }
 
@@ -214,16 +235,21 @@ function QuickAction({ to, icon, title, hint }: { to: string; icon: ReactNode; t
   return (
     <Link
       to={to}
-      className="group flex items-center gap-4 rounded-lg border-theme border-line-soft bg-surface p-4 shadow-1 transition-[box-shadow,border-color] duration-200 hover:border-brand hover:shadow-2"
+      className="group flex flex-col gap-6 rounded-lg border-theme border-[var(--lp-line)] bg-surface p-5 shadow-1 transition-[box-shadow,transform] duration-300 ease-out-soft hover:-translate-y-0.5 hover:shadow-2"
     >
-      <span className="grid size-12 shrink-0 place-items-center rounded-md bg-brand-soft text-brand-strong [&_svg]:size-6">
-        {icon}
+      <span className="flex items-start justify-between">
+        <span className="grid size-12 place-items-center rounded-[16px] bg-[var(--lp-pill)] text-[var(--lp-on-pill)] [&_svg]:size-6">{icon}</span>
+        <span
+          aria-hidden
+          className="grid size-9 place-items-center rounded-full border border-[var(--lp-line-strong)] text-muted transition-all duration-300 group-hover:-rotate-45 group-hover:border-transparent group-hover:bg-brand group-hover:text-on-brand"
+        >
+          <ArrowRight className="size-4" />
+        </span>
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-bold leading-snug">{title}</span>
-        <span className="block text-sm text-muted">{hint}</span>
+      <span>
+        <span className="block text-[1.1rem] font-semibold leading-snug">{title}</span>
+        <span className="mt-0.5 block text-sm text-muted">{hint}</span>
       </span>
-      <ArrowRight className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
     </Link>
   )
 }
@@ -231,8 +257,8 @@ function QuickAction({ to, icon, title, hint }: { to: string; icon: ReactNode; t
 function HomeSkeleton() {
   return (
     <div className="space-y-4" aria-hidden>
-      <Skeleton className="h-64" />
-      <Skeleton className="h-24" />
+      <Skeleton className="h-72 rounded-lg" />
+      <Skeleton className="h-28 rounded-lg" />
     </div>
   )
 }
@@ -258,15 +284,22 @@ export function HomePage() {
   const nextVaccine = ayraVaccines.data?.[0]
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <Reveal index={0}>
-        <p className="font-semibold text-muted">
-          {formatDate(now, lang, { weekday: 'long', day: 'numeric', month: 'long' })}
-        </p>
-        <h1 className="font-display text-3xl font-bold text-brand-strong sm:text-4xl">
-          {t(`home.greeting.${dayPart(now)}`)}
-          {rima && `, ${L(rima.shortName)}`}
-        </h1>
+        <PageHeader
+          eyebrow={formatDate(now, lang, { weekday: 'long', day: 'numeric', month: 'long' })}
+          title={
+            <>
+              {t(`home.greeting.${dayPart(now)}`)}
+              {rima && (
+                <>
+                  , <em className="lp-italic">{L(rima.shortName)}</em>
+                </>
+              )}
+            </>
+          }
+          sub={t('home.sub')}
+        />
       </Reveal>
 
       {missedLastNight && abba && (
@@ -277,9 +310,7 @@ export function HomePage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <section aria-labelledby="family-today" className="space-y-4">
-          <h2 id="family-today" className="text-xl font-bold">
-            {t('home.familyToday')}
-          </h2>
+          <SectionTitle id="family-today">{t('home.familyToday')}</SectionTitle>
           {loading ? (
             <HomeSkeleton />
           ) : (
@@ -298,29 +329,33 @@ export function HomePage() {
           )}
         </section>
 
-        <div className="space-y-6">
-          <Reveal index={2}>
+        <div className="space-y-4 lg:pt-[calc(2.6rem*var(--lp-damp)+1rem)]">
+          <Reveal index={3}>
             <ReminderCard onWhy={() => setWhyOpen(true)} />
           </Reveal>
-          <Reveal index={3}>
+          <Reveal index={4}>
             <DoelTip />
           </Reveal>
         </div>
       </div>
 
       <section aria-labelledby="quick-actions" className="space-y-4">
-        <h2 id="quick-actions" className="text-xl font-bold">
-          {t('home.quick')}
-        </h2>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
-          <QuickAction to="/add" icon={<Plus />} title={t('home.quickAdd')} hint={t('home.quickAddHint')} />
-          <QuickAction to="/blood/request" icon={<Droplet />} title={t('home.quickBlood')} hint={t('home.quickBloodHint')} />
-          <QuickAction
-            to="/timeline"
-            icon={<TimelineIcon />}
-            title={t('home.quickTimeline', { of: abba ? L(abba.forms.possessive) : '' })}
-            hint={t('home.quickTimelineHint')}
-          />
+        <SectionTitle id="quick-actions">{t('home.quick')}</SectionTitle>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-4">
+          <Reveal index={5}>
+            <QuickAction to="/add" icon={<Plus />} title={t('home.quickAdd')} hint={t('home.quickAddHint')} />
+          </Reveal>
+          <Reveal index={6}>
+            <QuickAction to="/blood/request" icon={<Droplet />} title={t('home.quickBlood')} hint={t('home.quickBloodHint')} />
+          </Reveal>
+          <Reveal index={7}>
+            <QuickAction
+              to="/timeline"
+              icon={<TimelineIcon />}
+              title={t('home.quickTimeline', { of: abba ? L(abba.forms.possessive) : '' })}
+              hint={t('home.quickTimelineHint')}
+            />
+          </Reveal>
         </div>
       </section>
 
