@@ -27,9 +27,9 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 | 8 | Check Daktarbhai and access to the national health record | 👥 | |
 | 9 | Find a doctor to review the rule tables | 👥 | |
 | 10 | Design sprint: principles, style tile, wireframes | ✅ | The style tile lives in code at `/design` (the Shetu design system). Paper or Figma wireframes are optional. |
-| 11 | Doel as an SVG with poses | 🚧 | App icon and favicon done, using the proposal's own vector paths. The full character with poses is next. |
+| 11 | Doel as an SVG with poses | ✅ | Rebuilt from the proposal's own vector paths. Five poses: idle, listening, speaking, happy and concerned. |
 | 12 | Frontend scaffold: Vite, React, TypeScript, tokens, themes, i18n, fonts, routing, lint | ✅ | Exit criterion met: the theme switcher restyles the whole page |
-| 13 | Hand-written mock data for the invented family (matches Figure 1) | ⏳ | Next |
+| 13 | Hand-written mock data for the invented family (matches Figure 1) | ✅ | Behind a `DataSource` interface, so Supabase can replace it on 11 Dec without touching screens |
 
 ## Phase 1 — Round 1 mock-up, deck and video
 
@@ -63,6 +63,20 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 - Bangla-first i18n with typed keys: a missing English string fails the type check. Numbers and dates appear in Bangla digits (১২ মার্চ ২০২৬, ৳২৫০).
 - Settings are saved on the device, and an inline script applies them before first paint, so there is no flash of the wrong theme.
 
+**Doel, the companion**
+- Built from the exact vector paths of the Doel artwork in the proposal, so it is the team's own art, not AI-generated imagery.
+- Five poses: idle (blinks and bobs), listening (head tilt, sound coming in), speaking (beak moves, sound going out), happy (hop and tail wag) and concerned (brow and lowered head).
+- Ambient motion stops within 5 seconds (WCAG 2.2.2). Doel is fully still when animation is reduced, and a light disc keeps the dark bird visible in every theme.
+
+**The invented family (mock data)**
+- **Abdul Karim (Abba), 68, Rangpur.** Seven records that reproduce Figure 1 exactly. The Feb 2024 hospital stay links to the Mar 2024 prescription, and the 12 Mar 2026 lab report (HbA1c 8.1%, above target; creatinine normal) links to the 2 Apr 2026 prescription. That prescription lists five Bangladeshi brands, each mapped to its generic name and strength (Seclo 20 → omeprazole 20 mg).
+- **Rima, 34, Dhaka**, the account holder, and **Ayra**, her daughter. Ayra's vaccines follow the national EPI schedule; her MR dose 2 is always due 10 days from today.
+- **Doses:** Abba's "1+0+1"-style schedule for this week gives 12 of 14 doses taken. Last night's dose was missed, which feeds the carer alert.
+- **Blood Bridge:** a B+ request ranks exactly three eligible, verified donors (Tanvir, Nabila, Sharmin). An unverified donor ranks lower, a donor who gave 41 days ago shows "eligible again in 79 days", and an incompatible A+ donor is filtered out.
+- All dates are relative to today, so the demo looks the same on any day.
+
+**For the team to double-check before the demo:** the five brand → generic mappings against the DGDA registry, the lab reference ranges, the EPI schedule, and the 120-day gap between donations. All of these are marked as starter rules for the physician adviser.
+
 **Quality checks passing on this commit**
 - TypeScript strict mode: no errors
 - ESLint, including `jsx-a11y` and the React hooks rules: no errors
@@ -76,5 +90,6 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | Date | Change |
 |---|---|
+| 30 Nov 2026 | Doel character with five poses (added to `/design`); the invented family's mock data; the `DataSource` interface with TanStack Query hooks; and the donor matching rules (compatibility, a 120-day gap, ranking) |
 | 30 Nov 2026 | Frontend scaffold: Vite, React and TypeScript in `web/`; the Shetu design tokens with six themes; the accessibility settings store; Bangla and English text; self-hosted fonts; the `/design` page; the Doel app icon; and deploy configuration for Vercel and Netlify |
 | 30 Nov 2026 | Repository set up: README with AI and tools disclosure, MIT licence, `.gitignore` that excludes the proposal PDF, docs moved into `docs/`, and this status file added |

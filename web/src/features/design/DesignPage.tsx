@@ -2,6 +2,7 @@ import { ArrowLeft, BadgeCheck, CircleCheck, Plus, ShieldCheck, TriangleAlert, V
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { BrandMark } from '@/components/brand/BrandMark'
+import { DoelBadge, type DoelPose } from '@/components/brand/Doel'
 import { LinkedArcGlyph, RecordGlyph, type RecordType } from '@/components/glyphs/RecordGlyph'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -29,6 +30,8 @@ const SWATCHES = [
   { token: 'danger', key: 'danger' },
   { token: 'info', key: 'info' },
 ] as const
+
+const POSES: DoelPose[] = ['idle', 'listening', 'speaking', 'happy', 'concerned']
 
 const GLYPHS: { type: RecordType; key: 'rx' | 'lab' | 'stay' | 'vax' | 'visit'; suggested?: boolean }[] = [
   { type: 'rx', key: 'rx' },
@@ -161,6 +164,20 @@ export function DesignPage() {
                 <ShieldCheck className="mt-0.5 size-5 shrink-0" aria-hidden />
                 {t('design.cvdNote')}
               </p>
+            </Card>
+          </Section>
+
+          <Section title={t('design.doel')} note={t('design.doelNote')}>
+            <Card className="p-5">
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-3">
+                {POSES.map((pose) => (
+                  <li key={pose} className="flex flex-col items-center gap-2 rounded-md bg-surface-2 px-3 py-4">
+                    <DoelBadge size={88} pose={pose} />
+                    <span className="font-semibold">{t(`design.poses.${pose}`)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-muted">{t('design.doelMotionNote')}</p>
             </Card>
           </Section>
 

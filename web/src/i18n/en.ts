@@ -91,6 +91,16 @@ export const en: Translation = {
     onTimeline: 'How they sit on a timeline',
     cvdNote:
       'The colour-safe themes were chosen by simulating colour blindness, so record colours stay clearly apart.',
+    doel: 'Doel',
+    doelNote: 'The bird from our proposal is now the app’s companion, in five poses.',
+    poses: {
+      idle: 'Waiting',
+      listening: 'Listening',
+      speaking: 'Speaking',
+      happy: 'Happy',
+      concerned: 'Concerned',
+    },
+    doelMotionNote: 'Ambient motion stops within five seconds, and Doel stays completely still when animation is reduced.',
     type: 'Type',
     typeDisplay: 'Headings',
     typeBody: 'Body text',
