@@ -51,14 +51,14 @@ export function TrendCard({ records }: { records: HealthRecord[] }) {
   })
 
   return (
-    <Card className="p-5">
+    <Card className="p-5 sm:p-6">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-lab-soft text-accent-strong">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-lab-soft text-accent-strong">
           <TrendingUp className="size-5" aria-hidden />
         </span>
         <div className="min-w-0">
-          <h2 className="text-lg font-bold leading-snug">
-            {t('timeline.trendTitle')} <span className="text-muted">· HbA1c</span>
+          <h2 className="lp-display lp-h3">
+            {t('timeline.trendTitle')} <span className="text-muted">· <span lang="en">HbA1c</span></span>
           </h2>
           <p className="text-[0.95rem] text-muted">{summary}</p>
         </div>

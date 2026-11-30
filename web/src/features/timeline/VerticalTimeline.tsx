@@ -20,7 +20,7 @@ export function VerticalTimeline({ records }: { records: HealthRecord[] }) {
     <ol className="space-y-6">
       {years.map((year) => (
         <li key={year}>
-          <h3 className="mb-3 font-display text-lg font-bold text-brand-strong">
+          <h3 className="lp-display mb-3 text-[1.9rem] leading-none">
             {formatNumber(Number(year), lang, { useGrouping: false })}
           </h3>
           <ol className="relative ml-3 space-y-3 border-l-[3px] border-line pl-7">
@@ -41,12 +41,12 @@ export function VerticalTimeline({ records }: { records: HealthRecord[] }) {
                     </span>
                     <Link
                       to={`/records/${record.id}`}
-                      className="group block rounded-lg border-theme border-line-soft bg-surface p-4 shadow-1 transition-[box-shadow,border-color] hover:border-brand hover:shadow-2"
+                      className="group block rounded-lg border-theme border-[var(--lp-line)] bg-surface p-4 shadow-1 transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-2 sm:p-5"
                     >
                       <p className="text-sm font-semibold text-muted">
                         {typeLabel(record.type)} · <time dateTime={record.date}>{longDate(record.date)}</time>
                       </p>
-                      <p className="mt-0.5 font-bold leading-snug">{L(record.title)}</p>
+                      <p className="mt-0.5 text-[1.05rem] font-semibold leading-snug">{L(record.title)}</p>
                       <p className="mt-1 text-[0.95rem] leading-snug">{L(record.summary)}</p>
                       <p className="mt-1 text-sm text-muted">{L(record.place)}</p>
                       {ledTo.map((target) => (

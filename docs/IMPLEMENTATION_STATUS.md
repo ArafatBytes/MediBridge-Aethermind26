@@ -13,13 +13,12 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 ### Next up (in order)
 
-1. Restyle the in-app screens in the approved landing-page look: shell and Home ✅; Timeline and record detail next
-2. Screen 2 · Plain-Bangla explainer: read-along audio, picture schedule, questions for the doctor
-3. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
-4. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
-5. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
-6. The simulated "paper → node" upload; the guided tour and persona switcher
-7. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
+1. Screen 2 · Plain-Bangla explainer: read-along audio, picture schedule, questions for the doctor
+2. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
+3. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
+4. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
+5. The simulated "paper → node" upload; the guided tour and persona switcher
+6. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
 
 ---
 
@@ -113,6 +112,12 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 - The landing page's style is now the app's design language. It lives in `web/src/styles/look.css` as theme tokens, so all six themes keep working.
 - Buttons are pills. The main button is a dark ink pill. Cards have 24px corners, soft neutral shadows and hairline borders. Sheets float as rounded panels, with serif titles.
 - The shell has a frosted-glass top bar, a floating glass dock with a sliding highlight on phones, and a glass side rail with a dark "Add a record" pill on desktop. A soft studio light sits behind every screen.
+- Timeline and record detail are restyled to match:
+  - serif page titles with small eyebrow labels
+  - a frosted person switcher with a dark active pill
+  - a dotted canvas behind the desktop timeline, with more room above the axis for the summary card
+  - serif year headings in the phone list, and a serif trend title
+  - on desktop, the paper scan stays in view while the details scroll
 
 **Home (Today), Rima's view**
 - A serif greeting with Rima's name in the gradient italic, and today's date in Bangla.
@@ -153,6 +158,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | Date | Change |
 |---|---|
+| 30 Nov 2026 | Timeline, trend card and record detail restyled in the approved look |
 | 30 Nov 2026 | The approved landing look made app-wide: global look tokens, pill buttons, softer cards, floating sheets, a glass shell (top bar, phone dock, desktop rail) and a restyled Home screen |
 | 30 Nov 2026 | Landing page redesigned after team feedback (Phase 1, step 2), and new fonts across the app: Geist (body text), Instrument Serif and Tiro Bangla (display headings) |
 | 30 Nov 2026 | Screen 1: the health timeline (desktop Figure 1 with story mode, phone spine, list view, filters, person switcher, HbA1c trend) and the record detail page (sample scans, registry chips, picture schedule, lab flags with "Why?", linked records) |

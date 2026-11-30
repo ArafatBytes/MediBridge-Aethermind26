@@ -32,7 +32,8 @@ import { SCANS } from './scans'
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h2 className="text-sm font-bold uppercase tracking-wide text-muted [&:lang(bn)]:normal-case [&:lang(bn)]:tracking-normal">
+      <h2 className="lp-eyebrow inline-flex items-center gap-2">
+        <span aria-hidden className="size-1.5 rounded-full bg-accent" />
         {title}
       </h2>
       {children}
@@ -64,7 +65,7 @@ function MedicineRow({ medicine, index }: { medicine: Medicine; index: number })
     <li className="py-4">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
-          <p className="text-lg font-bold leading-snug" lang="en">
+          <p className="text-[1.2rem] font-semibold leading-snug" lang="en">
             {medicine.brand}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[0.95rem] text-muted">
@@ -98,7 +99,7 @@ function LabRow({ value, onWhy }: { value: LabValue; onWhy: () => void }) {
     <li className="py-3.5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="font-semibold">{L(value.label)}</p>
-        <p className="tabular text-xl font-bold">
+        <p className="tabular lp-display text-[1.9rem] leading-none">
           {formatNumber(value.value, lang)}
           <span className="text-sm font-normal text-muted" lang="en">
             {' '}
@@ -176,23 +177,23 @@ export function RecordPage() {
 
   return (
     <div className="space-y-6">
-      <Button asChild variant="ghost" size="sm" className="-ml-3">
+      <Button asChild variant="secondary" size="sm">
         <Link to={`/timeline?p=${record.personId}`}>
           <ArrowLeft aria-hidden />
           {t('detail.back', { of: person ? L(person.forms.possessive) : '' })}
         </Link>
       </Button>
 
-      <header className="flex items-start gap-4">
-        <span className="mt-1 grid size-14 shrink-0 place-items-center rounded-lg bg-surface shadow-1">
-          <RecordGlyph type={record.type} size={32} />
+      <header className="flex items-start gap-4 sm:gap-5">
+        <span className="lp-glass mt-1 grid size-16 shrink-0 place-items-center rounded-[20px]">
+          <RecordGlyph type={record.type} size={34} />
         </span>
         <div className="min-w-0">
-          <p className="font-semibold text-muted">
+          <p className="lp-eyebrow">
             {typeLabel(record.type)} · <time dateTime={record.date}>{longDate(record.date)}</time>
           </p>
-          <h1 className="font-display text-3xl font-bold leading-tight text-brand-strong">{L(record.title)}</h1>
-          <p className="mt-1 text-muted">
+          <h1 className="lp-display lp-title mt-1.5">{L(record.title)}</h1>
+          <p className="mt-2 text-muted">
             {L(record.provider)} · {L(record.place)}
           </p>
         </div>
@@ -200,9 +201,9 @@ export function RecordPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* the original paper: beside the details on desktop, after them on phones */}
-        <Card className="order-2 self-start p-4 sm:p-5 lg:order-1">
+        <Card className="order-2 self-start p-4 sm:p-5 lg:sticky lg:top-24 lg:order-1">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="font-bold">{t('detail.scan')}</h2>
+            <h2 className="text-[1.1rem] font-semibold">{t('detail.scan')}</h2>
             {Scan && (
               <Button variant="ghost" size="sm" onClick={() => setViewerOpen(true)} aria-haspopup="dialog">
                 <Maximize2 aria-hidden />
@@ -228,7 +229,7 @@ export function RecordPage() {
         </Card>
 
         <div className="order-1 space-y-6 lg:order-2">
-          <Card className="space-y-6 p-5">
+          <Card className="space-y-7 p-5 sm:p-6">
             <h2 className="sr-only">{t('detail.details')}</h2>
 
             {record.diagnosis && (
@@ -339,13 +340,13 @@ export function RecordPage() {
 
           {linked.length > 0 && (
             <Card className="p-5">
-              <h2 className="mb-3 font-bold">{t('detail.linked')}</h2>
+              <h2 className="mb-3 text-[1.1rem] font-semibold">{t('detail.linked')}</h2>
               <ul className="space-y-2">
                 {linked.map((r) => (
                   <li key={r.id}>
                     <Link
                       to={`/records/${r.id}`}
-                      className="flex items-center gap-3 rounded-md border-theme border-line-soft p-3 transition-colors hover:border-brand hover:bg-brand-soft"
+                      className="group flex items-center gap-3 rounded-[18px] bg-surface-2 p-3 transition-colors hover:bg-brand-soft"
                     >
                       <RecordGlyph type={r.type} size={22} />
                       <span className="min-w-0 flex-1">

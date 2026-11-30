@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { LinkedArcGlyph, RecordGlyph } from '@/components/glyphs/RecordGlyph'
 import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
+import { PageHeader } from '@/components/layout/PageHeader'
 import { PersonAvatar } from '@/components/ui/Avatar'
 import { Card } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -47,46 +48,41 @@ export function TimelinePage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-4">
-        <div>
-          <h1 className="font-display text-3xl font-bold text-brand-strong sm:text-4xl">{t('timeline.title', { of: owner })}</h1>
-          {all.length > 0 && (
-            <p className="mt-1 text-muted">
-              {t('timeline.subtitle', { n: formatNumber(all.length, lang), since: monthYear(all[0].date) })}
-            </p>
-          )}
-        </div>
+      <PageHeader
+        eyebrow={all.length > 0 ? t('timeline.subtitle', { n: formatNumber(all.length, lang), since: monthYear(all[0].date) }) : undefined}
+        title={t('timeline.title', { of: owner })}
+        actions={
+          /* whose timeline */
+          <ToggleGroup.Root
+            type="single"
+            value={personId}
+            onValueChange={(value) => {
+              if (!value) return
+              setHidden(new Set())
+              setParams({ p: value }, { replace: true })
+            }}
+            aria-label={t('timeline.whose')}
+            className="lp-glass flex flex-wrap gap-1 rounded-[28px] p-1"
+          >
+            {(family.data?.members ?? []).map((member) => {
+              const p = people.data?.find((x) => x.id === member.personId)
+              if (!p) return null
+              return (
+                <ToggleGroup.Item
+                  key={p.id}
+                  value={p.id}
+                  className="flex min-h-11 items-center gap-2 rounded-full py-1 pl-1 pr-4 font-semibold text-muted transition-colors hover:text-ink data-[state=on]:bg-[var(--lp-pill)] data-[state=on]:text-[var(--lp-on-pill)]"
+                >
+                  <PersonAvatar person={p} size={34} />
+                  {L(p.shortName)}
+                </ToggleGroup.Item>
+              )
+            })}
+          </ToggleGroup.Root>
+        }
+      />
 
-        {/* whose timeline */}
-        <ToggleGroup.Root
-          type="single"
-          value={personId}
-          onValueChange={(value) => {
-            if (!value) return
-            setHidden(new Set())
-            setParams({ p: value }, { replace: true })
-          }}
-          aria-label={t('timeline.whose')}
-          className="flex flex-wrap gap-2"
-        >
-          {(family.data?.members ?? []).map((member) => {
-            const p = people.data?.find((x) => x.id === member.personId)
-            if (!p) return null
-            return (
-              <ToggleGroup.Item
-                key={p.id}
-                value={p.id}
-                className="flex items-center gap-2 rounded-full border-theme border-line bg-surface py-1 pl-1 pr-4 font-semibold text-muted transition-colors hover:text-ink data-[state=on]:border-brand data-[state=on]:bg-brand-soft data-[state=on]:text-brand-strong"
-              >
-                <PersonAvatar person={p} size={34} />
-                {L(p.shortName)}
-              </ToggleGroup.Item>
-            )
-          })}
-        </ToggleGroup.Root>
-      </header>
-
-      <Card className="space-y-5 p-4 sm:p-5">
+      <Card className="space-y-5 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* type filters: the same shapes as the nodes */}
           <div role="group" aria-label={t('timeline.filters')} className="flex flex-wrap gap-2">
@@ -102,7 +98,7 @@ export function TimelinePage() {
                   className={cn(
                     'inline-flex min-h-10 items-center gap-2 rounded-full border-theme px-3 py-1.5 text-sm font-semibold transition-colors',
                     on
-                      ? 'border-brand/40 bg-surface text-ink'
+                      ? 'border-[var(--lp-line-strong)] bg-surface text-ink shadow-1'
                       : 'border-dashed border-line bg-surface-2 text-muted line-through decoration-2',
                   )}
                 >
@@ -119,18 +115,18 @@ export function TimelinePage() {
               value={view}
               onValueChange={(value) => value && setView(value as 'timeline' | 'list')}
               aria-label={t('timeline.view')}
-              className="inline-flex rounded-full border-theme border-line bg-surface p-1"
+              className="inline-flex rounded-full border-theme border-[var(--lp-line-strong)] bg-surface-2 p-1"
             >
               <ToggleGroup.Item
                 value="timeline"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-muted data-[state=on]:bg-brand data-[state=on]:text-on-brand"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-muted data-[state=on]:bg-[var(--lp-pill)] data-[state=on]:text-[var(--lp-on-pill)]"
               >
                 <TimelineIcon className="size-4" />
                 {t('timeline.viewTimeline')}
               </ToggleGroup.Item>
               <ToggleGroup.Item
                 value="list"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-muted data-[state=on]:bg-brand data-[state=on]:text-on-brand"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-muted data-[state=on]:bg-[var(--lp-pill)] data-[state=on]:text-[var(--lp-on-pill)]"
               >
                 <List className="size-4" aria-hidden />
                 {t('timeline.viewList')}
@@ -150,7 +146,7 @@ export function TimelinePage() {
         )}
 
         {/* legend, as in Figure 1 */}
-        <div className="border-t border-line-soft pt-4">
+        <div className="border-t border-[var(--lp-line)] pt-4">
           <p className="sr-only">{t('timeline.legend')}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {TYPES.map((type) => (

@@ -14,8 +14,8 @@ import { useRecordText } from '@/features/records/recordText'
 const PAD = 56
 const MIN_GAP = 96 // keeps date labels from colliding
 const MONTH_WEIGHT = 34 // extra room per log-month, so long gaps still read as long
-const HEIGHT = 300
-const AXIS_Y = 214
+const HEIGHT = 344
+const AXIS_Y = 256
 const ZOOMS = [1, 1.4, 1.96, 2.74]
 
 interface Props {
@@ -154,7 +154,7 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
         </div>
       </div>
 
-      <div ref={scrollRef} className="relative overflow-x-auto overflow-y-hidden rounded-lg [scrollbar-width:thin]">
+      <div ref={scrollRef} className="lp-dots relative overflow-x-auto overflow-y-hidden rounded-[20px] bg-surface-2/70 [scrollbar-width:thin]">
         <div
           role="group"
           aria-label={t('timeline.canvasLabel', { of: ownerPossessive })}
@@ -250,7 +250,7 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
               transition={{ duration: 0.18, delay: featured ? 0.7 : 0 }}
               className={cn(
                 'pointer-events-none absolute z-10 rounded-lg border-theme bg-surface p-3.5 text-left',
-                featured ? 'border-line-soft shadow-2' : 'border-brand/40 shadow-3',
+                featured ? 'border-[var(--lp-line)] shadow-2' : 'border-[var(--lp-ink)]/20 shadow-3',
               )}
               style={{ left: cardLeft, width: CARD_W, bottom: HEIGHT - AXIS_Y + 34 }}
             >
