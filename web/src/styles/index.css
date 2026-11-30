@@ -349,6 +349,17 @@ html[data-focus-mode='true'] [data-secondary] {
   }
 }
 
+/* The highlighted illness story: its dashed arcs march while a record is
+   pointed at or focused (user-started, stops on leave). */
+@keyframes mb-march {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.mb-march {
+  animation: mb-march 1.1s linear infinite;
+}
+
 /* Bottom-nav labels grow with the text-size setting, but less than body text
    (as iOS tab bars do), so five labelled tabs still fit a phone at 200%. */
 .mb-nav-label {

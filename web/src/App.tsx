@@ -43,8 +43,16 @@ const router = createBrowserRouter([
             path: 'home',
             lazy: () => import('@/features/home/HomePage').then((m) => ({ Component: m.HomePage })),
           },
+          {
+            path: 'timeline',
+            lazy: () => import('@/features/timeline/TimelinePage').then((m) => ({ Component: m.TimelinePage })),
+          },
+          {
+            path: 'records/:id',
+            lazy: () => import('@/features/records/RecordPage').then((m) => ({ Component: m.RecordPage })),
+          },
           // Screens still being built this week (Phase 1, steps 3–8).
-          ...['timeline', 'add', 'family', 'blood/request', 'settings/accessibility'].map((path) => ({
+          ...['records/:id/explain', 'add', 'family', 'blood/request', 'settings/accessibility'].map((path) => ({
             path,
             lazy: () => import('@/features/system/ComingSoon').then((m) => ({ Component: m.ComingSoon })),
           })),

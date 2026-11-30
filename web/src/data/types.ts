@@ -103,7 +103,7 @@ export interface HealthRecord {
   summary: Localized
   /** Records this one led to, drawn as dashed arcs (TL-08). */
   ledTo?: string[]
-  /** The original scan, shown beside the structured details (TL-10). */
+  /** Id of the original scan, shown beside the structured details (TL-10). */
   scan?: string
 }
 

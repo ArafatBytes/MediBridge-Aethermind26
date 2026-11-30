@@ -11,6 +11,15 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 **Legend:** ✅ done · 🚧 in progress · ⏳ not started · 👥 team task (not code)
 
+### Next up (in order)
+
+1. Screen 2 · Plain-Bangla explainer: read-along audio, picture schedule, questions for the doctor
+2. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
+3. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
+4. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
+5. Landing page; the simulated "paper → node" upload; the guided tour and persona switcher
+6. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
+
 ---
 
 ## Phase 0 — Kick-off and foundations
@@ -38,7 +47,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 | 1 | Core components | 🚧 | Done: Button, Card, Chip, record glyphs, theme picker, text-size slider, language switch, settings switches, app shell, sheet, toasts, skeletons, avatars. Still to build: the tick button and the audio player. |
 | 2 | Landing page | ⏳ | A temporary start page is in place, with a "Try the demo as Rima" button |
 | 3 | Core flow and guided tour | 🚧 | Home (Today) is built. The four screens still to come show a temporary "on its way" page until they land. |
-| 4 | Screen 1 · Timeline | ⏳ | TL-05–13 |
+| 4 | Screen 1 · Timeline | ✅ | TL-05–13, plus the record detail page with the original "scan" (TL-10, TL-11) |
 | 5 | Screen 2 · Explainer | ⏳ | EX-01–06 |
 | 6 | Screen 3 · Family dashboard | ⏳ | FC-01–07, HR-07 |
 | 7 | Screen 4 · Blood request | ⏳ | BB-03–11 |
@@ -90,12 +99,28 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 - The gentle hereditary reminder (HR-07). Its "Why am I seeing this?" sheet shows the exact rule row, its source and the consent behind it (SUP-06, HR-03, HR-04).
 - Doel's daily tip (DL-02), marked as general advice, not treatment, plus quick actions.
 
+**Screen 1 · Health timeline (`/timeline`)**
+- **Desktop: Figure 1, live.** Shape-coded nodes spring in, and dashed arcs link records to the record they led to (TL-06–08).
+  - The axis is time-aware: every gap has a fixed minimum, so labels never collide, plus room that grows with the months between records. "Show everything" fits the whole story, and the axis ends at a Today marker.
+  - Pointing at or focusing a record opens its summary card (TL-09) and lights up its whole illness story: related records stay bright, the arcs between them turn amber and march, and everything else dims. With nothing pointed at, the latest record is featured.
+  - Clicking opens the full record (TL-10). There are zoom buttons, and arrow, Home and End keys move between records, so nothing needs dragging (WCAG 2.5.7).
+- **Phones and the list view:** a vertical spine, newest first, grouped by year. Each card shows the summary and its "Led to" link, and a tap opens the record.
+- A person switcher (Abba, Rima, Ayra) kept in the URL (`?p=abba`); type filters using the same shapes, with counts; and the Figure 1 legend.
+- **Trend (TL-13):** HbA1c over time with the target band shaded, a plain-language summary, and a "See the numbers" table.
+
+**Record detail (`/records/:id`)**
+- The original paper beside the structured details on desktop; on phones, details first. Two sample "scans" are drawn as inline SVG paper, each with a faint "নমুনা · SAMPLE" watermark: Dr Farhana Islam's printed prescription and the Teesta Diagnostic Centre report. Both open full screen.
+- Medicines: the brand as printed (Seclo 20), then its generic name and strength (Omeprazole 20 mg), with a "Registry verified" chip that stamps in (TL-11). Each also shows what it is for in plain words, a picture schedule (sun, midday sun, moon and tablet count, EX-03) and before or after food.
+- Lab results show "High" or "Normal" with an icon and words. "Why?" opens the measured value, the reference rule, what it means and the rule's source (SUP-06).
+- Also shown: the verified blood group, hospital stays, vaccines, and linked records in both directions.
+- Actions: "Explain in plain Bangla" (leads to Screen 2, coming next) and "Turn on reminders" (a toast with the real dose times taken from the prescription).
+
 **For the team to double-check before the demo:** the five brand → generic mappings against the DGDA registry, the lab reference ranges, the EPI schedule, and the 120-day gap between donations. All of these are marked as starter rules for the physician adviser.
 
 **Quality checks passing on this commit**
 - TypeScript strict mode: no errors
 - ESLint, including `jsx-a11y` and the React hooks rules: no errors
-- axe-core (WCAG 2.2 AA tags) on `/`, `/design` and `/home`, including the open sheets, across all six themes in both languages: **0 violations**. One near-miss fixed: amber text on the light amber background measured 4.49:1, so the token was darkened to `#A14A07`, about 5.4:1.
+- axe-core (WCAG 2.2 AA tags) on `/`, `/design`, `/home`, `/timeline` and `/records/…`, including the open sheets, across all six themes in both languages: **0 violations**. One near-miss fixed: amber text on the light amber background measured 4.49:1, so the token was darkened to `#A14A07`, about 5.4:1.
 - Reflow at 200% text on 320px and 360px phones: **no horizontal scrolling**. Tab labels and large headings grow a little less than body text, so they still fit.
 - Production build: the main script is about 143 KB gzipped, and each page loads as a separate chunk
 
@@ -105,6 +130,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | Date | Change |
 |---|---|
+| 30 Nov 2026 | Screen 1: the health timeline (desktop Figure 1 with story mode, phone spine, list view, filters, person switcher, HbA1c trend) and the record detail page (sample scans, registry chips, picture schedule, lab flags with "Why?", linked records) |
 | 30 Nov 2026 | App shell (top bar, bottom tabs, desktop side rail, skip link, Focus Mode exit), the Accessibility quick panel, the Home (Today) screen, the "Why am I seeing this?" sheet, and sheet, toast, skeleton and avatar components |
 | 30 Nov 2026 | Doel character with five poses (added to `/design`); the invented family's mock data; the `DataSource` interface with TanStack Query hooks; and the donor matching rules (compatibility, a 120-day gap, ranking) |
 | 30 Nov 2026 | Frontend scaffold: Vite, React and TypeScript in `web/`; the Shetu design tokens with six themes; the accessibility settings store; Bangla and English text; self-hosted fonts; the `/design` page; the Doel app icon; and deploy configuration for Vercel and Netlify |

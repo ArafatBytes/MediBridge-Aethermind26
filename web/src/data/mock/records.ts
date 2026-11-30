@@ -177,7 +177,7 @@ const abba: HealthRecord[] = [
       en: 'HbA1c 8.1%: above the target range · Creatinine: normal',
     },
     ledTo: ['abba-2026-04-rx'],
-    scan: '/scans/lab-2026-03-12.svg',
+    scan: 'lab-2026-03-12',
   },
   {
     id: 'abba-2026-04-rx',
@@ -196,7 +196,7 @@ const abba: HealthRecord[] = [
       bn: 'Comprid 80 আর Seclo 20 যোগ · মোট ৫টি ওষুধ',
       en: 'Comprid 80 and Seclo 20 added · 5 medicines in all',
     },
-    scan: '/scans/rx-2026-04-02.svg',
+    scan: 'rx-2026-04-02',
   },
 ]
 
