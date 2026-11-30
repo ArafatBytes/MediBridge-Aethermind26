@@ -37,8 +37,29 @@ MediBridge is a web app for Bangladeshi families. It:
 
 ```
 docs/   Feature list, implementation plan and implementation status
-web/    The frontend: React, TypeScript and Vite (being added in Phase 1)
+web/    The frontend: React, TypeScript, Vite and Tailwind CSS
 ```
+
+## Run the prototype locally
+
+You need Node.js 20.19 or newer.
+
+```bash
+cd web
+npm install
+npm run dev        # open http://localhost:5173
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks and builds the production site into `web/dist` |
+| `npm run preview` | Serves the production build locally |
+| `npm run lint` | Runs ESLint, including the accessibility rules |
+
+**Pages so far:** `/` (temporary start page) and `/design` (the Shetu design system: colours, themes, record shapes and type).
+
+**Deploying:** on Vercel or Netlify, set the project's root directory to `web`. The single-page-app rewrites are already in `web/vercel.json` and `web/public/_redirects`.
 
 ## AI and third-party tools
 
@@ -56,7 +77,26 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 
 **AI-generated images and video:** none. Doel, the mascot, is the team's own artwork from the proposal, redrawn as SVG.
 
-**Open-source tools:** listed here as they are added.
+**Open-source tools**
+
+| Tool | Licence | What it is used for |
+|---|---|---|
+| React and React DOM | MIT | The user interface |
+| Vite | MIT | Development server and production build |
+| TypeScript | Apache-2.0 | Type checking |
+| Tailwind CSS | MIT | Styling, on top of our own design tokens |
+| Radix UI | MIT | Accessible building blocks (switches, sliders, dialogs) |
+| Motion | MIT | Animation, with reduced-motion support |
+| React Router | MIT | Page routing |
+| i18next and react-i18next | MIT | Bangla and English text |
+| Zustand | MIT | Saving the reader's accessibility settings |
+| TanStack Query | MIT | Data loading |
+| d3-scale, d3-time, d3-shape | ISC | Timeline and chart geometry |
+| Lucide | ISC | Icons |
+| clsx and tailwind-merge | MIT | Combining class names |
+| Hind Siliguri, Anek Bangla and OpenDyslexic fonts (via Fontsource) | SIL Open Font License | Bangla and Latin text; the dyslexia-friendly option |
+| ESLint, typescript-eslint, eslint-plugin-jsx-a11y, eslint-plugin-react-hooks | MIT | Code and accessibility linting |
+| Playwright and axe-core | Apache-2.0 / MPL-2.0 | Screenshots and automated accessibility checks during development |
 
 ## Licence
 

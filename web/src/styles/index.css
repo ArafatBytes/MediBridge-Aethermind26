@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Only design tokens are available as colours: no raw palette utilities. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Spacing is in px, text is in rem, like Android's dp/sp: the text-size
+     setting (AX-03) enlarges text without ballooning paddings, so layouts
+     still fit a 320px phone at 200%. */
+  --spacing: 4px;
+}
+
+/* Large headings grow less than body text at big text sizes (as iOS Dynamic
+   Type does); body text still reaches the full 200%. */
+@theme inline {
+  --text-2xl: calc(1.5rem * (0.25 / var(--mb-text-scale) + 0.75));
+  --text-3xl: calc(1.875rem * (0.4 / var(--mb-text-scale) + 0.6));
+  --text-4xl: calc(2.25rem * (0.5 / var(--mb-text-scale) + 0.5));
+  --text-5xl: calc(3rem * (0.55 / var(--mb-text-scale) + 0.45));
+  --text-6xl: calc(3.75rem * (0.6 / var(--mb-text-scale) + 0.4));
+}
+
+@theme inline {
+  --color-bg: var(--mb-bg);
+  --color-surface: var(--mb-surface);
+  --color-surface-2: var(--mb-surface-2);
+  --color-line: var(--mb-line);
+  --color-line-soft: var(--mb-line-soft);
+  --color-ink: var(--mb-ink);
+  --color-muted: var(--mb-muted);
+  --color-brand: var(--mb-brand);
+  --color-brand-hover: var(--mb-brand-hover);
+  --color-brand-strong: var(--mb-brand-strong);
+  --color-brand-soft: var(--mb-brand-soft);
+  --color-on-brand: var(--mb-on-brand);
+  --color-accent: var(--mb-accent);
+  --color-accent-strong: var(--mb-accent-strong);
+  --color-accent-soft: var(--mb-accent-soft);
+  --color-accent-bright: var(--mb-accent-bright);
+  --color-on-accent: var(--mb-on-accent);
+  --color-danger: var(--mb-danger);
+  --color-danger-soft: var(--mb-danger-soft);
+  --color-info: var(--mb-info);
+  --color-info-soft: var(--mb-info-soft);
+  --color-ember: var(--mb-ember);
+  --color-focus: var(--mb-focus);
+  --color-rx: var(--mb-rx);
+  --color-lab: var(--mb-lab);
+  --color-stay: var(--mb-stay);
+  --color-vax: var(--mb-vax);
+  --color-linked: var(--mb-linked);
+  --color-rx-soft: var(--mb-rx-soft);
+  --color-lab-soft: var(--mb-lab-soft);
+  --color-stay-soft: var(--mb-stay-soft);
+  --color-vax-soft: var(--mb-vax-soft);
+
+  --font-sans: var(--mb-font-body);
+  --font-display: var(--mb-font-display);
+
+  --radius-sm: var(--mb-radius-sm);
+  --radius-md: var(--mb-radius);
+  --radius-lg: var(--mb-radius-lg);
+  --radius-xl: var(--mb-radius-xl);
+
+  --shadow-1: var(--mb-shadow-1);
+  --shadow-2: var(--mb-shadow-2);
+  --shadow-3: var(--mb-shadow-3);
+
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Variants for the accessibility settings set on <html> */
+@custom-variant simple (&:where([data-simple='true'], [data-simple='true'] *));
+@custom-variant focus-mode (&:where([data-focus-mode='true'], [data-focus-mode='true'] *));
+@custom-variant reduce-motion (&:where([data-motion='reduce'], [data-motion='reduce'] *));
+@custom-variant theme-dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant theme-contrast (&:where([data-theme='contrast'], [data-theme='contrast'] *));
+
+@layer base {
+  html {
+    /* Every size is in rem, so this one value scales the whole app (AX-03). */
+    font-size: calc(100% * var(--mb-text-scale, 1));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--mb-bg);
+    color: var(--mb-ink);
+    scroll-padding-top: 5rem;
+  }
+
+  html[data-simple='true'] {
+    font-size: calc(112.5% * var(--mb-text-scale, 1));
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--mb-font-body);
+    /* Bangla vowel signs and conjuncts need generous line height. */
+    line-height: 1.7;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--mb-font-display);
+    line-height: 1.28;
+    text-wrap: balance;
+    /* At 200% text on a tiny screen, a long word may break rather than overflow. */
+    overflow-wrap: anywhere;
+  }
+
+  /* Tighter tracking reads well in English headings. Never letter-space Bangla:
+     it breaks the headstroke (মাত্রা) that joins the letters. */
+  h1:lang(en),
+  h2:lang(en) {
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mb-focus);
+    outline-offset: 2px;
+  }
+
+  [data-theme='contrast'] :focus-visible {
+    outline-width: 4px;
+    box-shadow: 0 0 0 7px #ffd400;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--mb-accent-bright) 38%, transparent);
+    color: var(--mb-ink);
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Dyslexia-friendly reading (AX-11): wider word spacing and line height for all
+   text; the dyslexia font and letter spacing for English text only. */
+html[data-dyslexia='true'] body {
+  word-spacing: 0.16em;
+  line-height: 1.95;
+}
+
+html[data-dyslexia='true'] :lang(en) {
+  font-family: var(--mb-font-dyslexic);
+  letter-spacing: 0.03em;
+}
+
+html[data-dyslexia='true'] :lang(bn) {
+  font-family: var(--mb-font-body);
+  letter-spacing: normal;
+}
+
+/* Reduced motion (AX-12): honoured from the system or the in-app setting. */
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Focus Mode (AX-10): secondary regions step aside. */
+html[data-focus-mode='true'] [data-secondary] {
+  display: none !important;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility border-theme {
+  border-width: var(--mb-border-w);
+}

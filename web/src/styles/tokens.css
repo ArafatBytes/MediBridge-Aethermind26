@@ -1,0 +1,249 @@
+/*
+ * Shetu (সেতু) design tokens.
+ *
+ * Every colour in the app comes from these variables. Themes only redefine
+ * variables; components never use raw hex values.
+ *
+ * Default palette: sampled from the MediBridge proposal PDF.
+ * Colour-safe palettes: chosen by simulating protanopia, deuteranopia and
+ * tritanopia (Machado et al. 2009) and maximising the smallest CIEDE2000
+ * difference between record colours, with at least 3.4:1 contrast on white.
+ *   red-green safe   min ΔE00 ≈ 35.5 (protan/deutan)
+ *   blue-yellow safe min ΔE00 ≈ 38.8 (tritan)
+ */
+
+/* The colour-safe themes start from the full default palette, so a theme
+   preview nested inside the dark theme still shows its true colours. */
+:root,
+[data-theme='default'],
+[data-theme='cvd-rg'],
+[data-theme='cvd-by'] {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --mb-bg: #f5faf9;
+  --mb-surface: #ffffff;
+  --mb-surface-2: #eef6f4;
+  --mb-line: #c7dedb;
+  --mb-line-soft: #e1eeec;
+  --mb-ink: #1c2430;
+  --mb-muted: #475569;
+
+  /* Brand (teal) */
+  --mb-brand: #0b5e5e;
+  --mb-brand-hover: #094b4b;
+  --mb-brand-strong: #0b4f4f;
+  --mb-brand-soft: #e6f4f1;
+  --mb-on-brand: #ffffff;
+
+  /* Accent (amber) */
+  --mb-accent: #d97706;
+  --mb-accent-strong: #b45309;
+  --mb-accent-soft: #fdf1dc;
+  --mb-accent-bright: #f59e0b;
+  --mb-on-accent: #1c2430;
+
+  /* Status */
+  --mb-danger: #b91c1c;
+  --mb-danger-soft: #fdecec;
+  --mb-info: #1d4ed8;
+  --mb-info-soft: #e8eefc;
+  --mb-ember: #7c2d12;
+  --mb-focus: #0f766e;
+
+  /* Record types (Figure 1 of the proposal) */
+  --mb-rx: #0f766e;
+  --mb-lab: #d97706;
+  --mb-stay: #b91c1c;
+  --mb-vax: #1d4ed8;
+  --mb-linked: #64748b;
+  --mb-rx-soft: #e6f4f1;
+  --mb-lab-soft: #fdf1dc;
+  --mb-stay-soft: #fdecec;
+  --mb-vax-soft: #e8eefc;
+
+  /* Glyph fill styles; the monochrome theme switches some to outlines */
+  --mb-glyph-rx-fill: var(--mb-rx);
+  --mb-glyph-lab-fill: var(--mb-lab);
+  --mb-glyph-stay-fill: var(--mb-stay);
+  --mb-glyph-vax-fill: var(--mb-vax);
+  --mb-glyph-vax-dash: none;
+
+  /* Doel, the mascot (from the proposal artwork) */
+  --mb-doel-body: #1f2937;
+  --mb-doel-light: #ffffff;
+  --mb-doel-eye: #111111;
+  --mb-doel-accent: #f59e0b;
+
+  /* Shape and depth */
+  --mb-radius-sm: 0.5rem;
+  --mb-radius: 0.875rem;
+  --mb-radius-lg: 1.25rem;
+  --mb-radius-xl: 1.75rem;
+  --mb-border-w: 1px;
+  --mb-shadow-1: 0 1px 2px rgb(11 79 79 / 0.06), 0 1px 3px rgb(11 79 79 / 0.08);
+  --mb-shadow-2: 0 6px 16px -4px rgb(11 79 79 / 0.14), 0 2px 6px -2px rgb(11 79 79 / 0.08);
+  --mb-shadow-3: 0 24px 48px -16px rgb(11 79 79 / 0.28), 0 8px 16px -8px rgb(11 79 79 / 0.12);
+
+  /* Type */
+  --mb-font-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --mb-font-display: 'Anek Bangla Variable', 'Hind Siliguri', system-ui, sans-serif;
+  --mb-font-dyslexic: 'OpenDyslexic', 'Hind Siliguri', sans-serif;
+  --mb-text-scale: 1;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --mb-bg: #0a1517;
+  --mb-surface: #0f1e21;
+  --mb-surface-2: #142a2e;
+  --mb-line: #24403f;
+  --mb-line-soft: #1a3134;
+  --mb-ink: #e6efef;
+  --mb-muted: #a2b5b7;
+  --mb-brand: #2dd4bf;
+  --mb-brand-hover: #5eead4;
+  --mb-brand-strong: #99f6e4;
+  --mb-brand-soft: #0f302e;
+  --mb-on-brand: #042f2b;
+  --mb-accent: #fbbf24;
+  --mb-accent-strong: #fcd34d;
+  --mb-accent-soft: #2b2210;
+  --mb-accent-bright: #f59e0b;
+  --mb-on-accent: #1f1300;
+  --mb-danger: #f87171;
+  --mb-danger-soft: #3a1717;
+  --mb-info: #60a5fa;
+  --mb-info-soft: #152540;
+  --mb-ember: #fdba74;
+  --mb-focus: #5eead4;
+  --mb-rx: #2dd4bf;
+  --mb-lab: #fbbf24;
+  --mb-stay: #f87171;
+  --mb-vax: #60a5fa;
+  --mb-linked: #8fa3a6;
+  --mb-rx-soft: #0f302e;
+  --mb-lab-soft: #2b2210;
+  --mb-stay-soft: #3a1717;
+  --mb-vax-soft: #152540;
+  --mb-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --mb-shadow-2: 0 8px 20px -6px rgb(0 0 0 / 0.55);
+  --mb-shadow-3: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+}
+
+[data-theme='contrast'] {
+  --mb-bg: #ffffff;
+  --mb-surface: #ffffff;
+  --mb-surface-2: #f2f2f2;
+  --mb-line: #000000;
+  --mb-line-soft: #595959;
+  --mb-ink: #000000;
+  --mb-muted: #262626;
+  --mb-brand: #00403d;
+  --mb-brand-hover: #002a28;
+  --mb-brand-strong: #002a28;
+  --mb-brand-soft: #ddf2ee;
+  --mb-on-brand: #ffffff;
+  --mb-accent: #8a4300;
+  --mb-accent-strong: #6b3400;
+  --mb-accent-soft: #fff0d6;
+  --mb-accent-bright: #b35c00;
+  --mb-on-accent: #ffffff;
+  --mb-danger: #8b0000;
+  --mb-danger-soft: #ffe3e3;
+  --mb-info: #002c8a;
+  --mb-info-soft: #e1e9ff;
+  --mb-ember: #5c1a05;
+  --mb-focus: #000000;
+  --mb-rx: #00504a;
+  --mb-lab: #8a4300;
+  --mb-stay: #8b0000;
+  --mb-vax: #002c8a;
+  --mb-linked: #262626;
+  --mb-rx-soft: #ddf2ee;
+  --mb-lab-soft: #fff0d6;
+  --mb-stay-soft: #ffe3e3;
+  --mb-vax-soft: #e1e9ff;
+  --mb-border-w: 2px;
+  --mb-shadow-1: none;
+  --mb-shadow-2: none;
+  --mb-shadow-3: none;
+}
+
+/* Safe for protanopia and deuteranopia */
+[data-theme='cvd-rg'] {
+  --mb-accent: #c77905;
+  --mb-accent-strong: #8f5500;
+  --mb-danger: #660000;
+  --mb-danger-soft: #f5e5e5;
+  --mb-info: #030b63;
+  --mb-info-soft: #e6e7f3;
+  --mb-rx: #1497b8;
+  --mb-lab: #c77905;
+  --mb-stay: #660000;
+  --mb-vax: #030b63;
+  --mb-rx-soft: #e2f3f8;
+  --mb-lab-soft: #fbf0dc;
+  --mb-stay-soft: #f5e5e5;
+  --mb-vax-soft: #e6e7f3;
+}
+
+/* Safe for tritanopia */
+[data-theme='cvd-by'] {
+  --mb-accent: #db6906;
+  --mb-accent-strong: #9a4600;
+  --mb-accent-bright: #f08a24;
+  --mb-info: #068eef;
+  --mb-info-soft: #e1f0fd;
+  --mb-rx: #0f2e2b;
+  --mb-lab: #db6906;
+  --mb-stay: #3d000f;
+  --mb-vax: #068eef;
+  --mb-rx-soft: #e3eeec;
+  --mb-lab-soft: #fcebdc;
+  --mb-stay-soft: #f2e3e6;
+  --mb-vax-soft: #e1f0fd;
+}
+
+/* No colour vision: meaning comes from shape, fill style and lightness */
+[data-theme='mono'] {
+  --mb-bg: #f6f6f6;
+  --mb-surface: #ffffff;
+  --mb-surface-2: #efefef;
+  --mb-line: #cfcfcf;
+  --mb-line-soft: #e4e4e4;
+  --mb-ink: #111111;
+  --mb-muted: #474747;
+  --mb-brand: #1f1f1f;
+  --mb-brand-hover: #000000;
+  --mb-brand-strong: #111111;
+  --mb-brand-soft: #ececec;
+  --mb-on-brand: #ffffff;
+  --mb-accent: #3d3d3d;
+  --mb-accent-strong: #2b2b2b;
+  --mb-accent-soft: #efefef;
+  --mb-accent-bright: #5c5c5c;
+  --mb-on-accent: #ffffff;
+  --mb-danger: #111111;
+  --mb-danger-soft: #e6e6e6;
+  --mb-info: #3d3d3d;
+  --mb-info-soft: #efefef;
+  --mb-ember: #2b2b2b;
+  --mb-focus: #000000;
+  --mb-rx: #111111;
+  --mb-lab: #3a3a3a;
+  --mb-stay: #555555;
+  --mb-vax: #6e6e6e;
+  --mb-linked: #6b6b6b;
+  --mb-rx-soft: #ececec;
+  --mb-lab-soft: #ececec;
+  --mb-stay-soft: #ececec;
+  --mb-vax-soft: #ececec;
+  --mb-glyph-lab-fill: var(--mb-surface);
+  --mb-glyph-vax-fill: var(--mb-surface);
+  --mb-glyph-vax-dash: 3 2.2;
+  --mb-doel-accent: #8a8a8a;
+  --mb-shadow-1: 0 1px 2px rgb(0 0 0 / 0.08);
+  --mb-shadow-2: 0 6px 16px -4px rgb(0 0 0 / 0.14);
+  --mb-shadow-3: 0 24px 48px -16px rgb(0 0 0 / 0.25);
+}

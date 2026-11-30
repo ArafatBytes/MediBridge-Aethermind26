@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bn" data-theme="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B5E5E" />
+    <meta
+      name="description"
+      content="MediBridge turns a family's paper prescriptions and lab reports into one health timeline, explained in plain Bangla."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MediBridge · মেডিব্রিজ</title>
+    <script>
+      // Apply saved accessibility settings before the first paint, so a returning
+      // user never sees the wrong theme or text size flash.
+      ;(function () {
+        try {
+          var raw = localStorage.getItem('medibridge-settings')
+          if (!raw) return
+          var s = (JSON.parse(raw) || {}).state || {}
+          var root = document.documentElement
+          if (s.language) root.lang = s.language
+          if (s.theme) root.setAttribute('data-theme', s.theme)
+          if (s.textScale) root.style.setProperty('--mb-text-scale', String(s.textScale))
+          if (s.simpleMode) root.setAttribute('data-simple', 'true')
+          if (s.dyslexia) root.setAttribute('data-dyslexia', 'true')
+          if (s.motion === 'reduce') root.setAttribute('data-motion', 'reduce')
+        } catch (e) {
+          /* storage unavailable: defaults apply */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
