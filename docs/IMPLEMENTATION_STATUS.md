@@ -13,11 +13,10 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 ### Next up (in order)
 
-1. Screen 3 · Family dashboard: live doses, the missed-dose alert, roles, Ayra's vaccines
-2. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
-3. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
-4. The simulated "paper → node" upload; the guided tour and persona switcher
-5. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
+1. Screen 4 · Blood request: four steps against a timer, ranked donors, provenance cards
+2. Screen 5 · Accessibility panel: the full page, including focus sounds and read-aloud
+3. The simulated "paper → node" upload; the guided tour and persona switcher
+4. Deploy (connect the repo to Vercel or Netlify with root directory `web`) and run QA on real Android phones
 
 ---
 
@@ -48,7 +47,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 | 3 | Core flow and guided tour | 🚧 | Home (Today) is built. The four screens still to come show a temporary "on its way" page until they land. |
 | 4 | Screen 1 · Timeline | ✅ | TL-05–13, plus the record detail page with the original "scan" (TL-10, TL-11) |
 | 5 | Screen 2 · Explainer | ✅ | EX-01–06 at `/records/:id/explain`, for every prescription and lab report. Recorded human voice clips still to come from the team |
-| 6 | Screen 3 · Family dashboard | ⏳ | FC-01–07, HR-07 |
+| 6 | Screen 3 · Family dashboard | ✅ | FC-01–07, HR-07 at `/family`. FC-05 (release) shown as Light, as planned |
 | 7 | Screen 4 · Blood request | ⏳ | BB-03–11 |
 | 8 | Screen 5 · Accessibility panel | 🚧 | The controls exist and already work (themes, text size, Simple Mode, dyslexia, motion). The panel screen itself is still to build. |
 | 9 | Demo extras: persona switcher, sample-data ribbon, social preview, favicon | 🚧 | Favicon and the "Prototype · sample data" ribbon done |
@@ -160,6 +159,21 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 - **Questions for the doctor (EX-04):** the questions come from rules, for example a low-sugar question when gliclazide is prescribed, or a goal question when HbA1c is high. You tick which ones to ask, and "Send to the family" is simulated.
 - **Safety:** a "not medical advice" note, and safety lines such as "never stop a medicine without asking the doctor", each citing its starter rule.
 
+**Screen 3 · Family dashboard (`/family`)**
+- **Missed-dose alert (FC-03):**
+  - It shows Abba's night medicines by brand and an alert trail: the reminder to his phone at 9 pm, the two-hour grace period ending at 11 pm, and Rima alerted in the app with SMS as a backup.
+  - "Call Abba" is simulated. "Took it late" turns the alert into a green confirmation with Undo, and the week grid and adherence ring update live (12/14 → 13/14).
+- **Abba's card (FC-02, FC-04):**
+  - His relation, his access level and a "lives in Rangpur · you follow from Dhaka" pill.
+  - The weekly ring, and the last seven days plus today as a real table. Each cell is a shape and a word as well as a colour: taken, taken late, missed, due, later today. A screen reader reads each cell's day and status.
+  - A "Remind Abba now" button for tonight's dose, his current medicines, and links to his timeline and the medicines explainer.
+- **Ayra's card (VX-01):** her age in years and months, the next vaccine with a countdown, her EPI visits as a row of ticks with the next one dashed, and a link to her vaccine schedule.
+- **Rima's card (HR-07):** her verified blood group, the gentle hereditary reminder with "Why am I seeing this?", and her own records.
+- **Who can see what (FC-05, FC-06):**
+  - Every member shows whether they share conditions for family reminders, and a "Can view / Can manage" switch (changes are simulated with a toast).
+  - Ayra has "Release to independence", explained and available from age 18.
+  - There is an "Invite a relative far away" card.
+
 **For the team to double-check before the demo:** the five brand → generic mappings against the DGDA registry, the lab reference ranges, the EPI schedule, and the 120-day gap between donations. All of these are marked as starter rules for the physician adviser.
 
 **Quality checks passing on this commit**
@@ -175,6 +189,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | Date | Change |
 |---|---|
+| 1 Dec 2026 | Screen 3: the family dashboard, with the missed-dose alert and its trail, "took it late", the weekly dose table, Ayra's vaccines, the hereditary reminder, access roles, release to independence and invites |
 | 1 Dec 2026 | Screen 2: the plain-language explainer, with fact-cited sentences, the read-along player with Doel, picture schedules, questions for the doctor and the facts list. Lab values now keep their decimal (creatinine 1.0) |
 | 30 Nov 2026 | Timeline, trend card and record detail restyled in the approved look |
 | 30 Nov 2026 | The approved landing look made app-wide: global look tokens, pill buttons, softer cards, floating sheets, a glass shell (top bar, phone dock, desktop rail) and a restyled Home screen |

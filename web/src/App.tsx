@@ -55,8 +55,12 @@ const router = createBrowserRouter([
             path: 'records/:id/explain',
             lazy: () => import('@/features/explain/ExplainPage').then((m) => ({ Component: m.ExplainPage })),
           },
+          {
+            path: 'family',
+            lazy: () => import('@/features/family/FamilyPage').then((m) => ({ Component: m.FamilyPage })),
+          },
           // Screens still being built this week (Phase 1, steps 3–8).
-          ...['add', 'family', 'blood/request', 'settings/accessibility'].map((path) => ({
+          ...['add', 'blood/request', 'settings/accessibility'].map((path) => ({
             path,
             lazy: () => import('@/features/system/ComingSoon').then((m) => ({ Component: m.ComingSoon })),
           })),
