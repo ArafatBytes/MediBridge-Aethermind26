@@ -25,13 +25,16 @@ export function LandingPlaceholder() {
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg">
-            <Link to="/design">
-              {t('landing.seeDesign')}
+            <Link to="/home">
+              {t('landing.tryDemo')}
               <ArrowRight aria-hidden />
             </Link>
           </Button>
-          <LanguageSwitch />
+          <Button asChild size="lg" variant="secondary">
+            <Link to="/design">{t('landing.seeDesign')}</Link>
+          </Button>
         </div>
+        <LanguageSwitch />
       </Card>
     </main>
   )

@@ -22,6 +22,8 @@ export interface Person {
   name: Localized
   /** Short name used across the app, e.g. "Abba". */
   shortName: Localized
+  /** Grammatical forms for natural Bangla: "আব্বার" (Abba's), "আব্বাকে" (to Abba). */
+  forms: { possessive: Localized; objective: Localized }
   birthDate: string
   sex: 'female' | 'male'
   city: Localized

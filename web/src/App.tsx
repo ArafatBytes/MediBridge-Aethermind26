@@ -35,6 +35,21 @@ const router = createBrowserRouter([
         path: 'design',
         lazy: () => import('@/features/design/DesignPage').then((m) => ({ Component: m.DesignPage })),
       },
+      {
+        // Every in-app screen sits inside the shell (navigation, settings, toasts).
+        lazy: () => import('@/components/layout/AppShell').then((m) => ({ Component: m.AppShell })),
+        children: [
+          {
+            path: 'home',
+            lazy: () => import('@/features/home/HomePage').then((m) => ({ Component: m.HomePage })),
+          },
+          // Screens still being built this week (Phase 1, steps 3–8).
+          ...['timeline', 'add', 'family', 'blood/request', 'settings/accessibility'].map((path) => ({
+            path,
+            lazy: () => import('@/features/system/ComingSoon').then((m) => ({ Component: m.ComingSoon })),
+          })),
+        ],
+      },
       { path: '*', Component: NotFound },
     ],
   },
