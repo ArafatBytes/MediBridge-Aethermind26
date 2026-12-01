@@ -88,8 +88,12 @@ export const PEOPLE: Record<string, Person> = {
     sex: 'female',
     city: { bn: 'চট্টগ্রাম', en: 'Chattogram' },
     bloodGroup: 'B+',
-    allergies: [],
-    conditions: [],
+    bloodGroupVerifiedBy: 'nasima-2024-05-lab',
+    allergies: [{ bn: 'সালফা জাতীয় ওষুধ', en: 'Sulfa medicines' }],
+    conditions: [
+      { bn: 'হাইপোথাইরয়েডিজম (থাইরয়েড কম কাজ করে)', en: 'Hypothyroidism (underactive thyroid)' },
+      { bn: 'উচ্চ রক্তচাপ', en: 'High blood pressure' },
+    ],
     hue: 14,
   },
 }

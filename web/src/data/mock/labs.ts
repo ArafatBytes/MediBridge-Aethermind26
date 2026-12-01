@@ -77,4 +77,34 @@ export function haemoglobin(value: number): LabValue {
   }
 }
 
+export function tsh(value: number): LabValue {
+  return {
+    id: 'tsh',
+    label: { bn: 'টিএসএইচ (TSH)', en: 'TSH' },
+    value,
+    unit: 'mIU/L',
+    reference: { bn: 'স্বাভাবিক ০.৪–৪.০', en: 'normal 0.4–4.0' },
+    flag: value > 4 ? 'high' : value < 0.4 ? 'low' : 'normal',
+    meaning: {
+      bn: 'থাইরয়েড গ্রন্থিকে কাজ করতে বলে যে হরমোন। থাইরয়েড কম কাজ করলে এটি বেড়ে যায়।',
+      en: 'The hormone that tells the thyroid gland to work. It rises when the thyroid is underactive.',
+    },
+  }
+}
+
+export function freeT4(value: number): LabValue {
+  return {
+    id: 'ft4',
+    label: { bn: 'ফ্রি টি৪ (FT4)', en: 'Free T4' },
+    value,
+    unit: 'ng/dL',
+    reference: { bn: 'স্বাভাবিক ০.৮–১.৮', en: 'normal 0.8–1.8' },
+    flag: value > 1.8 ? 'high' : value < 0.8 ? 'low' : 'normal',
+    meaning: {
+      bn: 'থাইরয়েড গ্রন্থির তৈরি মূল হরমোন, রক্তে যতটা আছে তার মাপ।',
+      en: 'The main hormone made by the thyroid gland, as measured in the blood.',
+    },
+  }
+}
+
 export const bloodGroupFinding = (value: Localized) => ({ label: { bn: 'রক্তের গ্রুপ', en: 'Blood group' }, value })

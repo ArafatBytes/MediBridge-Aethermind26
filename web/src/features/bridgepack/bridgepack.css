@@ -1,0 +1,92 @@
+/*
+ * BP-01 · Printing the Bridge Pack: only the sheet, in black on white, on one
+ * A4 page. Every rule is scoped to a page that holds a sheet, so printing any
+ * other screen is untouched.
+ */
+
+/* A named page, so only a printed sheet takes A4 and these margins. */
+@page bridgepack {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  /* Paper has one text size, whatever size the screen uses (AX-03 and Simple Mode are screen settings). */
+  html:has(.bp-sheet) {
+    font-size: 8.25pt !important;
+    color-scheme: light !important;
+  }
+
+  /* Everything that is not the sheet, or a box on the way down to it, leaves the page:
+     the app shell, the controls, toasts and any open panel. */
+  body *:not(.bp-sheet, .bp-sheet *, :has(.bp-sheet)) {
+    display: none !important;
+  }
+
+  /* The boxes around the sheet stop adding space, backgrounds and effects. */
+  :has(.bp-sheet) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* The sheet reads its colours from the design tokens, so black on white is a change of tokens:
+     a dark or colour-safe screen theme never reaches the paper. Record glyphs keep their shapes
+     and take the monochrome theme's fills (AX-02). */
+  .bp-sheet {
+    --mb-surface: white;
+    --mb-surface-2: white;
+    --mb-ink: black;
+    --mb-muted: rgb(0 0 0 / 0.72);
+    --mb-line: rgb(0 0 0 / 0.4);
+    --mb-line-soft: rgb(0 0 0 / 0.25);
+    --mb-brand: black;
+    --mb-brand-strong: black;
+    --mb-on-brand: white;
+    --mb-doel-accent: white;
+    --mb-rx: black;
+    --mb-lab: black;
+    --mb-stay: black;
+    --mb-vax: black;
+    --mb-glyph-rx-fill: black;
+    --mb-glyph-lab-fill: white;
+    --mb-glyph-stay-fill: rgb(0 0 0 / 0.55);
+    --mb-glyph-vax-fill: white;
+    --mb-glyph-vax-dash: 3 2.2;
+    --lp-muted: rgb(0 0 0 / 0.72);
+    --lp-line: rgb(0 0 0 / 0.25);
+    --lp-line-strong: rgb(0 0 0 / 0.4);
+    --lp-damp: 1;
+    /* Tailwind's spacing unit: every gap and padding inside the sheet tightens with the smaller type. */
+    --spacing: 2.5px;
+
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+    line-height: 1.45 !important;
+    page: bridgepack;
+  }
+
+  .bp-sheet section,
+  .bp-sheet [role='row'],
+  .bp-sheet li {
+    break-inside: avoid;
+  }
+}

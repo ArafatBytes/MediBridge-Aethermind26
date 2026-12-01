@@ -78,4 +78,48 @@ export const MEDICINES = {
     manufacturer: 'Beximco Pharmaceuticals',
     registryVerified: true,
   },
+  // Nasima's medicines (Shahed's family). "Napa 500, only when needed" is left out on purpose: a
+  // pattern must be doses per part of day ("1+0+1") for the picture schedule and the explainer to read true.
+  thyrox50: {
+    id: 'thyrox50',
+    brand: 'Thyrox 50',
+    generic: 'Levothyroxine',
+    strength: '50 mcg',
+    form: tablet,
+    pattern: '1+0+0',
+    food: 'before',
+    purpose: {
+      bn: 'থাইরয়েড হরমোনের ঘাটতি পূরণ করে।',
+      en: 'Replaces the thyroid hormone the body is not making enough of.',
+    },
+    manufacturer: 'Renata Limited',
+    registryVerified: true,
+  },
+  angilock50: {
+    id: 'angilock50',
+    brand: 'Angilock 50',
+    generic: 'Losartan potassium',
+    strength: '50 mg',
+    form: tablet,
+    pattern: '1+0+0',
+    food: 'any',
+    purpose: { bn: 'উচ্চ রক্তচাপ কমায়।', en: 'Lowers high blood pressure.' },
+    manufacturer: 'Square Pharmaceuticals',
+    registryVerified: true,
+  },
+  calboD: {
+    id: 'calboD',
+    brand: 'Calbo-D',
+    generic: 'Calcium + vitamin D3',
+    strength: '500 mg + 200 IU',
+    form: tablet,
+    pattern: '0+0+1',
+    food: 'after',
+    purpose: {
+      bn: 'ক্যালসিয়াম আর ভিটামিন ডি জোগায়, হাড় মজবুত রাখতে সাহায্য করে।',
+      en: 'Gives calcium and vitamin D, which help keep bones strong.',
+    },
+    manufacturer: 'Square Pharmaceuticals',
+    registryVerified: true,
+  },
 } satisfies Record<string, Medicine>
