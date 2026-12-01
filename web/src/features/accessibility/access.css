@@ -1,0 +1,55 @@
+/* Styles for the accessibility panel (Screen 5) and its top-bar controls. */
+
+/* The "Standard" card of the before-and-after preview shows the app untouched,
+   so it must ignore the reader's own dyslexia setting (AX-11). */
+.ax-standard {
+  word-spacing: normal;
+}
+
+html[data-dyslexia='true'] .ax-standard :lang(en),
+html[data-dyslexia='true'] .ax-standard :lang(bn) {
+  font-family: var(--mb-font-body);
+  letter-spacing: normal;
+}
+
+/* The sample card comes from the landing page, where it has more room. Here its
+   lab chips may wrap, so 200% text on a small phone stays inside the card (AX-03). */
+.ax-preview span {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+/* "Now playing": the bars of the sound icon rise and fall while a focus sound
+   plays. The Stop button beside it ends the sound and the movement together
+   (WCAG 2.2.2), and reduced motion holds the bars still. */
+@keyframes ax-bar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ax-playing path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ax-bar 1.2s ease-in-out infinite;
+}
+
+.ax-playing path:nth-child(2n) {
+  animation-delay: -0.4s;
+}
+
+.ax-playing path:nth-child(3n) {
+  animation-delay: -0.8s;
+}
+
+/* Focus Mode (AX-10) hides the side rail. Without this the screen would drop
+   into the rail's narrow grid column on desktop instead of using the full width. */
+@media (min-width: 64rem) {
+  html[data-focus-mode='true'] .lp > div:has(> #main) {
+    grid-column: 1 / -1;
+  }
+}

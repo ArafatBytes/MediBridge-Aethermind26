@@ -1,15 +1,32 @@
 import { ArrowRight, BookOpenText, Focus, Hand } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { Sheet } from '@/components/ui/Sheet'
 import { useSettings } from '@/state/settings'
-import { LanguageSwitch, MotionPicker, SettingSwitch, TextSizeControl, ThemePicker } from './controls'
+import { LanguageSwitch, MotionPicker, NowPlaying, SettingSwitch, TextSizeControl, ThemePicker } from './controls'
 
 /** The most-used settings, one tap away from every screen (AX-18). */
 export function QuickPanel({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t } = useTranslation()
   const { simpleMode, dyslexia, focusMode, update } = useSettings()
+  const opener = useRef<HTMLElement | null>(null)
+
+  // The panel opens from the top bar's Accessibility button, which is not a Radix trigger, so Radix cannot hand focus
+  // back on close. It goes back here instead (WCAG 2.4.3), or to the screen when Focus Mode has hidden the button.
+  // "See all settings" changes screen, and the shell then moves focus to the new one.
+  useEffect(() => {
+    if (open) {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      return
+    }
+    const back = opener.current
+    opener.current = null
+    if (!back) return
+    if (back.isConnected && (back.checkVisibility?.() ?? true)) back.focus()
+    else document.getElementById('main')?.focus({ preventScroll: true })
+  }, [open])
 
   return (
     <Sheet
@@ -19,6 +36,8 @@ export function QuickPanel({ open, onOpenChange }: { open: boolean; onOpenChange
       description={t('shell.accessibilityHint')}
     >
       <div className="space-y-6">
+        {/* A playing focus sound can always be stopped from here, whatever the top bar has room for (AX-09). */}
+        <NowPlaying />
         <TextSizeControl />
         <div className="space-y-2">
           <p className="font-semibold">{t('settings.theme.label')}</p>

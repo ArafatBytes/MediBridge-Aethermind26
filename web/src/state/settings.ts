@@ -78,7 +78,8 @@ export const useSettings = create<SettingsState>()(
     (set) => ({
       ...DEFAULT_SETTINGS,
       update: (patch) => set(patch),
-      reset: () => set(DEFAULT_SETTINGS),
+      // A reader who chose English must still be able to read the screen after a reset.
+      reset: () => set(({ language }) => ({ ...DEFAULT_SETTINGS, language })),
     }),
     {
       name: 'medibridge-settings',
