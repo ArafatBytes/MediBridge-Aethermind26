@@ -58,7 +58,7 @@ export const tourBn = {
       body: 'কে ওষুধ খেয়েছেন আর কে কী দেখতে পারেন, সব এক নজরে। আব্বা নিজের ফোনে টিক দিলে রিমার ফোনে তা দেখা যায়।',
       hints: [
         'গত রাতের ডোজে “{{late}}” চাপুন।',
-        'ওপরে ডান দিকের “{{viewAs}}” মেনু খুলে আব্দুল করিমকে বেছে নিন।',
+        'ওপরে ডান দিকে রিমার ছবিতে চাপুন (“{{viewAs}}”), তারপর আব্দুল করিমকে বেছে নিন।',
         'তাঁর হয়ে ডোজে টিক দিন। তারপর আবার রিমাকে বেছে নিয়ে দেখুন, খবরটি পৌঁছে গেছে।',
       ],
     },
@@ -80,7 +80,7 @@ export const tourBn = {
     nabila: 'নাবিলা, একজন রক্তদাতা',
     shahed: 'শাহেদ, ডাক্তারের জন্য ব্রিজ প্যাক নিয়ে',
     design: 'ডিজাইন সিস্টেম',
-    switchHint: 'ওপরে ডান দিকের “{{viewAs}}” মেনু থেকে যেকোনো সময় অন্য কারও হয়ে অ্যাপটি দেখতে পারবেন।',
+    switchHint: 'ওপরে ডান দিকের ছবিতে চাপলে (“{{viewAs}}”) যেকোনো সময় অন্য কারও হয়ে অ্যাপটি দেখতে পারবেন।',
   },
 }
 
@@ -139,7 +139,7 @@ export const tourEn: typeof tourBn = {
       body: 'Who took their medicines, and who can see what. A tick on Abba’s phone shows up on Rima’s.',
       hints: [
         'Press “{{late}}” on last night’s dose.',
-        'At the top right, open “{{viewAs}}” and choose Abdul Karim.',
+        'At the top right, press Rima’s picture (“{{viewAs}}”) and choose Abdul Karim.',
         'Tick his dose on his phone, then switch back to Rima to see it arrive.',
       ],
     },
@@ -161,6 +161,6 @@ export const tourEn: typeof tourBn = {
     nabila: 'Nabila, a blood donor',
     shahed: 'Shahed, with a Bridge Pack for a doctor',
     design: 'The design system',
-    switchHint: 'Open “{{viewAs}}” at the top right to see the app through anyone’s eyes, at any time.',
+    switchHint: 'Press the picture at the top right (“{{viewAs}}”) to see the app through anyone’s eyes, at any time.',
   },
 }

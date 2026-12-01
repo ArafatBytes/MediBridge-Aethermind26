@@ -289,7 +289,8 @@ export function HorizontalTimeline({ records, ownerPossessive, newId }: Props) {
               key={active.id}
               role="tooltip"
               aria-hidden={featured}
-              initial={{ opacity: 0, y: 6 }}
+              // Under reduced motion it is simply there: it re-mounts for every record pointed at, and a fade is still motion.
+              initial={reduced ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.18, delay: featured ? 0.7 : 0 }}
               className={cn(
