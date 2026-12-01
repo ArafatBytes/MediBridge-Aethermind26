@@ -28,7 +28,7 @@ import { toast } from '@/components/ui/toast'
 import { usePerson, useRecord, useRecords } from '@/data/hooks'
 import type { LabValue, Localized } from '@/data/types'
 import { PictureSchedule } from '@/features/records/PictureSchedule'
-import { parsePattern, useRecordText } from '@/features/records/recordText'
+import { isExplainable, parsePattern, useRecordText } from '@/features/records/recordText'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
 import { buildExplanation, labNumber, readingOrder, type ExplainSentence, type Explanation } from './buildExplanation'
@@ -426,7 +426,7 @@ export function ExplainPage() {
 
   if (recordQuery.isPending || (record && (!person || !explanation))) return <ExplainSkeleton />
 
-  if (!record || (record.type !== 'rx' && record.type !== 'lab') || !explanation || !person) {
+  if (!record || !isExplainable(record) || !explanation || !person) {
     return (
       <div className="grid place-items-center gap-4 py-16 text-center">
         <Doel pose="concerned" size={96} />

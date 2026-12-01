@@ -1,8 +1,11 @@
+import type { FeatureStrings } from './features'
+
 /** Bangla is the source language. English (en.ts) must mirror these keys. */
 export const bn = {
   app: {
     name: 'মেডিব্রিজ',
     tagline: 'আপনার পরিবারের স্বাস্থ্য, এক জায়গায়।',
+    loading: 'লোড হচ্ছে…',
     promise: 'পুরো পরিবারের জন্য একটি স্বাস্থ্য টাইমলাইন, সহজ বাংলায় বোঝানো।',
     prototype: 'প্রোটোটাইপ · নমুনা তথ্য',
     prototypeDetail: 'এখানের সব রোগী আর রেকর্ড কাল্পনিক।',
@@ -78,7 +81,6 @@ export const bn = {
     accessibilityHint: 'বদলালেই পুরো অ্যাপ সঙ্গে সঙ্গে বদলে যায়।',
     accessibilityAll: 'সব সেটিংস দেখুন',
     switchLanguage: 'ভাষা বদলে ইংরেজি করুন',
-    signedInAs: 'আপনি রিমা হিসেবে আছেন',
     designSystem: 'ডিজাইন সিস্টেম',
     focusMode: 'ফোকাস মোড',
     focusModeHint: 'শুধু এখনকার কাজটি দেখায়',
@@ -388,4 +390,5 @@ export const bn = {
   },
 }
 
-export type Translation = typeof bn
+/** The newer screens keep their words beside them and load them with the app shell (./features.ts). */
+export type Translation = typeof bn & FeatureStrings

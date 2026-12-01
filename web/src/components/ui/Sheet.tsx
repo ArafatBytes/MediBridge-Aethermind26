@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/cn'
 
@@ -17,14 +17,27 @@ interface SheetProps {
 /**
  * A panel that rises from the bottom on phones and slides in from the side on
  * larger screens. Focus is trapped inside and Escape closes it (Radix Dialog).
+ * Sheets open from plain buttons, not Radix triggers, so the Sheet itself hands
+ * focus back to whatever opened it when it closes (WCAG 2.4.3).
  */
 export function Sheet({ open, onOpenChange, title, description, children, className }: SheetProps) {
   const { t } = useTranslation()
+  const opener = useRef<HTMLElement | null>(null)
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="mb-overlay fixed inset-0 z-50 bg-[rgb(13_28_28/0.35)] backdrop-blur-sm" />
         <Dialog.Content
+          onOpenAutoFocus={() => {
+            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+          }}
+          onCloseAutoFocus={(e) => {
+            const back = opener.current
+            if (back?.isConnected && (back.checkVisibility?.() ?? true)) {
+              e.preventDefault()
+              back.focus()
+            }
+          }}
           className={cn(
             'mb-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col rounded-t-[28px] border-theme border-[var(--lp-line)] bg-surface text-ink shadow-3',
             'sm:inset-y-3 sm:left-auto sm:right-3 sm:max-h-none sm:w-[min(calc(100vw-1.5rem),30rem)] sm:rounded-[28px]',

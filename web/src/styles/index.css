@@ -92,6 +92,15 @@
     scroll-padding-top: 5rem;
   }
 
+  /* Below lg the bottom dock covers the foot of the screen. Chrome only scrolls a focused control it
+     considers out of view, and only the page's scroll-padding narrows that view, so keyboard focus is
+     kept clear of the dock this way (WCAG 2.4.11 Focus Not Obscured). */
+  @media (width < 64rem) {
+    html {
+      scroll-padding-bottom: 7rem;
+    }
+  }
+
   html[data-simple='true'] {
     font-size: calc(112.5% * var(--mb-text-scale, 1));
   }

@@ -26,7 +26,8 @@ const PREFERRED: Record<Lang, string[]> = { bn: ['bn-bd', 'bn-in', 'bn'], en: ['
 export function useVoice(lang: Lang): SpeechSynthesisVoice | null {
   const voices = useSyncExternalStore(subscribe, readVoices, () => cache)
   for (const prefix of PREFERRED[lang]) {
-    const match = voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(prefix))
+    // Device voices only: a remote voice (such as 'Google বাংলা') would send the text to a server.
+    const match = voices.find((v) => v.localService && v.lang.toLowerCase().replace('_', '-').startsWith(prefix))
     if (match) return match
   }
   return null

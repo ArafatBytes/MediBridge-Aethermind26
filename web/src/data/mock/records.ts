@@ -1,84 +1,11 @@
 import { addDays, toISODate } from '@/lib/dates'
 import { parseISODate } from '@/lib/format'
-import type { HealthRecord, LabValue, Localized } from '../types'
+import type { HealthRecord, Localized } from '../types'
+import { bloodGroupFinding, creatinine, fastingSugar, haemoglobin, hba1c, ldl } from './labs'
 import { MEDICINES } from './medicines'
 import { AYRA_BIRTH_DATE } from './people'
-
-/* ---------- lab value builders (reference ranges are simulated) ---------- */
-
-function hba1c(value: number): LabValue {
-  return {
-    id: 'hba1c',
-    label: { bn: 'HbA1c', en: 'HbA1c' },
-    value,
-    unit: '%',
-    reference: { bn: 'লক্ষ্য ৭%-এর নিচে', en: 'target below 7%' },
-    flag: value >= 7 ? 'high' : 'normal',
-    meaning: {
-      bn: 'গত দুই-তিন মাসের গড় রক্তের শর্করা। ডায়াবেটিসে লক্ষ্য সাধারণত ৭%-এর নিচে।',
-      en: 'Average blood sugar over the last two to three months. In diabetes the target is usually below 7%.',
-    },
-  }
-}
-
-function fastingSugar(value: number, diabetic: boolean): LabValue {
-  const [low, high] = diabetic ? [4.4, 7.2] : [3.9, 6.1]
-  return {
-    id: 'fbs',
-    label: { bn: 'খালি পেটে শর্করা', en: 'Fasting blood sugar' },
-    value,
-    unit: 'mmol/L',
-    reference: diabetic
-      ? { bn: 'ডায়াবেটিসে লক্ষ্য ৪.৪–৭.২', en: 'target 4.4–7.2 in diabetes' }
-      : { bn: 'স্বাভাবিক ৩.৯–৬.১', en: 'normal 3.9–6.1' },
-    flag: value > high ? 'high' : value < low ? 'low' : 'normal',
-    meaning: {
-      bn: 'সকালে কিছু খাওয়ার আগে রক্তে শর্করার মাত্রা।',
-      en: 'Blood sugar in the morning, before eating anything.',
-    },
-  }
-}
-
-function creatinine(value: number): LabValue {
-  return {
-    id: 'creatinine',
-    label: { bn: 'ক্রিয়েটিনিন', en: 'Creatinine' },
-    value,
-    unit: 'mg/dL',
-    reference: { bn: 'স্বাভাবিক ০.৭–১.৩', en: 'normal 0.7–1.3' },
-    flag: value > 1.3 ? 'high' : value < 0.7 ? 'low' : 'normal',
-    meaning: { bn: 'কিডনি কতটা ভালো কাজ করছে, তার একটি মাপ।', en: 'A measure of how well the kidneys are working.' },
-  }
-}
-
-function ldl(value: number): LabValue {
-  return {
-    id: 'ldl',
-    label: { bn: 'এলডিএল কোলেস্টেরল', en: 'LDL cholesterol' },
-    value,
-    unit: 'mmol/L',
-    reference: { bn: 'লক্ষ্য ২.৬-এর নিচে', en: 'target below 2.6' },
-    flag: value >= 2.6 ? 'high' : 'normal',
-    meaning: {
-      bn: '"খারাপ" কোলেস্টেরল; বেশি হলে হার্টের ঝুঁকি বাড়ে।',
-      en: 'The "bad" cholesterol; high levels raise the risk to the heart.',
-    },
-  }
-}
-
-function haemoglobin(value: number): LabValue {
-  return {
-    id: 'hb',
-    label: { bn: 'হিমোগ্লোবিন', en: 'Haemoglobin' },
-    value,
-    unit: 'g/dL',
-    reference: { bn: 'স্বাভাবিক ১২.০–১৫.৫', en: 'normal 12.0–15.5' },
-    flag: value < 12 ? 'low' : value > 15.5 ? 'high' : 'normal',
-    meaning: { bn: 'রক্ত কতটা অক্সিজেন বইতে পারে, তার মাপ।', en: 'How much oxygen the blood can carry.' },
-  }
-}
-
-const bloodGroupFinding = (value: Localized) => ({ label: { bn: 'রক্তের গ্রুপ', en: 'Blood group' }, value })
+import { NABILA_RECORDS } from './records-nabila'
+import { NASIMA_RECORDS } from './records-nasima'
 
 const DR_MAHBUB: Localized = { bn: 'ডা. মাহবুব আলম · মেডিসিন বিশেষজ্ঞ', en: 'Dr Mahbub Alam · Medicine' }
 const TEESTA: Localized = { bn: 'তিস্তা ডায়াগনস্টিক সেন্টার', en: 'Teesta Diagnostic Centre' }
@@ -281,4 +208,4 @@ const ayra: HealthRecord[] = EPI_VISITS.map(({ days, vaccines }, index) => ({
   },
 }))
 
-export const RECORDS: HealthRecord[] = [...abba, ...rima, ...ayra]
+export const RECORDS: HealthRecord[] = [...abba, ...rima, ...ayra, ...NABILA_RECORDS, ...NASIMA_RECORDS]

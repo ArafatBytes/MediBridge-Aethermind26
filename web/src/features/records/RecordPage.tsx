@@ -10,7 +10,6 @@ import {
   MessageSquareText,
   TriangleAlert,
 } from 'lucide-react'
-import { motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { RecordGlyph } from '@/components/glyphs/RecordGlyph'
@@ -25,9 +24,10 @@ import { formatNumber } from '@/lib/format'
 import { formatClock } from '@/lib/time'
 import { FlagWhySheet } from './FlagWhySheet'
 import { PictureSchedule } from './PictureSchedule'
-import { parsePattern, useRecordText } from './recordText'
+import { isExplainable, parsePattern, useRecordText } from './recordText'
 import { ScanViewer } from './ScanViewer'
 import { SCANS } from './scans'
+import { Stamp } from './Stamp'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -45,17 +45,12 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function VerifiedChip({ delay }: { delay: number }) {
   const { t } = useRecordText()
   return (
-    <motion.span
-      initial={{ opacity: 0, scale: 1.5, rotate: -10 }}
-      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 18, delay }}
-      title={t('detail.verifiedHelp')}
-    >
+    <Stamp delay={delay} title={t('detail.verifiedHelp')}>
       <Chip tone="brand">
         <BadgeCheck aria-hidden />
         {t('detail.verified')}
       </Chip>
-    </motion.span>
+    </Stamp>
   )
 }
 
@@ -173,7 +168,7 @@ export function RecordPage() {
     ...(record.ledTo ?? []).map((target) => all.find((r) => r.id === target)),
     ...all.filter((r) => r.ledTo?.includes(record.id)),
   ].filter(Boolean) as HealthRecord[]
-  const explainable = record.type === 'rx' || record.type === 'lab'
+  const explainable = isExplainable(record)
 
   return (
     <div className="space-y-6">
@@ -304,14 +299,12 @@ export function RecordPage() {
 
             {explainable && (
               <div className="flex flex-wrap gap-2 border-t border-line-soft pt-5">
-                {explainable && (
-                  <Button asChild>
-                    <Link to={`/records/${record.id}/explain`}>
-                      <MessageSquareText aria-hidden />
-                      {t('detail.explain')}
-                    </Link>
-                  </Button>
-                )}
+                <Button asChild>
+                  <Link to={`/records/${record.id}/explain`}>
+                    <MessageSquareText aria-hidden />
+                    {t('detail.explain')}
+                  </Link>
+                </Button>
                 {record.type === 'rx' && (
                   <Button
                     variant={remindersOn ? 'secondary' : 'accent'}

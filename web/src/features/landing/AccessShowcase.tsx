@@ -25,7 +25,7 @@ function Swatch({ theme }: { theme: ThemeId }) {
   )
 }
 
-function Preview({ theme, scale, dyslexia }: { theme: ThemeId; scale: number; dyslexia: boolean }) {
+export function Preview({ theme, scale, dyslexia }: { theme: ThemeId; scale: number; dyslexia: boolean }) {
   const L = useLocalized()
   const lang = useLang()
   const meds = [MEDICINES.comet500, MEDICINES.atova10]

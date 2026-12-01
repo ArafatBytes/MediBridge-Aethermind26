@@ -1,0 +1,25 @@
+/* The radar sweep while donors are matched (BB-04): two turns in about two
+   seconds, then it fades. It is only rendered when motion is allowed (AX-12). */
+.bb-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 265deg,
+    color-mix(in oklab, var(--mb-brand) 45%, transparent) 360deg
+  );
+  animation: bb-sweep 2s linear forwards;
+}
+
+@keyframes bb-sweep {
+  from {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(720deg);
+    opacity: 0;
+  }
+}
+

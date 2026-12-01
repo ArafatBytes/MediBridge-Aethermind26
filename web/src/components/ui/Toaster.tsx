@@ -57,7 +57,8 @@ export function Toaster() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-4 lg:bottom-6 lg:justify-end lg:px-6"
+      // While the guided tour's card is open it raises --mb-toast-bottom, so the two never overlap (features/tour/tour.css).
+      className="pointer-events-none fixed inset-x-0 bottom-[var(--mb-toast-bottom,6rem)] z-[60] flex justify-center px-4 lg:bottom-[var(--mb-toast-bottom,1.5rem)] lg:justify-end lg:px-6"
     >
       <ul className="flex w-full max-w-md flex-col gap-2">
         <AnimatePresence initial={false}>

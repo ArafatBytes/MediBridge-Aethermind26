@@ -57,7 +57,25 @@ npm run dev        # open http://localhost:5173
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs ESLint, including the accessibility rules |
 
-**Pages so far:** `/` (temporary start page) and `/design` (the Shetu design system: colours, themes, record shapes and type).
+**Pages:**
+
+| Page | What it shows |
+|---|---|
+| `/` | The landing page, with "Take the guided tour" |
+| `/home` | Today: Rima's carer view, or Abba's four big tiles in Simple Mode |
+| `/timeline` | Screen 1: the family's health timeline |
+| `/records/:id` | One record beside its original paper |
+| `/records/:id/explain` | Screen 2: the record in plain Bangla, read aloud |
+| `/family` | Screen 3: the family dashboard |
+| `/blood/request` | Screen 4: a blood request with ranked donors |
+| `/blood` | The donor's side of Blood Bridge (as Nabila) |
+| `/settings/accessibility` | Screen 5: the accessibility panel |
+| `/add` | Adding a paper record (simulated) |
+| `/bridge-pack` | A one-page history to print or share (as Shahed) |
+| `/share/demo-nasima` | What a doctor sees after scanning the Bridge Pack QR code |
+| `/design` | The Shetu design system: colours, themes, record shapes and type |
+
+Add `?as=abba`, `?as=shahed` or `?as=nabila` to any in-app link to see it through that persona, and `?tour=1` to start the guided tour. Everything you add or tick stays in memory and resets when you reload.
 
 **Deploying:** on Vercel or Netlify, set the project's root directory to `web`. The single-page-app rewrites are already in `web/vercel.json` and `web/public/_redirects`.
 
@@ -75,7 +93,11 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 
 **Outside APIs:** none in the Round 1 prototype.
 
-**AI-generated images and video:** none. Doel, the mascot, is the team's own artwork from the proposal, redrawn as SVG.
+**AI-generated images, video and sound:** none.
+- Doel, the mascot, is the team's own artwork from the proposal, redrawn as SVG.
+- The social preview image (`web/public/og.png`) was drawn as an HTML page with inline SVG from that artwork, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
+- The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.
+- The sample "scans" of papers are drawn as SVG.
 
 **Open-source tools**
 
@@ -89,14 +111,15 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | Motion | MIT | Animation, with reduced-motion support |
 | React Router | MIT | Page routing |
 | i18next and react-i18next | MIT | Bangla and English text |
-| Zustand | MIT | Saving the reader's accessibility settings |
+| Zustand | MIT | Saving the reader's accessibility settings, and the demo's in-memory state |
 | TanStack Query | MIT | Data loading |
 | d3-scale, d3-time, d3-shape | ISC | Timeline and chart geometry |
 | Lucide | ISC | Icons |
+| qrcode.react | ISC | The Bridge Pack's share QR code, drawn as SVG in the browser |
 | clsx and tailwind-merge | MIT | Combining class names |
 | Geist, Instrument Serif, Tiro Bangla, Hind Siliguri, Anek Bangla and OpenDyslexic fonts (via Fontsource) | SIL Open Font License | Body text, editorial headings in English and Bangla, and the dyslexia-friendly option |
 | ESLint, typescript-eslint, eslint-plugin-jsx-a11y, eslint-plugin-react-hooks | MIT | Code and accessibility linting |
-| Playwright and axe-core | Apache-2.0 / MPL-2.0 | Screenshots and automated accessibility checks during development |
+| Playwright and axe-core | Apache-2.0 / MPL-2.0 | Screenshots and automated accessibility checks during development, and rendering the social preview image |
 
 ## Licence
 

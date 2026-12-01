@@ -17,7 +17,7 @@ import {
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, Navigate } from 'react-router'
 import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { PersonAvatar } from '@/components/ui/Avatar'
@@ -363,7 +363,7 @@ export function FamilyPage() {
       ) as WeekDose[],
     [eventsQ.data, late, yesterday],
   )
-  const week = events.filter((e) => e.date !== today)
+  const week = events.filter((e) => e.date !== today || e.status === 'taken' || e.status === 'missed' || e.status === 'late')
   const takenWeek = week.filter((e) => e.status === 'taken' || e.status === 'late').length
   const missedLastNight = (eventsQ.data ?? []).some((e) => e.date === yesterday && e.slot === 'night' && e.status === 'missed')
   const nightSlot = slots.find((s) => s.id === 'night')
@@ -381,6 +381,10 @@ export function FamilyPage() {
   const ayraVax = (ayraRecords.data ?? []).filter((r) => r.type === 'vax')
   const nextVax = vaccines.data?.[0]
   const loading = family.isPending || people.isPending || slotsQ.isPending || eventsQ.isPending
+
+  // This is Rima's view of her family. Another persona reaches it only by typing the address, and their own
+  // family lacks the members it is built around, so they go to their own home instead.
+  if (family.data && (!link('abba') || !link('ayra') || !link('rima'))) return <Navigate to="/home" replace />
 
   return (
     <div className="space-y-10">
@@ -514,7 +518,7 @@ export function FamilyPage() {
                         <p className="font-semibold leading-snug">{L(nextVax.name)}</p>
                       </div>
                       <p className="shrink-0 text-center leading-none">
-                        <span className="lp-display block text-[2.4rem] text-vax tabular">
+                        <span className="lp-display block text-[2.4rem] text-info tabular">
                           {formatNumber(daysBetween(today, nextVax.dueDate), lang)}
                         </span>
                         <span className="mt-1 block text-xs font-semibold text-muted">{t('home.daysLeft')}</span>

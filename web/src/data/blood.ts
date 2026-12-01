@@ -14,6 +14,9 @@ const COMPATIBLE_DONORS: Record<BloodGroup, BloodGroup[]> = {
   'AB+': ['AB+', 'AB-', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-'],
 }
 
+/** The donor groups that can give to `recipient`: the exact row `rankDonors` filters by (SUP-06). */
+export const compatibleGroups = (recipient: BloodGroup): BloodGroup[] => COMPATIBLE_DONORS[recipient]
+
 export const BLOOD_GROUPS: BloodGroup[] = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
 
 /** Gap between whole-blood donations. A starter rule, to be reviewed by the physician adviser. */

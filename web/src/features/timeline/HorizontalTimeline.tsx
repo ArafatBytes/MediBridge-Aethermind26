@@ -1,6 +1,6 @@
-import { ArrowRight, Maximize2, Minus, Plus } from 'lucide-react'
-import { motion } from 'motion/react'
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { ArrowRight, Maximize2, Minus, Plus, Sparkles } from 'lucide-react'
+import { motion, useReducedMotionConfig } from 'motion/react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { RecordGlyph } from '@/components/glyphs/RecordGlyph'
 import { Button } from '@/components/ui/Button'
@@ -14,14 +14,17 @@ import { useRecordText } from '@/features/records/recordText'
 const PAD = 56
 const MIN_GAP = 96 // keeps date labels from colliding
 const MONTH_WEIGHT = 34 // extra room per log-month, so long gaps still read as long
-const HEIGHT = 344
+const HEIGHT = 352 // room under the axis for the date and, on a record just added, its badge at 200% text
 const AXIS_Y = 256
 const ZOOMS = [1, 1.4, 1.96, 2.74]
+const LAND_DELAY = 0.9 // seconds: a record just added lands after the others have sprung in
 
 interface Props {
   records: HealthRecord[]
   /** e.g. "আব্বার" / "Abba's", for the accessible group name */
   ownerPossessive: string
+  /** A record just added on the Add-record screen: it lands last, with a badge (TL-06). */
+  newId?: string | null
 }
 
 /**
@@ -29,9 +32,10 @@ interface Props {
  * between linked records (TL-06–10). Hover or focus shows a summary; click opens
  * the full record. Buttons and arrow keys work as well as the mouse (WCAG 2.5.7).
  */
-export function HorizontalTimeline({ records, ownerPossessive }: Props) {
+export function HorizontalTimeline({ records, ownerPossessive, newId }: Props) {
   const { typeLabel, shortDate, monthYear, describe, L, t } = useRecordText()
   const navigate = useNavigate()
+  const reduced = useReducedMotionConfig()
   const now = useNow()
   const scrollRef = useRef<HTMLDivElement>(null)
   const nodeRefs = useRef(new Map<string, HTMLButtonElement>())
@@ -39,6 +43,11 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
   const [zoomIndex, setZoomIndex] = useState(0)
   const [activeId, setActiveId] = useState<string | null>(null)
   const todayISO = toISODate(now)
+
+  // A record just added lands here: bring the canvas into view so its node and arc are seen (TL-06).
+  useEffect(() => {
+    if (newId) scrollRef.current?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+  }, [newId, reduced])
 
   // Time-aware spacing: every gap is a fixed minimum (so labels never collide)
   // plus a time part that grows with the months between records. "Show
@@ -88,8 +97,10 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
       .map((target) => ({ from: r.id, to: target, x1: layout.xs[indexById.get(r.id)!], x2: layout.xs[indexById.get(target)!] })),
   )
 
-  // With nothing pointed at, the latest record is featured, which also teaches the interaction.
-  const active = activeId ? records[indexById.get(activeId) ?? -1] : records.at(-1)
+  // With nothing pointed at, the latest record is featured, which also teaches the interaction. Not
+  // when one has just been added: the card would cover its arc, and the badge and toast already say it.
+  const landed = newId != null && indexById.has(newId)
+  const active = activeId ? records[indexById.get(activeId) ?? -1] : landed ? undefined : records.at(-1)
   const featured = !activeId
   const activeX = active ? layout.xs[indexById.get(active.id)!] : 0
   const CARD_W = Math.min(300, layout.width - 16)
@@ -193,7 +204,8 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
                   className={cn('transition-[stroke,opacity] duration-200', inChain && 'mb-march')}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: related && !inChain ? 0.25 : 1 }}
-                  transition={{ delay: related ? 0 : 0.5 + i * 0.12, duration: 0.4 }}
+                  // The arc to a record just added draws once its node has landed.
+                  transition={{ delay: related ? 0 : arc.to === newId ? LAND_DELAY + 0.5 : 0.5 + i * 0.12, duration: 0.4 }}
                 />
               )
             })}
@@ -203,20 +215,46 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
             const x = layout.xs[i]
             const dimmed = related && !related.has(record.id)
             const isActive = record.id === activeId
+            const isNew = record.id === newId
+            const label = `${describe(record)} ${linkText(record).join('. ')}`
             return (
               <div key={record.id}>
+                {isNew && (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'absolute size-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-soft ring-2 ring-accent/60 transition-opacity',
+                      dimmed && 'opacity-30',
+                    )}
+                    style={{ left: x, top: AXIS_Y }}
+                  >
+                    {/* three soft ripples, then still (WCAG 2.2.2) */}
+                    {!reduced && (
+                      <motion.span
+                        className="absolute inset-0 rounded-full border-2 border-accent"
+                        initial={{ opacity: 0, scale: 1 }}
+                        animate={{ opacity: [0, 0.7, 0], scale: [1, 1.5, 1.9] }}
+                        transition={{ duration: 1.2, delay: LAND_DELAY + 0.2, repeat: 2 }}
+                      />
+                    )}
+                  </span>
+                )}
                 <motion.button
                   ref={(el) => {
                     if (el) nodeRefs.current.set(record.id, el)
                     else nodeRefs.current.delete(record.id)
                   }}
                   type="button"
-                  aria-label={`${describe(record)} ${linkText(record).join('. ')}`}
+                  aria-label={isNew ? t('add.timeline.justAddedLabel', { rest: label }) : label}
                   className="absolute grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition-opacity duration-200"
                   style={{ left: x, top: AXIS_Y, opacity: dimmed ? 0.3 : 1 }}
                   initial={{ scale: 0 }}
                   animate={{ scale: isActive ? 1.18 : 1 }}
-                  transition={{ type: 'spring', stiffness: 380, damping: 22, delay: activeId ? 0 : 0.08 * i }}
+                  transition={
+                    isNew && !activeId
+                      ? { type: 'spring', stiffness: 260, damping: 11, delay: LAND_DELAY }
+                      : { type: 'spring', stiffness: 380, damping: 22, delay: activeId ? 0 : 0.08 * i }
+                  }
                   onMouseEnter={() => setActiveId(record.id)}
                   onFocus={() => setActiveId(record.id)}
                   onBlur={() => setActiveId(null)}
@@ -227,7 +265,7 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
                 </motion.button>
                 <span
                   className={cn(
-                    'pointer-events-none absolute -translate-x-1/2 whitespace-nowrap text-[0.8rem] leading-none transition-opacity',
+                    'pointer-events-none absolute flex -translate-x-1/2 flex-col items-center gap-0.5 whitespace-nowrap text-[0.8rem] leading-none transition-opacity',
                     isActive ? 'font-bold text-ink' : 'text-muted',
                     dimmed && 'opacity-40',
                   )}
@@ -235,6 +273,12 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
                   aria-hidden
                 >
                   {monthYear(record.date)}
+                  {isNew && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-1.5 py-0.5 text-[0.7rem] font-bold text-accent-strong">
+                      <Sparkles className="size-[1em]" />
+                      {t('add.timeline.newBadge')}
+                    </span>
+                  )}
                 </span>
               </div>
             )
@@ -245,7 +289,8 @@ export function HorizontalTimeline({ records, ownerPossessive }: Props) {
               key={active.id}
               role="tooltip"
               aria-hidden={featured}
-              initial={{ opacity: 0, y: 6 }}
+              // Under reduced motion it is simply there: it re-mounts for every record pointed at, and a fade is still motion.
+              initial={reduced ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.18, delay: featured ? 0.7 : 0 }}
               className={cn(

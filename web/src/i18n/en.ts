@@ -1,9 +1,11 @@
 import type { Translation } from './bn'
+import type { FeatureStrings } from './features'
 
-export const en: Translation = {
+export const en: Omit<Translation, keyof FeatureStrings> = {
   app: {
     name: 'MediBridge',
     tagline: 'Your family’s health, in one place.',
+    loading: 'Loading…',
     promise: 'One health timeline for the whole family, explained in plain Bangla.',
     prototype: 'Prototype · sample data',
     prototypeDetail: 'Every patient and record here is invented.',
@@ -79,7 +81,6 @@ export const en: Translation = {
     accessibilityHint: 'Changes apply to the whole app straight away.',
     accessibilityAll: 'See all settings',
     switchLanguage: 'Switch the language to Bangla',
-    signedInAs: 'You are signed in as Rima',
     designSystem: 'Design system',
     focusMode: 'Focus Mode',
     focusModeHint: 'Shows only the task at hand',
