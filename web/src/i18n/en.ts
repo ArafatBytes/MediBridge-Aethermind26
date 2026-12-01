@@ -264,8 +264,9 @@ export const en: Omit<Translation, keyof FeatureStrings> = {
     cvdNote:
       'The colour-safe themes were chosen by simulating colour blindness, so record colours stay clearly apart.',
     doel: 'Doel',
-    doelNote: 'The bird from our proposal is now the app’s companion, in five poses.',
+    doelNote: 'Meet Doel, your MediBridge companion.',
     poses: {
+      welcome: 'Welcome',
       idle: 'Waiting',
       listening: 'Listening',
       speaking: 'Speaking',

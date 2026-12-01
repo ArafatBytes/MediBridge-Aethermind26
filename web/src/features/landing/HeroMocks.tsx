@@ -351,8 +351,8 @@ export function DoelBubble() {
   const L = useLocalized()
   return (
     <div className="flex items-end gap-1">
-      <Doel pose="happy" size={84} />
-      <span className="lp-card mb-12 rounded-[16px] rounded-bl-[4px] px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap">
+      <Doel pose="welcome" size={132} className="w-20 sm:w-28 lg:w-[132px]" />
+      <span className="lp-card mb-12 hidden sm:block rounded-[16px] rounded-bl-[4px] px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap">
         {L(COPY.float.doel)}
       </span>
     </div>

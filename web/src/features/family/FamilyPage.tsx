@@ -19,6 +19,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate } from 'react-router'
 import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
+import familyScene from '@/assets/doel/family.webp'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { PersonAvatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
@@ -389,21 +390,26 @@ export function FamilyPage() {
   return (
     <div className="space-y-10">
       <Rise i={0}>
-        <PageHeader
-          eyebrow={t('family.eyebrow', { n: formatNumber(links.length || 3, lang) })}
-          title={
-            <>
-              {t('family.title')} <em className="lp-italic">{t('family.titleEm')}</em>
-            </>
-          }
-          sub={t('family.sub')}
-          actions={
-            <Button variant="secondary" onClick={() => toast({ title: t('family.addToast'), tone: 'neutral' })}>
-              <UserPlus aria-hidden />
-              {t('family.add')}
-            </Button>
-          }
-        />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <img src={familyScene} alt="" width={128} height={128} className="doel-scene size-24 rounded-2xl object-cover shadow-sm sm:size-32" />
+          <div className="min-w-0 flex-[1_1_26rem]">
+            <PageHeader
+              eyebrow={t('family.eyebrow', { n: formatNumber(links.length || 3, lang) })}
+              title={
+                <>
+                  {t('family.title')} <em className="lp-italic">{t('family.titleEm')}</em>
+                </>
+              }
+              sub={t('family.sub')}
+              actions={
+                <Button variant="secondary" onClick={() => toast({ title: t('family.addToast'), tone: 'neutral' })}>
+                  <UserPlus aria-hidden />
+                  {t('family.add')}
+                </Button>
+              }
+            />
+          </div>
+        </div>
       </Rise>
 
       {loading || !abba || !ayra || !rima ? (

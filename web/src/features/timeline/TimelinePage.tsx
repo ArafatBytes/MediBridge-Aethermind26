@@ -61,6 +61,7 @@ export function TimelinePage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        companion={!failed && all.length ? (all.some((r) => r.id === newId) ? 'happy' : 'listening') : undefined}
         eyebrow={all.length > 0 ? t('timeline.subtitle', { n: formatNumber(all.length, lang), since: monthYear(all[0].date) }) : undefined}
         title={t('timeline.title', { of: owner })}
         actions={

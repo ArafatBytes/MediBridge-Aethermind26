@@ -157,6 +157,7 @@ function SimpleScreens({
         <>
           <Reveal index={0}>
             <PageHeader
+              companion="welcome"
               eyebrow={formatDate(now, lang, { weekday: 'long', day: 'numeric', month: 'long' })}
               title={
                 <>

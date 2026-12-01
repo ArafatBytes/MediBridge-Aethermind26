@@ -81,6 +81,7 @@ export function BridgePackPage() {
     <div className="space-y-8">
       <Rise i={0}>
         <PageHeader
+          companion={records.length ? 'listening' : undefined}
           eyebrow={t('pack.title')}
           title={
             <>

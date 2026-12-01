@@ -173,6 +173,7 @@ export function AddRecordPage() {
     <div className="space-y-8">
       <Rise i={0}>
         <PageHeader
+          companion={owner && !failed && !notOurs ? 'listening' : undefined}
           eyebrow={t('add.title')}
           title={
             <>

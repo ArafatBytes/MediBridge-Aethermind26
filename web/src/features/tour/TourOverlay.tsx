@@ -331,7 +331,7 @@ export function TourOverlay() {
                   )}
                   {/* At 200% text the marks drop below the count rather than splitting "Step 4 of 8" across lines. */}
                   <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <DoelBadge size={36} />
+                    <DoelBadge size={36} pose={current ? 'listening' : 'happy'} />
                     <p className="tabular whitespace-nowrap text-[0.9rem] font-semibold leading-snug">{current ? t('tour.stepOf', count) : t('tour.title')}</p>
                     <StepMarks step={step} />
                   </div>

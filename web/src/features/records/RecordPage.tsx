@@ -7,12 +7,12 @@ import {
   FileText,
   Info,
   Maximize2,
-  MessageSquareText,
   TriangleAlert,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { RecordGlyph } from '@/components/glyphs/RecordGlyph'
+import { Doel } from '@/components/brand/Doel'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
@@ -301,7 +301,7 @@ export function RecordPage() {
               <div className="flex flex-wrap gap-2 border-t border-line-soft pt-5">
                 <Button asChild>
                   <Link to={`/records/${record.id}/explain`}>
-                    <MessageSquareText aria-hidden />
+                    <Doel pose="listening" size={30} />
                     {t('detail.explain')}
                   </Link>
                 </Button>

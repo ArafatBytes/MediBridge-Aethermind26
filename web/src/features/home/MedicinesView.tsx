@@ -177,6 +177,7 @@ export function MedicinesView({ viewer, subject, carer, slots, events, medicines
   return (
     <>
       <PageHeader
+        companion={ticked ? 'happy' : 'listening'}
         eyebrow={eyebrow}
         title={
           <>

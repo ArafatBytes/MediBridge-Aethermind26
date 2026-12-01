@@ -31,6 +31,7 @@ import { motion, useReducedMotionConfig } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { Doel } from '@/components/brand/Doel'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -220,6 +221,7 @@ function Listening() {
             <p className="lp-eyebrow">{t('access.listen.sampleLabel')}</p>
             <p className="mt-0.5">{t('access.listen.sample')}</p>
           </div>
+          <Doel pose={speaking ? 'speaking' : 'listening'} size={52} />
           <Button variant="secondary" onClick={tryIt}>
             {speaking ? <Square aria-hidden /> : <Play aria-hidden />}
             {speaking ? t('access.listen.stop') : t('access.listen.try')}

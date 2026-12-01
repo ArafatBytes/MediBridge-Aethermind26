@@ -31,7 +31,7 @@ const SWATCHES = [
   { token: 'info', key: 'info' },
 ] as const
 
-const POSES: DoelPose[] = ['idle', 'listening', 'speaking', 'happy', 'concerned']
+const POSES: DoelPose[] = ['welcome', 'idle', 'listening', 'speaking', 'happy', 'concerned']
 
 const GLYPHS: { type: RecordType; key: 'rx' | 'lab' | 'stay' | 'vax' | 'visit'; suggested?: boolean }[] = [
   { type: 'rx', key: 'rx' },

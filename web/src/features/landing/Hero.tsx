@@ -109,7 +109,7 @@ function Stage() {
           <Layer depth={10} px={px} py={py} delay={0.35} className="left-1/2 top-0 -translate-x-1/2">
             <PhoneMock />
           </Layer>
-          <Layer depth={34} px={px} py={py} delay={0.65} className="left-[calc(50%+150px)] top-[-26px] hidden sm:block">
+          <Layer depth={34} px={px} py={py} delay={0.65} className="right-0 top-[337px] sm:right-auto sm:left-[calc(50%+135px)] sm:top-[-26px]">
             <DoelBubble />
           </Layer>
           <Layer

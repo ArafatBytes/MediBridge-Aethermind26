@@ -361,6 +361,7 @@ function RequestFlow({ viewerId, fresh, onReset }: { viewerId: ViewerId; fresh: 
     <div className="bb-page space-y-10">
       <Rise i={0}>
         <PageHeader
+          companion={phase === 'form' ? 'idle' : phase === 'matching' ? 'listening' : undefined}
           eyebrow={t('blood.request.eyebrow')}
           title={
             <>
