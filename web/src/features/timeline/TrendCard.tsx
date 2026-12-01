@@ -23,6 +23,8 @@ export function TrendCard({ records }: { records: HealthRecord[] }) {
     .flatMap((r) => (r.labValues ?? []).filter((v) => v.id === 'hba1c').map((v) => ({ date: r.date, value: v.value })))
     .sort((a, b) => a.date.localeCompare(b.date))
 
+  // No HbA1c at all (Nabila, Nasima): a card about blood sugar would only confuse.
+  if (points.length === 0) return null
   if (points.length < 2) {
     return (
       <Card className="p-5">

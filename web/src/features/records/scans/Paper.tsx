@@ -9,11 +9,11 @@ export const INK_SOFT = '#5b6470'
 export const PRINT_FONT = "Arial, 'Helvetica Neue', Helvetica, sans-serif"
 export const BANGLA_FONT = "'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', sans-serif"
 
-/** Warm paper with a faint grain and a "SAMPLE" watermark: every scan is invented. */
-export function Paper({ title, children }: { title: string; children: ReactNode }) {
+/** Warm paper with a faint grain and a "SAMPLE" watermark: every scan is invented. A card passes a smaller `height`. */
+export function Paper({ title, height = PAPER_H, children }: { title: string; height?: number; children: ReactNode }) {
   const id = useId().replace(/:/g, '')
   return (
-    <svg viewBox={`0 0 ${PAPER_W} ${PAPER_H}`} className="h-auto w-full" role="img" aria-label={title}>
+    <svg viewBox={`0 0 ${PAPER_W} ${height}`} className="h-auto w-full" role="img" aria-label={title}>
       <defs>
         <filter id={`grain-${id}`} x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise" />
@@ -29,17 +29,17 @@ export function Paper({ title, children }: { title: string; children: ReactNode 
           <stop offset="1" stopColor="#d9d2c3" stopOpacity="0.35" />
         </linearGradient>
       </defs>
-      <rect width={PAPER_W} height={PAPER_H} fill="#fffdf7" />
-      <rect width={PAPER_W} height={PAPER_H} fill="#fffdf7" filter={`url(#grain-${id})`} />
+      <rect width={PAPER_W} height={height} fill="#fffdf7" />
+      <rect width={PAPER_W} height={height} fill="#fffdf7" filter={`url(#grain-${id})`} />
       {children}
       {/* a soft fold and lighting, like a phone photo of folded paper */}
-      <line x1="0" y1={PAPER_H * 0.52} x2={PAPER_W} y2={PAPER_H * 0.5} stroke="#d8d0bf" strokeWidth="1.2" opacity="0.7" />
-      <rect width={PAPER_W} height={PAPER_H} fill={`url(#light-${id})`} />
+      <line x1="0" y1={height * 0.52} x2={PAPER_W} y2={height * 0.5} stroke="#d8d0bf" strokeWidth="1.2" opacity="0.7" />
+      <rect width={PAPER_W} height={height} fill={`url(#light-${id})`} />
       <text
         x={PAPER_W / 2}
-        y={PAPER_H / 2}
+        y={height / 2}
         textAnchor="middle"
-        transform={`rotate(-32 ${PAPER_W / 2} ${PAPER_H / 2})`}
+        transform={`rotate(-32 ${PAPER_W / 2} ${height / 2})`}
         fill="#b9b2a4"
         opacity="0.28"
         style={{ fontFamily: BANGLA_FONT, fontSize: 64, fontWeight: 700, letterSpacing: 0 }}
