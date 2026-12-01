@@ -89,7 +89,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | Tool | What it is used for |
 |---|---|
 | Claude Code (Anthropic) | Helping write the planning documents and the frontend code |
-| An AI image generator | The Doel reference images in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
+| ChatGPT image generation (OpenAI) | The Doel reference images in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
 
 **Planned for the build phase from 11 December, and not used yet:** Gemini 3 Flash or Google Vision to read documents and write plain-Bangla text, a Bengali text-to-speech service, and whisper-large-v3-turbo-bn for Bangla speech recognition.
 
