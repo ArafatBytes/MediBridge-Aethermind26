@@ -1,6 +1,6 @@
 import { BanknoteX, HandHeart, ShieldCheck } from 'lucide-react'
 import { motion, useReducedMotionConfig } from 'motion/react'
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import type { BloodGroup, Donor } from '@/data/types'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
@@ -26,23 +26,6 @@ type GroupKey =
 /** A sentence whose <g> parts are blood groups: they keep lang="en" inside Bangla text, as GroupTile does. */
 export function GroupSentence({ k, values }: { k: GroupKey; values: Record<string, string> }) {
   return <Trans i18nKey={k} values={values} components={{ g: <span lang="en" /> }} />
-}
-
-/**
- * The shared Sheet opens without a Radix trigger, so on closing focus would fall
- * to <body> and send keyboard users back to the top (WCAG 2.4.3). Call the
- * returned function as a sheet opens; focus goes back there once it closes.
- */
-export function useReturnFocus(open: boolean) {
-  const opener = useRef<HTMLElement | null>(null)
-  useEffect(() => {
-    if (open || !opener.current) return
-    opener.current.focus()
-    opener.current = null
-  }, [open])
-  return () => {
-    if (document.activeElement instanceof HTMLElement) opener.current = document.activeElement
-  }
 }
 
 /** Shared words for both Blood Bridge screens: numbers, bags, distances, dates and "when". */

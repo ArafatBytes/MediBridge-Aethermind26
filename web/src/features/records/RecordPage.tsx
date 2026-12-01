@@ -24,7 +24,7 @@ import { formatNumber } from '@/lib/format'
 import { formatClock } from '@/lib/time'
 import { FlagWhySheet } from './FlagWhySheet'
 import { PictureSchedule } from './PictureSchedule'
-import { parsePattern, useRecordText } from './recordText'
+import { isExplainable, parsePattern, useRecordText } from './recordText'
 import { ScanViewer } from './ScanViewer'
 import { SCANS } from './scans'
 import { Stamp } from './Stamp'
@@ -168,7 +168,7 @@ export function RecordPage() {
     ...(record.ledTo ?? []).map((target) => all.find((r) => r.id === target)),
     ...all.filter((r) => r.ledTo?.includes(record.id)),
   ].filter(Boolean) as HealthRecord[]
-  const explainable = record.type === 'rx' || record.type === 'lab'
+  const explainable = isExplainable(record)
 
   return (
     <div className="space-y-6">

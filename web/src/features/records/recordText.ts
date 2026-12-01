@@ -3,6 +3,9 @@ import type { HealthRecord, RecordType } from '@/data/types'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { formatDate } from '@/lib/format'
 
+/** A prescription, or a lab report with measured values. A scan or biopsy report has no values the explainer can read yet. */
+export const isExplainable = (r: HealthRecord) => r.type === 'rx' || (r.type === 'lab' && !!r.labValues?.length)
+
 /** Doses per part of day from a pattern like "1+0+1" or "½+0+½". */
 export function parsePattern(pattern: string): [number, number, number] {
   const parts = pattern.split('+').map((p) => {

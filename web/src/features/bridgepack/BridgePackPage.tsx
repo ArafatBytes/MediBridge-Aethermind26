@@ -78,7 +78,7 @@ export function BridgePackPage() {
   return (
     // Below the large breakpoint a dock covers the foot of the screen: a control reached with Tab
     // stops above it, so focus is never hidden (WCAG 2.4.11).
-    <div className="space-y-8 max-lg:[&_:is(a,button)]:scroll-mb-28">
+    <div className="space-y-8">
       <Rise i={0}>
         <PageHeader
           eyebrow={t('pack.title')}

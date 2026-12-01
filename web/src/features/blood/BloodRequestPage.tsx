@@ -33,7 +33,7 @@ import { toISODate } from '@/lib/dates'
 import { localizeDigits } from '@/lib/format'
 import { DonorCard, WaitingDonor, type AskStatus } from './DonorCard'
 import { MatchMap } from './MatchMap'
-import { GroupSentence, groupText, Rise, SafetyNotes, useBloodText, useReturnFocus } from './parts'
+import { GroupSentence, groupText, Rise, SafetyNotes, useBloodText } from './parts'
 import { ProvenanceSheet } from './ProvenanceCard'
 import { RankingSheet } from './RankingSheet'
 import { GroupPicker, HospitalPicker, OTHER, StepCard, UnitStepper, WhenPicker, WhoPicker, type WhoOption } from './RequestSteps'
@@ -235,7 +235,6 @@ function RequestFlow({ viewerId, fresh, onReset }: { viewerId: ViewerId; fresh: 
   const groupStepRef = useRef<HTMLDivElement>(null)
   const summaryRef = useRef<HTMLHeadingElement>(null)
   // Both sheets give focus back to the button that opened them; only one is ever open.
-  const rememberOpener = useReturnFocus(cardFor !== null || rankOpen)
 
   const links = family.data?.members ?? []
   const whoId = who ?? family.data?.focusPersonId ?? OTHER
@@ -560,7 +559,6 @@ function RequestFlow({ viewerId, fresh, onReset }: { viewerId: ViewerId; fresh: 
                   variant="secondary"
                   size="sm"
                   onClick={() => {
-                    rememberOpener()
                     setRankOpen(true)
                   }}
                   aria-haspopup="dialog"
@@ -638,7 +636,6 @@ function RequestFlow({ viewerId, fresh, onReset }: { viewerId: ViewerId; fresh: 
                                 setPicked(on ? [...askedIds, r.donor.id] : askedIds.filter((id) => id !== r.donor.id))
                               }
                               onCard={() => {
-                                rememberOpener()
                                 setCardFor(r.donor.id)
                               }}
                             />
@@ -682,7 +679,6 @@ function RequestFlow({ viewerId, fresh, onReset }: { viewerId: ViewerId; fresh: 
                               key={r.donor.id}
                               ranked={r}
                               onCard={() => {
-                                rememberOpener()
                                 setCardFor(r.donor.id)
                               }}
                             />

@@ -42,7 +42,6 @@ import {
   SafetyNotes,
   SectionTitle,
   useBloodText,
-  useReturnFocus,
 } from './parts'
 import { ProvenanceCard } from './ProvenanceCard'
 import { ScreeningSheet } from './ScreeningSheet'
@@ -442,7 +441,6 @@ export function BloodHomePage() {
   const { donors, isPending: donorsPending } = useBloodDonors()
   const sentRequest = useBlood((s) => s.request)
   const [screenOpen, setScreenOpen] = useState(false)
-  const rememberOpener = useReturnFocus(screenOpen)
 
   const person = personQuery.data
   const donor = donors?.find((d) => d.id === viewerId)
@@ -556,7 +554,6 @@ export function BloodHomePage() {
                 variant="secondary"
                 className="mt-4"
                 onClick={() => {
-                  rememberOpener()
                   setScreenOpen(true)
                 }}
                 aria-haspopup="dialog"

@@ -23,13 +23,3 @@
   }
 }
 
-/* Below lg the bottom dock covers the foot of the screen, and a control that
-   keyboard focus reaches there would sit hidden under it. Chrome only scrolls a
-   focused control that it considers out of view, and only the page's own
-   scroll-padding narrows that view, so it is set while a Blood Bridge screen is
-   showing (WCAG 2.4.11 Focus Not Obscured). */
-@media (width < 64rem) {
-  html:has(.bb-page) {
-    scroll-padding-bottom: 7rem;
-  }
-}

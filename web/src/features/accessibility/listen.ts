@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useVoice } from '@/features/explain/useReadAloud'
 import { useLang } from '@/i18n/useLocalized'
-import type { Lang } from '@/state/settings'
 
 /* Read-aloud on every screen (AX-06), with the device's own voice only: the
    Web Speech API's speechSynthesis, and never a voice that works by sending
@@ -38,12 +37,6 @@ export function readableText(root: HTMLElement): string[] {
   return blocks.flatMap((text) => text.replace(/\s+/g, ' ').trim().replace(/([।.!?])\s/g, '$1\n').split('\n')).filter(Boolean)
 }
 
-/** The device's own voice for a language. A remote voice would send the text to a server, so it is never used. */
-function useDeviceVoice(lang: Lang) {
-  const voice = useVoice(lang)
-  if (!voice || voice.localService) return voice
-  return synth()?.getVoices().find((v) => v.localService && v.lang.toLowerCase().startsWith(lang)) ?? null
-}
 
 /** The device has one speech queue. Whoever speaks last owns it, and the one it cut off is told so here, because a
     cancelled utterance does not always fire its end event. */
@@ -52,8 +45,8 @@ let speaker: { release: () => void } | null = null
 /** Speaks short pieces of text one after another, and can be stopped at any point. */
 export function useSpeaker() {
   const lang = useLang()
-  const bn = useDeviceVoice('bn')
-  const en = useDeviceVoice('en')
+  const bn = useVoice('bn')
+  const en = useVoice('en')
   const own = lang === 'bn' ? bn : en
   const [speaking, setSpeaking] = useState(false)
   // Chrome stops sending events for an utterance once it is garbage-collected, so the queue is kept here.
