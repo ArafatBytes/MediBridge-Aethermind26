@@ -9,6 +9,8 @@ export const DOSE_SLOTS: Record<string, DoseSlot[]> = {
   ],
 }
 
+const GRACE_MINUTES = 120
+
 // Two missed evening doses this week, including last night: the carer's alert (FC-03).
 const MISSED = new Set(['1:night', '4:night'])
 const TAKEN_AT: Record<DoseSlotId, string[]> = {
@@ -35,17 +37,18 @@ export function buildDoseEvents(personId: string, now = new Date()): DoseEvent[]
     }
   }
 
+  // Today nothing ticks itself: a dose waits ("upcoming"), is "due" from an hour before its time,
+  // and counts as "missed" once the two-hour grace has passed unticked, the same grace as the
+  // carer's alert (FC-03). The data layer overlays ticks from the session (MED-04).
   const minutesNow = now.getHours() * 60 + now.getMinutes()
   for (const slot of slots) {
     const [h, m] = slot.time.split(':').map(Number)
-    const slotMinutes = h * 60 + m
-    const takenToday = slot.id === 'morning' && minutesNow >= slotMinutes + 12
+    const at = h * 60 + m
     events.push({
       personId,
       date: daysAgo(0, now),
       slot: slot.id,
-      status: takenToday ? 'taken' : minutesNow >= slotMinutes - 60 ? 'due' : 'upcoming',
-      takenAt: takenToday ? '08:12' : undefined,
+      status: minutesNow < at - 60 ? 'upcoming' : minutesNow < at + GRACE_MINUTES ? 'due' : 'missed',
     })
   }
   return events

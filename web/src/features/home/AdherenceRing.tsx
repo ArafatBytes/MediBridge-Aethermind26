@@ -6,8 +6,11 @@ import { formatNumber } from '@/lib/format'
 const R = 26
 const CIRCUMFERENCE = 2 * Math.PI * R
 
-/** Weekly adherence (MED-05) as a ring that fills; the fraction is text, not colour alone. */
-export function AdherenceRing({ taken, total, size = 76 }: { taken: number; total: number; size?: number }) {
+/**
+ * Weekly adherence (MED-05) as a ring that fills; the fraction is text, not colour alone.
+ * `size` is px, or a CSS length such as "5rem" where the ring should grow with the text size.
+ */
+export function AdherenceRing({ taken, total, size = 76 }: { taken: number; total: number; size?: number | string }) {
   const { t } = useTranslation()
   const lang = useLang()
   const fraction = total ? taken / total : 0
