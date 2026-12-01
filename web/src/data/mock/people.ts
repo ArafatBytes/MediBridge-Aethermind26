@@ -51,11 +51,53 @@ export const PEOPLE: Record<string, Person> = {
     conditions: [],
     hue: 32,
   },
+  // The proposal's other two personas (§5), for the persona switcher (plan §5.10).
+  nabila: {
+    id: 'nabila',
+    name: { bn: 'নাবিলা রহমান', en: 'Nabila Rahman' },
+    shortName: { bn: 'নাবিলা', en: 'Nabila' },
+    forms: { possessive: { bn: 'নাবিলার', en: 'Nabila’s' }, objective: { bn: 'নাবিলাকে', en: 'Nabila' } },
+    birthDate: '2005-07-19',
+    sex: 'female',
+    city: { bn: 'রংপুর', en: 'Rangpur' },
+    bloodGroup: 'O+',
+    bloodGroupVerifiedBy: 'nabila-2025-02-lab',
+    allergies: [],
+    conditions: [],
+    hue: 330,
+  },
+  shahed: {
+    id: 'shahed',
+    name: { bn: 'শাহেদ হোসেন', en: 'Shahed Hossain' },
+    shortName: { bn: 'শাহেদ', en: 'Shahed' },
+    forms: { possessive: { bn: 'শাহেদের', en: 'Shahed’s' }, objective: { bn: 'শাহেদকে', en: 'Shahed' } },
+    birthDate: '1981-04-22',
+    sex: 'male',
+    city: { bn: 'চট্টগ্রাম', en: 'Chattogram' },
+    bloodGroup: 'A+',
+    allergies: [],
+    conditions: [],
+    hue: 258,
+  },
+  nasima: {
+    id: 'nasima',
+    name: { bn: 'নাসিমা বেগম', en: 'Nasima Begum' },
+    shortName: { bn: 'নাসিমা', en: 'Nasima' },
+    forms: { possessive: { bn: 'নাসিমার', en: 'Nasima’s' }, objective: { bn: 'নাসিমাকে', en: 'Nasima' } },
+    birthDate: '1985-09-10',
+    sex: 'female',
+    city: { bn: 'চট্টগ্রাম', en: 'Chattogram' },
+    bloodGroup: 'B+',
+    allergies: [],
+    conditions: [],
+    hue: 14,
+  },
 }
 
 /** Rima's account: herself plus two dependents she manages (FC-01, FC-06). */
 export const FAMILY: Family = {
   accountHolderId: 'rima',
+  focusPersonId: 'abba',
   members: [
     {
       personId: 'rima',
@@ -82,6 +124,41 @@ export const FAMILY: Family = {
       sharesConditions: false,
     },
   ],
+}
+
+const SELF = { role: 'self', access: 'manage', relation: { bn: 'আপনি', en: 'You' }, bloodRelative: true } as const
+
+/** What each persona sees as "my family", keyed by who is signed in (plan §5.10). */
+export const FAMILIES: Record<string, Family> = {
+  rima: FAMILY,
+  // Abba uses his own phone (SUP-04); Rima looks after his medicines from Dhaka.
+  abba: {
+    accountHolderId: 'abba',
+    focusPersonId: 'abba',
+    members: [{ personId: 'abba', ...SELF, sharesConditions: true }],
+    carers: [{ personId: 'rima', relation: { bn: 'মেয়ে', en: 'Daughter' } }],
+  },
+  nabila: {
+    accountHolderId: 'nabila',
+    focusPersonId: 'nabila',
+    members: [{ personId: 'nabila', ...SELF, sharesConditions: false }],
+  },
+  // A spouse is not a blood relative, so hereditary reminders never follow this link (SUP-03).
+  shahed: {
+    accountHolderId: 'shahed',
+    focusPersonId: 'nasima',
+    members: [
+      { personId: 'shahed', ...SELF, sharesConditions: false },
+      {
+        personId: 'nasima',
+        role: 'linked',
+        access: 'manage',
+        relation: { bn: 'স্ত্রী', en: 'Wife' },
+        bloodRelative: false,
+        sharesConditions: false,
+      },
+    ],
+  },
 }
 
 /** Next due vaccine from the national immunisation schedule (VX-01). */

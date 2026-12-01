@@ -59,12 +59,33 @@ const router = createBrowserRouter([
             path: 'family',
             lazy: () => import('@/features/family/FamilyPage').then((m) => ({ Component: m.FamilyPage })),
           },
-          // Screens still being built this week (Phase 1, steps 3–8).
-          ...['add', 'blood/request', 'settings/accessibility'].map((path) => ({
-            path,
-            lazy: () => import('@/features/system/ComingSoon').then((m) => ({ Component: m.ComingSoon })),
-          })),
+          {
+            path: 'add',
+            lazy: () => import('@/features/add/AddRecordPage').then((m) => ({ Component: m.AddRecordPage })),
+          },
+          {
+            path: 'blood',
+            lazy: () => import('@/features/blood/BloodHomePage').then((m) => ({ Component: m.BloodHomePage })),
+          },
+          {
+            path: 'blood/request',
+            lazy: () => import('@/features/blood/BloodRequestPage').then((m) => ({ Component: m.BloodRequestPage })),
+          },
+          {
+            path: 'bridge-pack',
+            lazy: () => import('@/features/bridgepack/BridgePackPage').then((m) => ({ Component: m.BridgePackPage })),
+          },
+          {
+            path: 'settings/accessibility',
+            lazy: () =>
+              import('@/features/accessibility/AccessibilityPage').then((m) => ({ Component: m.AccessibilityPage })),
+          },
         ],
+      },
+      {
+        // What a doctor sees after scanning a Bridge Pack's QR code: no app shell (BP-04, BP-05).
+        path: 'share/:token',
+        lazy: () => import('@/features/bridgepack/SharedPackPage').then((m) => ({ Component: m.SharedPackPage })),
       },
       { path: '*', Component: NotFound },
     ],

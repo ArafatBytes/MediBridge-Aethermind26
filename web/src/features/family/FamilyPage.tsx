@@ -514,7 +514,7 @@ export function FamilyPage() {
                         <p className="font-semibold leading-snug">{L(nextVax.name)}</p>
                       </div>
                       <p className="shrink-0 text-center leading-none">
-                        <span className="lp-display block text-[2.4rem] text-vax tabular">
+                        <span className="lp-display block text-[2.4rem] text-info tabular">
                           {formatNumber(daysBetween(today, nextVax.dueDate), lang)}
                         </span>
                         <span className="mt-1 block text-xs font-semibold text-muted">{t('home.daysLeft')}</span>

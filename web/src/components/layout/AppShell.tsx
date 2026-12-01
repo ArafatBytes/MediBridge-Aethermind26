@@ -7,9 +7,11 @@ import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
 import { PersonAvatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Toaster } from '@/components/ui/Toaster'
-import { usePerson } from '@/data/hooks'
+import { usePerson, useViewerId } from '@/data/hooks'
 import { QuickPanel } from '@/features/accessibility/QuickPanel'
+import { AccessibilityExtras } from '@/features/accessibility/ShellExtras'
 import { LangToggle, Wordmark } from '@/features/landing/LandingNav'
+import { TourOverlay } from '@/features/tour/TourOverlay'
 import { cn } from '@/lib/cn'
 import { useSettings } from '@/state/settings'
 
@@ -57,21 +59,22 @@ function PrototypeNote({ className }: { className?: string }) {
 
 function TopBar({ onOpenAccessibility }: { onOpenAccessibility: () => void }) {
   const { t } = useTranslation()
-  const { data: rima } = usePerson('rima')
+  const { data: viewer } = usePerson(useViewerId())
   return (
     <header data-secondary className="sticky top-0 z-30 px-3 pt-2 sm:px-6 sm:pt-3">
       <PrototypeNote className="pb-2 lg:hidden" />
       <div className="lp-glass mx-auto flex min-h-14 max-w-5xl items-center gap-2 rounded-full py-1.5 ps-3 pe-1.5">
         <Wordmark to="/home" className="me-auto lg:hidden" />
         <PrototypeNote className="me-auto hidden rounded-full bg-accent-soft px-3 py-1.5 lg:flex" />
+        <AccessibilityExtras />
         <LangToggle className="shrink-0" />
         <Button variant="secondary" size="sm" onClick={onOpenAccessibility} aria-haspopup="dialog" className="shrink-0">
           <Accessibility aria-hidden />
           <span className="max-sm:sr-only">{t('shell.accessibility')}</span>
         </Button>
-        {rima && (
+        {viewer && (
           <span className="inline-flex shrink-0" title={t('shell.signedInAs')}>
-            <PersonAvatar person={rima} size={40} />
+            <PersonAvatar person={viewer} size={40} />
             <span className="sr-only">{t('shell.signedInAs')}</span>
           </span>
         )}
@@ -238,6 +241,7 @@ export function AppShell() {
       <BottomNav />
       <ExitFocusButton />
       <QuickPanel open={panelOpen} onOpenChange={setPanelOpen} />
+      <TourOverlay />
       <Toaster />
     </div>
   )

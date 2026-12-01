@@ -196,7 +196,8 @@
   --mb-accent: #db6906;
   --mb-accent-strong: #9a4600;
   --mb-accent-bright: #f08a24;
-  --mb-info: #068eef;
+  /* Text blue is darker than the vaccine glyph blue, so it reads at 4.5:1 on its soft background. */
+  --mb-info: #0868b8;
   --mb-info-soft: #e1f0fd;
   --mb-rx: #0f2e2b;
   --mb-lab: #db6906;

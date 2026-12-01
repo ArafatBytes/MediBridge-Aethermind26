@@ -1,3 +1,10 @@
+import { accessBn } from '@/features/accessibility/strings'
+import { addBn } from '@/features/add/strings'
+import { bloodBn } from '@/features/blood/strings'
+import { packBn } from '@/features/bridgepack/strings'
+import { personaBn } from '@/features/persona/strings'
+import { tourBn } from '@/features/tour/strings'
+
 /** Bangla is the source language. English (en.ts) must mirror these keys. */
 export const bn = {
   app: {
@@ -386,6 +393,13 @@ export const bn = {
     body: 'ঠিকানাটি হয়তো বদলে গেছে।',
     home: 'শুরুর পাতায় ফিরুন',
   },
+  // Each newer screen keeps its words beside it, in features/<screen>/strings.ts.
+  access: accessBn,
+  add: addBn,
+  blood: bloodBn,
+  pack: packBn,
+  persona: personaBn,
+  tour: tourBn,
 }
 
 export type Translation = typeof bn

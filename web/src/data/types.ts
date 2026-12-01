@@ -51,6 +51,10 @@ export interface FamilyLink {
 export interface Family {
   accountHolderId: string
   members: FamilyLink[]
+  /** Whose timeline opens first for this account. */
+  focusPersonId: string
+  /** People who look after the account holder, e.g. Rima for Abba (SUP-04). */
+  carers?: { personId: string; relation: Localized }[]
 }
 
 export interface Medicine {

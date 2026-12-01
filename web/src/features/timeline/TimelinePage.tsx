@@ -24,8 +24,9 @@ const TYPES: RecordType[] = ['rx', 'lab', 'stay', 'vax']
 export function TimelinePage() {
   const { typeLabel, monthYear, L, lang, t } = useRecordText()
   const [params, setParams] = useSearchParams()
-  const personId = params.get('p') ?? 'abba'
   const family = useFamily()
+  // Whose timeline opens first depends on who is signed in: Abba's for Rima, Nasima's for Shahed.
+  const personId = params.get('p') ?? family.data?.focusPersonId ?? ''
   const people = usePeople()
   const records = useRecords(personId)
   const wide = useMediaQuery('(min-width: 48rem)')
@@ -135,7 +136,7 @@ export function TimelinePage() {
           )}
         </div>
 
-        {records.isPending ? (
+        {records.isPending || !personId ? (
           <Skeleton className="h-72" />
         ) : visible.length === 0 ? (
           <p className="py-10 text-center text-muted">{t('timeline.noneSelected')}</p>

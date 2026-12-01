@@ -1,3 +1,9 @@
+import { accessEn } from '@/features/accessibility/strings'
+import { addEn } from '@/features/add/strings'
+import { bloodEn } from '@/features/blood/strings'
+import { packEn } from '@/features/bridgepack/strings'
+import { personaEn } from '@/features/persona/strings'
+import { tourEn } from '@/features/tour/strings'
 import type { Translation } from './bn'
 
 export const en: Translation = {
@@ -391,4 +397,11 @@ export const en: Translation = {
     body: 'The address may have changed.',
     home: 'Back to the start',
   },
+  // Each newer screen keeps its words beside it, in features/<screen>/strings.ts.
+  access: accessEn,
+  add: addEn,
+  blood: bloodEn,
+  pack: packEn,
+  persona: personaEn,
+  tour: tourEn,
 }
