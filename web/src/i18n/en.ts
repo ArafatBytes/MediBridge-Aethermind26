@@ -1,15 +1,11 @@
-import { accessEn } from '@/features/accessibility/strings'
-import { addEn } from '@/features/add/strings'
-import { bloodEn } from '@/features/blood/strings'
-import { packEn } from '@/features/bridgepack/strings'
-import { personaEn } from '@/features/persona/strings'
-import { tourEn } from '@/features/tour/strings'
 import type { Translation } from './bn'
+import type { FeatureStrings } from './features'
 
-export const en: Translation = {
+export const en: Omit<Translation, keyof FeatureStrings> = {
   app: {
     name: 'MediBridge',
     tagline: 'Your family’s health, in one place.',
+    loading: 'Loading…',
     promise: 'One health timeline for the whole family, explained in plain Bangla.',
     prototype: 'Prototype · sample data',
     prototypeDetail: 'Every patient and record here is invented.',
@@ -85,7 +81,6 @@ export const en: Translation = {
     accessibilityHint: 'Changes apply to the whole app straight away.',
     accessibilityAll: 'See all settings',
     switchLanguage: 'Switch the language to Bangla',
-    signedInAs: 'You are signed in as Rima',
     designSystem: 'Design system',
     focusMode: 'Focus Mode',
     focusModeHint: 'Shows only the task at hand',
@@ -397,11 +392,4 @@ export const en: Translation = {
     body: 'The address may have changed.',
     home: 'Back to the start',
   },
-  // Each newer screen keeps its words beside it, in features/<screen>/strings.ts.
-  access: accessEn,
-  add: addEn,
-  blood: bloodEn,
-  pack: packEn,
-  persona: personaEn,
-  tour: tourEn,
 }

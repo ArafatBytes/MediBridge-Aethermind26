@@ -1,3 +1,4 @@
+import '@/i18n/features'
 import { FlaskConical, Printer } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'

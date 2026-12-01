@@ -1,3 +1,4 @@
+import '@/i18n/features'
 import { Accessibility, Droplet, FlaskConical, House, Palette, Plus, Users, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type ComponentType } from 'react'

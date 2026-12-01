@@ -7,7 +7,7 @@ export function PageLoader() {
   return (
     <div className="grid min-h-dvh place-items-center" role="status" aria-live="polite">
       <DoelMark size={56} className="animate-pulse" />
-      <span className="sr-only">{t('tour.loading')}</span>
+      <span className="sr-only">{t('app.loading')}</span>
     </div>
   )
 }

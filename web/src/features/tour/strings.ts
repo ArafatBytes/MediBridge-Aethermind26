@@ -5,7 +5,6 @@
  */
 export const tourBn = {
   title: 'গাইডেড ট্যুর',
-  loading: 'লোড হচ্ছে…',
   stepOf: 'ধাপ {{n}} / {{total}}',
   pill: 'ট্যুর · {{n}} / {{total}}',
   pillDone: 'ট্যুর · শেষ',
@@ -87,7 +86,6 @@ export const tourBn = {
 
 export const tourEn: typeof tourBn = {
   title: 'Guided tour',
-  loading: 'Loading…',
   stepOf: 'Step {{n}} of {{total}}',
   pill: 'Tour · {{n}} of {{total}}',
   pillDone: 'Tour · finished',
