@@ -86,7 +86,7 @@ export function FinalCta() {
           </h2>
           <p className="mx-auto mt-5 max-w-[34rem] text-[1.08rem] leading-relaxed text-white/75">{L(COPY.cta.body)}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <PillLink to="/home" tone="light" size="lg">
+            <PillLink to="/home?tour=1" tone="light" size="lg">
               {L(COPY.cta.primary)}
             </PillLink>
             <Link

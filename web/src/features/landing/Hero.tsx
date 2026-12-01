@@ -9,7 +9,9 @@ import {
   type MotionValue,
 } from 'motion/react'
 import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { PEOPLE } from '@/data/mock/people'
+import { useTour } from '@/features/tour/store'
 import { useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
 import { COPY } from './copy'
@@ -199,12 +201,23 @@ export function Hero() {
           transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
-          <PillLink to="/home" size="lg">
+          {/* The main way in starts the guided tour of Rima's core flow (plan §5.10). */}
+          <PillLink to="/home?tour=1" size="lg">
             {L(COPY.hero.ctaPrimary)}
           </PillLink>
           <PillLink to="#how" size="lg" tone="ghost" arrow={false}>
             {L(COPY.hero.ctaSecondary)}
           </PillLink>
+          <p className="basis-full">
+            {/* Skipping the tour also ends one left running earlier in this tab (it is kept in sessionStorage). */}
+            <Link
+              to="/home"
+              onClick={() => useTour.getState().end()}
+              className="inline-flex min-h-11 items-center px-2 text-[0.95rem] font-medium text-[var(--lp-muted)] underline decoration-[var(--lp-line-strong)] underline-offset-4 transition-colors hover:text-[var(--lp-ink)] hover:decoration-current"
+            >
+              {L(COPY.hero.ctaOwn)}
+            </Link>
+          </p>
         </motion.div>
 
         <motion.ul

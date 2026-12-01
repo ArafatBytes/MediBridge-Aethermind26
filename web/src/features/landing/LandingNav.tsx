@@ -127,7 +127,7 @@ export function LandingNav() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LangToggle />
-          <PillLink to="/home" size="sm" className="max-sm:hidden">
+          <PillLink to="/home?tour=1" size="sm" className="max-sm:hidden">
             {L(COPY.nav.demo)}
           </PillLink>
           <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -191,7 +191,7 @@ export function LandingNav() {
                           ))}
                         </ul>
                       </nav>
-                      <PillLink to="/home" size="lg" className="mt-5 w-full justify-between">
+                      <PillLink to="/home?tour=1" size="lg" className="mt-5 w-full justify-between">
                         {L(COPY.nav.demo)}
                       </PillLink>
                     </motion.div>

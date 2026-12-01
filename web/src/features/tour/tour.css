@@ -1,0 +1,38 @@
+/*
+ * The guided tour's card floats along the bottom of every in-app screen
+ * (plan §5.10). These rules keep it clear of the dock, the toasts and the end
+ * of each screen. TourOverlay sets data-tour and --mb-tour-h (the card's
+ * height) on <html>.
+ */
+
+:root {
+  /* Phones: just above the dock, whose raised Add button reaches about 106px
+     and grows with the text size. Simple Mode's single Home button stands in
+     the same band. */
+  --mb-tour-bottom: calc(72px + 1.75rem + max(12px, env(safe-area-inset-bottom)));
+}
+
+/* Desktop has no dock. */
+@media (min-width: 64rem) {
+  :root {
+    --mb-tour-bottom: 24px;
+  }
+}
+
+/* Focus Mode hides the card with every other secondary region, so nothing below applies there. */
+html[data-tour]:not([data-focus-mode='true']) {
+  /* Keyboard focus scrolls clear of the card instead of landing under it (WCAG 2.4.11). */
+  scroll-padding-bottom: calc(var(--mb-tour-bottom) + var(--mb-tour-h, 0px) + 12px);
+}
+
+/* Unless the card leaves room beside the toasts (wide screens, data-tour-beside), toasts stack above it, so the
+   two never overlap (read by components/ui/Toaster.tsx). TourOverlay minimises a tall card when a toast comes;
+   the cap only keeps a toast on screen if the visitor opens the card again while it shows. */
+html[data-tour]:not([data-focus-mode='true']):not([data-tour-beside]) {
+  --mb-toast-bottom: min(calc(var(--mb-tour-bottom) + var(--mb-tour-h, 0px) + 8px), calc(100dvh - 14rem));
+}
+
+/* The page ends later, so the card never hides the last thing on a screen. */
+html[data-tour]:not([data-focus-mode='true']) #main {
+  padding-bottom: calc(var(--mb-tour-bottom) + var(--mb-tour-h, 0px) + 32px);
+}
