@@ -96,7 +96,11 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 - **Listen (AX-06):** when read-aloud or Simple Mode is on, a Listen button reads the screen aloud with the device's own voice, choosing Bangla or English per sentence. Only voices on the device are used, so nothing is sent to a server. With no voice, a toast says so and points to the explainer's read-along.
 - **Persona switcher (plan §5.10):** "View the app as" opens a sheet with Rima, Abba, Shahed and Nabila, each with their age, city and what you will see. Choosing one goes to their home. Abba turns on Simple Mode and read-aloud, and leaving him puts back the earlier settings. A strip says whose eyes you are seeing through, with "Back to Rima". The sheet also has "Restart the guided tour" and "Reset the demo". `?as=abba` and the other ids work in any link.
 
-**Landing page (`/`)**
+**Welcome and demo accounts (SUP-01)**
+
+The signed-out root offers registration, email sign-in and a simulated Google option. The bilingual forms include field validation, a password visibility control and a password reset preview. A successful entry opens the original Doel homepage. A visitor following an in-app link returns to that screen. This frontend keeps one signed-in flag in tab storage and discards form entries. Sign-out is available on the homepage and in the persona menu.
+
+**Doel homepage (`/` after demo sign-in)**
 - Visual language: editorial serif headlines (Instrument Serif for English, Tiro Bangla for Bangla), Geist for body text, soft studio-light gradients with faint light rays and film grain, glass cards and dark pill buttons with an arrow in a circle.
 - **Navigation:** a floating pill bar that turns to glass on scroll, with a sliding highlight on the section you are reading, a language toggle and "Try the demo". Phones get a full menu sheet.
 - **Hero:** the headline reveals word by word. Below it, a product stage: Rima's phone showing the Home screen, surrounded by floating cards (Abba's timeline, a dose-taken notification, the HbA1c result in plain words, a B+ blood request) and Doel. The cards drift with the mouse in layers, and the stage straightens as it scrolls into view.

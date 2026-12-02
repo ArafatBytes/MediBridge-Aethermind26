@@ -3,7 +3,7 @@ import { Accessibility, Droplet, FlaskConical, House, Palette, Plus, Users, X } 
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router'
 import { DoelPerch } from '@/components/brand/Doel'
 import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
 import { Button } from '@/components/ui/Button'
@@ -11,8 +11,9 @@ import { Toaster } from '@/components/ui/Toaster'
 import { useViewerId } from '@/data/hooks'
 import type { ViewerId } from '@/data/session'
 import { QuickPanel } from '@/features/accessibility/QuickPanel'
+import { useDemoAccess } from '@/features/account/access'
 import { AccessibilityExtras } from '@/features/accessibility/ShellExtras'
-import { LangToggle, Wordmark } from '@/features/landing/LandingNav'
+import { LangToggle, Wordmark } from '@/components/brand/HeaderBrand'
 import { PERSONA_HOME, syncPresets } from '@/features/persona/personas'
 import { PersonaSwitcher, ViewingAsStrip } from '@/features/persona/PersonaSwitcher'
 import { TourOverlay } from '@/features/tour/TourOverlay'
@@ -273,6 +274,13 @@ function ExitFocusButton() {
 
 /** The frame around every in-app screen. */
 export function AppShell() {
+  const signedIn = useDemoAccess((s) => s.signedIn)
+  const { pathname, search, hash } = useLocation()
+  if (!signedIn) return <Navigate to="/login" replace state={{ returnTo: pathname + search + hash }} />
+  return <FamilyWorkspace />
+}
+
+function FamilyWorkspace() {
   const [panelOpen, setPanelOpen] = useState(false)
   const { pathname } = useLocation()
   const viewerId = useViewerId()

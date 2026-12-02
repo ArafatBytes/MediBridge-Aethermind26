@@ -8,7 +8,7 @@ import type { Localized } from '@/data/types'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { formatNumber } from '@/lib/format'
 import { COPY, REPO_URL } from './copy'
-import { LangToggle } from './LandingNav'
+import { LangToggle } from '@/components/brand/HeaderBrand'
 import { PillLink, Reveal, SectionHeading } from './parts'
 
 function CountUp({ value, decimals, prefix, suffix }: { value: number; decimals: number; prefix?: Localized; suffix: Localized }) {

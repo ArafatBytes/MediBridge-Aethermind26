@@ -14,8 +14,6 @@ export const COPY = {
     demo: L('ট্যুর শুরু করুন', 'Take the tour'),
     menu: L('মেনু', 'Menu'),
     close: L('মেনু বন্ধ করুন', 'Close menu'),
-    switchLang: L('Switch to English', 'বাংলায় দেখুন'),
-    otherLang: L('EN', 'বাং'),
   },
 
   hero: {

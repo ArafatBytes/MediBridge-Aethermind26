@@ -2,13 +2,12 @@ import { Menu, X } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Dialog } from 'radix-ui'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import { DoelPerch } from '@/components/brand/Doel'
-import { DoelMark } from '@/components/brand/BrandMark'
+import { LangToggle, Wordmark } from '@/components/brand/HeaderBrand'
+import { SignOutButton } from '@/features/account/SignOutButton'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
 import { localizeDigits } from '@/lib/format'
-import { useSettings } from '@/state/settings'
 import { COPY } from './copy'
 import { EASE, PillLink } from './parts'
 
@@ -39,46 +38,6 @@ function useActiveSection() {
     }
   }, [])
   return active
-}
-
-export function Wordmark({ to = '/', className }: { to?: string; className?: string }) {
-  const lang = useLang()
-  return (
-    <Link to={to} className={cn('flex min-w-0 items-center gap-2.5 rounded-full', className)} aria-label="MediBridge, মেডিব্রিজ">
-      <DoelMark size={34} className="shrink-0 rounded-[10px]" />
-      <span className="flex min-w-0 flex-col leading-none">
-        <span className="truncate text-[1.08rem] font-semibold tracking-[-0.01em]" lang="en">
-          MediBridge
-        </span>
-        {lang === 'bn' ? (
-          <span className="mt-1 truncate text-[0.72rem] font-medium text-[var(--lp-muted)]" lang="bn">
-            মেডিব্রিজ
-          </span>
-        ) : null}
-      </span>
-    </Link>
-  )
-}
-
-export function LangToggle({ className }: { className?: string }) {
-  const L = useLocalized()
-  const lang = useLang()
-  const update = useSettings((s) => s.update)
-  return (
-    <button
-      type="button"
-      onClick={() => update({ language: lang === 'bn' ? 'en' : 'bn' })}
-      className={cn(
-        'grid min-h-10 min-w-10 place-items-center rounded-full border border-[var(--lp-line-strong)] px-3 text-[0.9rem] font-semibold transition-colors hover:bg-[var(--lp-card-solid)]',
-        className,
-      )}
-    >
-      <span className="sr-only">{L(COPY.nav.switchLang)}</span>
-      <span aria-hidden lang={lang === 'bn' ? 'en' : 'bn'}>
-        {L(COPY.nav.otherLang)}
-      </span>
-    </button>
-  )
 }
 
 export function LandingNav() {
@@ -128,6 +87,7 @@ export function LandingNav() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LangToggle />
+          <SignOutButton className="hidden lg:inline-flex max-xl:[&>span]:sr-only" />
           <PillLink to="/home?tour=1" size="sm" className="max-sm:hidden">
             {L(COPY.nav.demo)}
           </PillLink>
@@ -196,6 +156,7 @@ export function LandingNav() {
                       <PillLink to="/home?tour=1" size="lg" className="mt-5 w-full justify-between">
                         {L(COPY.nav.demo)}
                       </PillLink>
+                      <SignOutButton className="mt-2 w-full" />
                     </motion.div>
                   </Dialog.Content>
                 </Dialog.Portal>
