@@ -25,6 +25,52 @@
 .invite-stamps span { display: grid; place-items: center; width: 31px; height: 31px; border: 1px dashed var(--mb-brand); border-radius: 9px; color: var(--mb-brand-strong); }
 .invite-stamps span[data-used='true'] { border-style: solid; background: var(--mb-brand-soft); }
 .invite-stamps svg { width: 15px; height: 15px; }
+
+.org-pro {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: center; gap: clamp(18px, 3vw, 38px); padding: clamp(16px, 2.6vw, 32px);
+  scroll-margin-top: 6rem; border: var(--mb-border-w) solid var(--mb-line); border-radius: 24px;
+  background: var(--mb-surface); box-shadow: var(--mb-shadow-2);
+}
+.org-pro-offer { min-width: 0; }
+.org-pro-question { display: flex; align-items: flex-start; gap: 8px; color: var(--mb-brand-strong); font-size: 0.9rem; font-weight: 650; }
+.org-pro-question svg, .org-pro-status svg { width: 20px; height: 20px; margin-top: 1px; flex: none; }
+.org-pro h2 { margin-top: 10px; font-size: clamp(2rem, calc(2.4rem * var(--lp-damp)), 2.6rem); }
+.org-pro-form { display: grid; gap: 8px; margin-top: 20px; }
+.org-pro-form label { font-size: 0.9rem; font-weight: 650; }
+.org-pro-select { position: relative; min-width: 0; }
+.org-pro-select select {
+  display: block; width: 100%; min-height: 44px; appearance: none; text-overflow: ellipsis;
+  padding: 9px 34px 9px 12px; border: var(--mb-border-w) solid var(--mb-muted); border-radius: 12px;
+  background: var(--mb-surface); color: var(--mb-ink); font: inherit;
+}
+.org-pro-select > svg { position: absolute; inset-inline-end: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--mb-muted); }
+.org-pro-form button { justify-self: start; margin-top: 4px; }
+.org-pro-status:not(:empty) { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; color: var(--mb-brand-strong); font-weight: 650; }
+.org-network {
+  min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(14px, 2vw, 24px); border-radius: 18px; background: var(--mb-brand-soft);
+}
+.org-network figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--mb-brand-strong); }
+.org-network figcaption strong { flex: none; font-size: calc(3.6rem * var(--lp-damp)); font-weight: 400; line-height: 1; }
+.org-network figcaption span { min-width: 0; max-width: 22ch; flex: 1 1 11ch; font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+.org-network-plot {
+  display: block; width: 100%; height: auto; margin: 10px 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--mb-brand-strong) 17%, transparent) 0.8px, transparent 1px);
+  background-size: 12px 12px;
+}
+[data-org-kind='ngo'] { color: var(--mb-brand-strong); }
+[data-org-kind='donor'] { color: var(--mb-danger); }
+[data-org-kind='service'] { color: var(--mb-info); }
+.org-network-edges { stroke: currentColor; stroke-width: 1.4; opacity: 0.65; }
+.org-network-selection { fill: var(--mb-surface); stroke: var(--mb-ink); stroke-width: 2; }
+.org-network-halo { fill: var(--mb-surface); stroke: var(--mb-brand); stroke-width: 1; }
+.org-network-hub { fill: var(--mb-brand); }
+.org-network-drop { color: var(--mb-on-brand); }
+.org-network-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--mb-muted); }
+.org-network-key li { display: flex; align-items: baseline; gap: 5px; }
+.org-network-key svg { width: 12px; height: 12px; flex: none; align-self: center; }
+.org-network-key b { color: var(--mb-ink); font-variant-numeric: tabular-nums; }
 @media (max-width: 620px) {
   .invite-hero { grid-template-columns: 1fr; }
   .invite-art { grid-row: 1; justify-self: center; width: min(66%, 190px); padding: 8px 0 0; }

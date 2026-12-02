@@ -1,6 +1,7 @@
 import { sha256 } from '@noble/hashes/sha2.js'
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 import { senderOf, validCode } from './links'
+import { findOrganization } from './organizations'
 
 export const MONTHLY_INVITES = 5
 export const PRO_WEEK = 7 * 24 * 60 * 60 * 1000
@@ -15,6 +16,7 @@ export interface Member {
   registeredVia?: string
   referralTag?: string
   joinedAt?: number
+  organizationId?: string
 }
 export interface Invitation {
   code: string
@@ -63,10 +65,20 @@ export function registerMember(book: InviteBook, email?: string, referral?: stri
   return key
 }
 
-export function issueInvite(book: InviteBook, key: string, now: number) {
+function accountMember(book: InviteBook, key: string) {
   // An older signed-in tab can enter the feature before its first account lookup.
   const member = book.members[key] ?? (key === GOOGLE_DEMO ? book.members[registerMember(book)] : undefined)
   if (!member) throw new Error('Missing demo account')
+  return member
+}
+
+export function activateOrganizationPro(book: InviteBook, key: string, organizationId: string) {
+  if (!findOrganization(organizationId)) throw new Error('Unknown demo organization')
+  accountMember(book, key).organizationId = organizationId
+}
+
+export function issueInvite(book: InviteBook, key: string, now: number) {
+  const member = accountMember(book, key)
   const used = book.invitations.filter((i) => i.owner === member.id && monthOf(i.createdAt) === monthOf(now)).length
   if (used >= MONTHLY_INVITES) return null
   const invite: Invitation = { owner: member.id, createdAt: now, code: member.id + '.' + newId() }
