@@ -8,7 +8,7 @@ const vite = await createServer({
   optimizeDeps: { noDiscovery: true },
   server: { middlewareMode: true, watch: null },
 })
-const { emptyBook, issueInvite, registerMember, joinNetwork, applyConfirmation, proUntil, PRO_WEEK } =
+const { activateOrganizationPro, emptyBook, issueInvite, registerMember, joinNetwork, applyConfirmation, proUntil, PRO_WEEK } =
   await vite.ssrLoadModule('/src/features/invite/rules.ts')
 const { confirmation } = await vite.ssrLoadModule('/src/features/invite/links.ts')
 await vite.close()
@@ -73,4 +73,24 @@ test('portable confirmations credit the issuing account once and extend active P
   const third = issueInvite(issuer, key, later)
   assert.equal(applyConfirmation(issuer, key, remoteReceipt('three@example.com', third), later), 'credited')
   assert.equal(proUntil(issuer.invitations, owner), later + PRO_WEEK)
+})
+
+test('organization sponsorship belongs to the chosen member and preserves their invites and referral credit', () => {
+  const book = emptyBook()
+  const sender = registerMember(book, 'sender@example.com')
+  const code = issueInvite(book, sender, jan1)
+  const friend = registerMember(book, 'friend@example.com', code)
+  assert.equal(joinNetwork(book, friend, code, jan1), 'credited')
+  assert.throws(() => activateOrganizationPro(book, sender, 'unknown-partner'))
+  assert.equal(book.members[sender].organizationId, undefined)
+
+  activateOrganizationPro(book, sender, 'shaluk')
+  activateOrganizationPro(book, sender, 'shaluk')
+  assert.equal(JSON.parse(JSON.stringify(book)).members[sender].organizationId, 'shaluk')
+  activateOrganizationPro(book, sender, 'shiuli')
+  assert.equal(book.members[sender].organizationId, 'shiuli')
+  assert.equal(book.members[friend].organizationId, undefined)
+  assert.equal(book.members[sender].joinedAt, undefined)
+  assert.equal(book.invitations.length, 1)
+  assert.equal(proUntil(book.invitations, book.members[sender].id), jan1 + PRO_WEEK)
 })

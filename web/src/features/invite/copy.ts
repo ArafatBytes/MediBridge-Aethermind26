@@ -27,11 +27,13 @@ export const INVITE = {
   reward: L('আপনার প্রো প্ল্যান', 'Your Pro plan'),
   sevenDays: L('প্রতি যোগ্য আমন্ত্রণে ৭ দিন', '7 days per qualifying invite'),
   criteria: L(
-    'আপনার লিংকে নতুন কেউ অ্যাকাউন্ট খুলে স্বেচ্ছায় রক্তের নেটওয়ার্কে যোগ দিলে আপনি সাত দিন প্রো পাবেন। প্রো চালু থাকলে তার মেয়াদ সাত দিন বাড়বে।',
-    'You earn seven days of Pro when someone new registers through your link and opts into the blood network. If Pro is active, those days extend it.',
+    'আপনার লিংকে নতুন কেউ অ্যাকাউন্ট খুলে স্বেচ্ছায় রক্তের নেটওয়ার্কে যোগ দিলে আপনি সাত দিন প্রো পাবেন। আগের আমন্ত্রণ থেকে পাওয়া দিন বাকি থাকলে তার সঙ্গে নতুন সাত দিন যোগ হবে।',
+    'You earn seven days of Pro when someone new registers through your link and opts into the blood network. New days are added to any referral days you have left.',
   ),
   active: (date: string) => L(`${date} পর্যন্ত প্রো চালু`, `Pro active until ${date}`),
   ended: (date: string) => L(`${date}-এ প্রোর মেয়াদ শেষ হয়েছে`, `Pro expired on ${date}`),
+  referralReward: L('আমন্ত্রণের পুরস্কার', 'Your referral rewards'),
+  referralThrough: (date: string) => L(`আমন্ত্রণ থেকে পাওয়া প্রোর শেষ তারিখ ${date}।`, `Referral credit through ${date}.`),
   list: L('আপনার আমন্ত্রণ লিংক', 'Your invite links'),
   none: L(
     'প্রথম লিংক তৈরি হলে এখান থেকে কপি বা শেয়ার করতে পারবেন।',
@@ -103,4 +105,24 @@ export const INVITE = {
   home: L('মেডিব্রিজে যান', 'Go to MediBridge'),
   retry: L('আবার চেষ্টা করুন', 'Try again'),
   error: L('আমন্ত্রণের তথ্য খোলা বা সংরক্ষণ করা যায়নি।', 'Couldn’t load or save the invitations.'),
+}
+
+export const ORG_PRO = {
+  question: L('এনজিও বা সমাজসেবী সংগঠনের সঙ্গে যুক্ত?', 'Part of an NGO or social service group?'),
+  title: L('আপনার প্রো প্ল্যান আমাদের পক্ষ থেকে।', 'Your Pro plan is on us.'),
+  offer: L(
+    'যে সংগঠনে আপনি কাজ করেন বা স্বেচ্ছাসেবা দেন, সেটি বেছে নিন। সেই সংগঠনের সদস্য হিসেবে ডেমোতে বিনা খরচে প্রো পাবেন।',
+    'Staff and volunteers at partner organizations get free Pro. Choose your organization to activate it in this demo.',
+  ),
+  organization: L('আপনার সংগঠন', 'Your organization'),
+  choose: L('একটি সংগঠন বেছে নিন', 'Choose an organization'),
+  activate: L('বিনামূল্যে প্রো চালু করুন', 'Activate free Pro'),
+  change: L('সংগঠন পরিবর্তন করুন', 'Switch organization'),
+  active: (name: string) => L(`আপনার প্রো প্ল্যানের খরচ দিচ্ছে ${name}।`, `Your Pro plan is covered by ${name}.`),
+  saveError: L('সংগঠনটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।', 'Couldn’t save your organization. Please try again.'),
+  connected: L('সংগঠন আমাদের ডেমো রক্তের নেটওয়ার্কে যুক্ত', 'organizations connected in our demo blood network'),
+  graph: L(
+    'প্রতিটি চিহ্ন ব্লাড ব্রিজের সঙ্গে যুক্ত একটি সংগঠন। বেছে নেওয়া সংগঠনটির চারপাশে একটি বৃত্ত দেখা যাবে।',
+    'Each shape is an organization connected to Blood Bridge. A ring marks the organization you choose.',
+  ),
 }

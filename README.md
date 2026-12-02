@@ -57,7 +57,7 @@ npm run dev        # open http://localhost:5173
 | `npm run build` | Type-checks and builds the production site into `web/dist` |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs ESLint, including the accessibility rules |
-| `npm run test:invites` | Checks monthly invitation limits, consent and Pro rewards |
+| `npm run test:invites` | Checks invitation limits, consent, referral rewards and organization-sponsored Pro |
 
 **Pages:**
 
@@ -73,7 +73,7 @@ npm run dev        # open http://localhost:5173
 | `/family` | Screen 3: the family dashboard |
 | `/blood/request` | Screen 4: a blood request with ranked donors |
 | `/blood` | The donor's side of Blood Bridge (as Nabila) |
-| `/invite` | Doel’s blood-network invitations, monthly allowance and earned Pro access |
+| `/invite` | Doel’s invitations, referral rewards, free Pro through a partner organization and a 2D map of the demo network |
 | `/join/:code` | A friend’s invitation to register and opt into the blood network |
 | `/settings/accessibility` | Screen 5: the accessibility panel |
 | `/add` | Adding a paper record (simulated) |

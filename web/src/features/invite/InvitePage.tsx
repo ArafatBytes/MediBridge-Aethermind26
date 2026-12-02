@@ -11,6 +11,8 @@ import { formatDate, formatNumber } from '@/lib/format'
 import { INVITE } from './copy'
 import { InviteHero } from './InviteHero'
 import { joinPath } from './links'
+import { OrganizationPro } from './OrganizationPro'
+import { findOrganization } from './organizations'
 import {
   applyConfirmation,
   INVITE_ZONE,
@@ -37,11 +39,13 @@ export function InvitePage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const member = book?.members[key]
+  const sponsor = findOrganization(member?.organizationId)
   const owner = member?.id
   const invites = book?.invitations.filter((i) => i.owner === owner) ?? []
   const used = invites.filter((i) => monthOf(i.createdAt) === monthOf(now)).length
   const left = MONTHLY_INVITES - used
   const until = proUntil(invites, owner)
+  const rewardStatus = sponsor ? INVITE.referralThrough : until > now ? INVITE.active : INVITE.ended
   const num = (n: number) => formatNumber(n, lang)
   const date = (value: Date | number, withTime = false) =>
     formatDate(new Date(value), lang, {
@@ -144,17 +148,18 @@ export function InvitePage() {
         <Card className="invite-panel invite-plan">
           <h2 className="invite-heading">
             <Gift aria-hidden />
-            {L(INVITE.reward)}
+            {L(sponsor ? INVITE.referralReward : INVITE.reward)}
           </h2>
           <p className="lp-display mt-3 text-[2rem]">{L(INVITE.sevenDays)}</p>
           <p className="mt-3 text-muted">{L(INVITE.criteria)}</p>
           {until > 0 && (
             <p role="status" className="mt-4 font-semibold text-brand-strong">
-              {L(until > now ? INVITE.active(date(until, true)) : INVITE.ended(date(until, true)))}
+              {L(rewardStatus(date(until, true)))}
             </p>
           )}
         </Card>
       </div>
+      <OrganizationPro key={key} accountKey={key} sponsor={sponsor} ready={!!book && !failed} />
       <Card className="invite-panel">
         <h2 className="invite-heading">
           <Link2 aria-hidden />

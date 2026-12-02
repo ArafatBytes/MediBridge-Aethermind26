@@ -106,6 +106,10 @@ Email and Google registration require a sample Bangladesh NID. The form checks f
 
 Invite appears in the main navigation and Doel asks for invitations on both sides of Blood Bridge and on the Simple Mode home. Each demo account has five link slots per Bangladesh calendar month. Registration and voluntary network opt-in through a single-use link earn the sender seven days of Pro. The Invite page and the persona menu show active Pro access. Browser storage keeps allowances and rewards across reloads. Web Locks coordinate tabs on HTTPS and localhost. A recipient on another device can share a confirmation back to the issuing browser. Production account verification and billing belong to the backend phase.
 
+**Organization-sponsored Pro (PAY-06)**
+
+On Invite, staff and volunteers can select a partner organization and activate free demo Pro. The account remembers the organization on this device and shows its name in the persona menu. A 2D network diagram shows all 19 fictional partners, grouped into community NGOs, donor groups and social service teams. Selecting a partner highlights it in the diagram. Sponsorship and earned referral weeks are tracked separately.
+
 **Doel homepage (`/` after demo sign-in)**
 - Visual language: editorial serif headlines (Instrument Serif for English, Tiro Bangla for Bangla), Geist for body text, soft studio-light gradients with faint light rays and film grain, glass cards and dark pill buttons with an arrow in a circle.
 - **Navigation:** a floating pill bar that turns to glass on scroll, with a sliding highlight on the section you are reading, a language toggle and "Try the demo". Phones get a full menu sheet.
