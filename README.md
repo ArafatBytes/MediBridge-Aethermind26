@@ -64,7 +64,7 @@ npm run dev        # open http://localhost:5173
 | Page | What it shows |
 |---|---|
 | `/` | A welcome page for new visitors. After demo sign-in, the original Doel homepage opens here with "Take the guided tour". |
-| `/login`, `/register` | Email and Google demo entry in Bangla and English |
+| `/login`, `/register` | Email and Google demo entry in Bangla and English. New accounts require a sample Bangladesh NID number. |
 | `/forgot-password` | A preview of the password reset flow |
 | `/home` | Today: Rima's carer view, or Abba's four big tiles in Simple Mode |
 | `/timeline` | Screen 1: the family's health timeline |
