@@ -39,12 +39,18 @@ export function nextInviteMonth(now: number) {
   return new Date(Date.UTC(year, month, 1, 12))
 }
 
-export function registerMember(book: InviteBook, email?: string, referral?: string) {
+const digest = (value: string) => bytesToHex(sha256(utf8ToBytes(value)))
+
+export function memberKey(book: InviteBook, email?: string) {
   const normalized = email?.trim().toLowerCase()
-  const digest = (value: string) => bytesToHex(sha256(utf8ToBytes(value)))
-  const key = normalized ? digest(book.salt + normalized) : GOOGLE_DEMO
+  return normalized ? digest(book.salt + normalized) : GOOGLE_DEMO
+}
+
+export function registerMember(book: InviteBook, email?: string, referral?: string) {
+  const key = memberKey(book, email)
   if (!book.members[key]) {
     const id = newId()
+    const normalized = email?.trim().toLowerCase()
     // Scope the anonymous claim to one sender. The same email on two devices can only credit them once.
     const tag = (sender: string) => digest(sender + ':' + (normalized ?? id)).slice(0, 24)
     const member: Member = { id, selfTag: tag(id) }
