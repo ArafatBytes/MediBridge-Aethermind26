@@ -1,29 +1,32 @@
 import { create } from 'zustand'
 
-// The demo remembers only whether this tab has entered the app.
+// Old tabs have a plain "1". New email sessions store an anonymous local lookup key.
 const KEY = 'medibridge-demo-access'
 
 function signedInThisTab() {
   try {
-    return sessionStorage.getItem(KEY) === '1'
+    return sessionStorage.getItem(KEY)
   } catch {
-    return false
+    return null
   }
 }
 
+const saved = signedInThisTab()
 export const useDemoAccess = create<{
   signedIn: boolean
-  setSignedIn: (value: boolean) => void
+  accountKey: string
+  setSignedIn: (value: boolean, key?: string) => void
 }>((set) => ({
-  signedIn: signedInThisTab(),
-  setSignedIn: (signedIn) => {
+  signedIn: saved === '1' || /^[a-f0-9]{64}$/.test(saved ?? ''),
+  accountKey: saved && saved !== '1' ? saved : 'google',
+  setSignedIn: (signedIn, accountKey = 'google') => {
     try {
-      if (signedIn) sessionStorage.setItem(KEY, '1')
+      if (signedIn) sessionStorage.setItem(KEY, accountKey === 'google' ? '1' : accountKey)
       else sessionStorage.removeItem(KEY)
     } catch {
       // A tab with blocked storage can still enter and exit the demo in memory.
     }
-    set({ signedIn })
+    set({ signedIn, accountKey })
   },
 }))
 

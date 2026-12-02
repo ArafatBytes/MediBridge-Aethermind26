@@ -20,6 +20,7 @@ function exposed({ element }: Perch) {
 }
 
 function routeCue(path: string): { pose: DoelPose; prop: DoelProp } {
+  if (path === '/invite' || path.startsWith('/join/')) return { pose: 'welcome', prop: 'donor' }
   if (path === '/' || path === '/home' || path === '/family') return { pose: 'welcome', prop: 'none' }
   if (path.startsWith('/blood')) return { pose: 'listening', prop: 'donor' }
   if (

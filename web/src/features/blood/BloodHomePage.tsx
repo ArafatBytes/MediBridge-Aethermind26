@@ -22,6 +22,7 @@ import { Link, useNavigate } from 'react-router'
 import { RecordGlyph } from '@/components/glyphs/RecordGlyph'
 import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { InviteBar } from '@/features/invite/InviteBar'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
@@ -577,6 +578,7 @@ export function BloodHomePage() {
           </Rise>
         </div>
       )}
+      <InviteBar />
     </div>
   )
 }

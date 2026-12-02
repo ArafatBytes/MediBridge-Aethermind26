@@ -6,6 +6,7 @@ import { RouterProvider } from 'react-router/dom'
 import { DoelCompanion } from '@/components/brand/doel/DoelCompanion'
 import { accountDestination, useDemoAccess } from '@/features/account/access'
 import type { AccountMode } from '@/features/account/copy'
+import { joinPath, referralFrom } from '@/features/invite/links'
 import { NotFound } from '@/features/system/NotFound'
 import { PageLoader } from '@/features/system/PageLoader'
 import { useApplySettings } from '@/state/useApplySettings'
@@ -19,8 +20,9 @@ const DoelHomepage = lazy(() => import('@/features/landing/LandingPage').then((m
 
 function AccountEntry({ mode }: { mode: AccountMode }) {
   const signedIn = useDemoAccess((s) => s.signedIn)
-  const { state } = useLocation()
-  if (signedIn && mode !== 'welcome') return <Navigate replace to={accountDestination(state)} />
+  const { state, search } = useLocation()
+  const referral = referralFrom(search)
+  if (signedIn && mode !== 'welcome') return <Navigate replace to={referral ? joinPath(referral) : accountDestination(state)} />
   return (
     <Suspense fallback={<PageLoader />}>
       {signedIn ? <DoelHomepage /> : <AccountPage key={mode} mode={mode} />}
@@ -50,6 +52,7 @@ const router = createBrowserRouter([
       { path: 'login', element: <AccountEntry mode="login" /> },
       { path: 'register', element: <AccountEntry mode="register" /> },
       { path: 'forgot-password', element: <AccountEntry mode="reset" /> },
+      { path: 'join/:code', lazy: () => import('@/features/invite/JoinPage').then((m) => ({ Component: m.JoinPage })) },
       {
         path: 'design',
         lazy: () => import('@/features/design/DesignPage').then((m) => ({ Component: m.DesignPage })),
@@ -58,6 +61,7 @@ const router = createBrowserRouter([
         // Every in-app screen sits inside the shell (navigation, settings, toasts).
         lazy: () => import('@/components/layout/AppShell').then((m) => ({ Component: m.AppShell })),
         children: [
+          { path: 'invite', lazy: () => import('@/features/invite/InvitePage').then((m) => ({ Component: m.InvitePage })) },
           {
             path: 'home',
             lazy: () => import('@/features/home/HomePage').then((m) => ({ Component: m.HomePage })),

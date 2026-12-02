@@ -98,7 +98,11 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 
 **Welcome and demo accounts (SUP-01)**
 
-The signed-out root offers registration, email sign-in and a simulated Google option. The bilingual forms include field validation, a password visibility control and a password reset preview. A successful entry opens the original Doel homepage. A visitor following an in-app link returns to that screen. This frontend keeps one signed-in flag in tab storage and discards form entries. Sign-out is available on the homepage and in the persona menu.
+The signed-out root offers registration, email sign-in and a simulated Google option. The bilingual forms include field validation, a password visibility control and a password reset preview. A successful entry opens the original Doel homepage. A visitor following an in-app link returns to that screen. The tab remembers its demo account. Form entries are discarded. Sign-out is available on the homepage and in the persona menu.
+
+**Blood-network invitations (GRO-04)**
+
+Invite appears in the main navigation and Doel asks for invitations on both sides of Blood Bridge and on the Simple Mode home. Each demo account has five link slots per Bangladesh calendar month. Registration and voluntary network opt-in through a single-use link earn the sender seven days of Pro. The Invite page and the persona menu show active Pro access. Browser storage keeps allowances and rewards across reloads. Web Locks coordinate tabs on HTTPS and localhost. A recipient on another device can share a confirmation back to the issuing browser. Production account verification and billing belong to the backend phase.
 
 **Doel homepage (`/` after demo sign-in)**
 - Visual language: editorial serif headlines (Instrument Serif for English, Tiro Bangla for Bangla), Geist for body text, soft studio-light gradients with faint light rays and film grain, glass cards and dark pill buttons with an arrow in a circle.

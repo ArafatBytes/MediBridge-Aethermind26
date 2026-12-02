@@ -74,6 +74,7 @@ export const bn = {
       add: 'যোগ করুন',
       family: 'পরিবার',
       blood: 'রক্ত',
+      invite: 'আমন্ত্রণ',
     },
     addRecord: 'রেকর্ড যোগ করুন',
     accessibility: 'সহজ ব্যবহার',

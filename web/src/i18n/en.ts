@@ -74,6 +74,7 @@ export const en: Omit<Translation, keyof FeatureStrings> = {
       add: 'Add',
       family: 'Family',
       blood: 'Blood',
+      invite: 'Invite',
     },
     addRecord: 'Add a record',
     accessibility: 'Accessibility',
