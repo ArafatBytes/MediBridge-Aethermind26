@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { Dialog } from 'radix-ui'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { DoelPerch } from '@/components/brand/Doel'
 import { DoelMark } from '@/components/brand/BrandMark'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
@@ -163,6 +164,7 @@ export function LandingNav() {
                         <Dialog.Title asChild>
                           <p className="lp-eyebrow">{L(COPY.nav.menu)}</p>
                         </Dialog.Title>
+                        <DoelPerch kind="dialog" pose="welcome" size={52} />
                         <Dialog.Close className="grid size-10 place-items-center rounded-full border border-[var(--lp-line-strong)]">
                           <X aria-hidden className="size-5" />
                           <span className="sr-only">{L(COPY.nav.close)}</span>

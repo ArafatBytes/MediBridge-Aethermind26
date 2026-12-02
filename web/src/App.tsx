@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { MotionConfig } from 'motion/react'
+import { MotionConfig, useReducedMotionConfig } from 'motion/react'
 import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
+import { DoelCompanion } from '@/components/brand/doel/DoelCompanion'
 import { NotFound } from '@/features/system/NotFound'
 import { PageLoader } from '@/features/system/PageLoader'
 import { useApplySettings } from '@/state/useApplySettings'
@@ -11,11 +12,12 @@ const queryClient = new QueryClient({
 })
 
 function RootLayout() {
+  const reduced = useReducedMotionConfig()
   return (
-    <>
+    <DoelCompanion reduced={!!reduced}>
       <Outlet />
       <ScrollRestoration />
-    </>
+    </DoelCompanion>
   )
 }
 

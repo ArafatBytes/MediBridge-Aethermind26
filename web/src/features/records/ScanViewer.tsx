@@ -1,3 +1,4 @@
+import { DoelPerch } from '@/components/brand/Doel'
 import { X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import type { ComponentType } from 'react'
@@ -26,6 +27,9 @@ export function ScanViewer({ open, onOpenChange, Scan, title }: ScanViewerProps)
           >
             <X className="size-6" aria-hidden />
           </Dialog.Close>
+          <div className="fixed bottom-3 right-3 z-10 rounded-full bg-white/95 shadow-3">
+            <DoelPerch kind="dialog" pose="listening" size={64} />
+          </div>
           <div className="mx-auto max-w-3xl overflow-hidden rounded-md shadow-3">
             <Scan title={title} />
           </div>

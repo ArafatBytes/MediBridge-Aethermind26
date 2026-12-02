@@ -89,13 +89,14 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | Tool | What it is used for |
 |---|---|
 | Claude Code (Anthropic) | Helping write the planning documents and the frontend code |
+| Codex (OpenAI) | Helping author and integrate the 3D Doel model and its interactive animations |
 | ChatGPT image generation (OpenAI) | The Doel mascot art in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
 
 **Planned for the build phase from 11 December, and not used yet:** Gemini 3 Flash or Google Vision to read documents and write plain-Bangla text, a Bengali text-to-speech service, and whisper-large-v3-turbo-bn for Bangla speech recognition.
 
 **Outside APIs:** none in the Round 1 prototype.
 
-**Mascot artwork.** The animated Doel portraits and Family dashboard illustration use WebP versions of the ChatGPT-generated artwork in `Assets/Mascot Asset Library/`. The originals and source mapping are documented in [Assets/README.md](Assets/README.md).
+**3D companion.** Doel greets visitors on the landing page and stays with them across screens. Tap Doel to wave, drag to turn, or use the arrow keys while the character has focus. The design page at `/design#doel` includes all six poses. The [asset library](Assets/README.md) documents the illustrated references, the reusable animated GLB and its authorship.
 
 **Other media**
 
@@ -113,6 +114,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | TypeScript | Apache-2.0 | Type checking |
 | Tailwind CSS | MIT | Styling, on top of our own design tokens |
 | Radix UI | MIT | Accessible building blocks (switches, sliders, dialogs) |
+| Three.js and gltfpack | MIT | Rendering and optimizing the animated Doel model |
 | Motion | MIT | Animation, with reduced-motion support |
 | React Router | MIT | Page routing |
 | i18next and react-i18next | MIT | Bangla and English text |

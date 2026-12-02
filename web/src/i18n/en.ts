@@ -264,7 +264,7 @@ export const en: Omit<Translation, keyof FeatureStrings> = {
     cvdNote:
       'The colour-safe themes were chosen by simulating colour blindness, so record colours stay clearly apart.',
     doel: 'Doel',
-    doelNote: 'Meet Doel, your MediBridge companion.',
+    doelNote: 'Drag to turn Doel, or choose a pose.',
     poses: {
       welcome: 'Welcome',
       idle: 'Waiting',
@@ -273,7 +273,6 @@ export const en: Omit<Translation, keyof FeatureStrings> = {
       happy: 'Happy',
       concerned: 'Concerned',
     },
-    doelMotionNote: 'Ambient motion stops within five seconds, and Doel stays completely still when animation is reduced.',
     type: 'Type',
     typeDisplay: 'Headings',
     typeBody: 'Body text',

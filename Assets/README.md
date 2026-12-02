@@ -4,15 +4,10 @@
 
 **Every image in `Mascot Asset Library/` was made with ChatGPT image generation (OpenAI).** They are reference art for Doel, the MediBridge mascot: a character sheet, poses, turnarounds and usage examples.
 
-The web app uses optimized WebP derivatives from this library. The small brand mark in the navigation and the social preview use the team's proposal SVG.
+## Interactive 3D companion
 
-| In the app | Source artwork |
-|---|---|
-| Idle | `7 Basic 2.png` |
-| Listening | `2. Look.png` |
-| Welcome and speaking | `3. Wink.png` |
-| Happy | `4. happy.png` |
-| Concerned | `5. Concerned.png` |
-| Family dashboard | `19 doel fam.png` |
+The character sheet and turnarounds guide the proportions, plumage, teal collar and stethoscope of the [Doel model](../web/src/assets/doel/doel.glb). The GLB contains six animation clips for welcoming, resting, listening, speaking, celebrating and expressing concern. The record clipboard and donor pin are separate parts of the model.
 
-The derivatives live in `web/src/assets/doel/`. Portraits are 320 px square. The family scene is 512 px square.
+The [model authoring script](../web/scripts/doel/build-model.mjs) builds the geometry and packs the GLB. The [gesture definitions](../web/scripts/doel/gestures.mjs) animate the wings, head, beak, eyelids and tail. Run `node scripts/doel/build-model.mjs` from `web/` after installing its dependencies to regenerate the asset. The adjacent WebP files are stills rendered from the model for small illustrations and loading placeholders.
+
+The design page at `/design#doel` lets you rotate Doel and replay each pose. The navigation mark and social preview use the team's proposal SVG.

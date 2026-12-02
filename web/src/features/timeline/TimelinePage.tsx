@@ -99,7 +99,7 @@ export function TimelinePage() {
 
       {failed ? (
         <Card className="grid place-items-center gap-4 px-5 py-14 text-center">
-          <DoelBadge size={112} pose="concerned" />
+          <DoelBadge interactive size={112} pose="concerned" />
           <p className="max-w-sm text-lg">{t('add.timeline.loadError')}</p>
           <Button
             onClick={() => {
@@ -114,7 +114,7 @@ export function TimelinePage() {
         </Card>
       ) : !loading && all.length === 0 ? (
         <Card className="grid place-items-center gap-4 px-5 py-14 text-center">
-          <DoelBadge size={112} />
+          <DoelBadge interactive size={112} />
           <h2 className="lp-display lp-h3">{t('add.timeline.emptyTitle', { of: owner })}</h2>
           <p className="max-w-md text-muted">{hasSamples ? t('add.timeline.emptyBody') : t('add.timeline.emptySamplesBody')}</p>
           <Button asChild>

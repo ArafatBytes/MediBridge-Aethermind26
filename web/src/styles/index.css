@@ -194,36 +194,6 @@ html[data-focus-mode='true'] [data-secondary] {
   display: none !important;
 }
 
-.doel {
-  transform-origin: 50% 90%;
-}
-
-@keyframes doel-greet {
-  25% { transform: rotate(-7deg); }
-  60% { transform: rotate(4deg); }
-}
-@keyframes doel-listen {
-  45%, 65% { transform: rotate(5deg); }
-}
-@keyframes doel-breathe {
-  50% { transform: scale(1.016, 1.035); }
-}
-@keyframes doel-hop {
-  20% { transform: scale(1.03, .96); }
-  45% { transform: translateY(-6%) rotate(-3deg); }
-  75% { transform: scale(1.02, .98); }
-}
-@keyframes doel-speak {
-  45% { transform: translateY(-2%) rotate(-3deg); }
-}
-
-html:not([data-motion='reduce']) .doel[data-pose='welcome'] { animation: doel-greet 900ms ease-in-out 2; }
-html:not([data-motion='reduce']) .doel[data-pose='idle'] { animation: doel-breathe 1.8s ease-in-out 2; }
-html:not([data-motion='reduce']) .doel[data-pose='listening'] { animation: doel-listen 1.4s ease-in-out; }
-html:not([data-motion='reduce']) .doel[data-pose='happy'] { animation: doel-hop 800ms ease-out 2; }
-html:not([data-motion='reduce']) .doel[data-pose='speaking'] { animation: doel-speak 600ms ease-in-out 4; }
-html[data-theme='mono'] .doel, html[data-theme='mono'] .doel-scene { filter: grayscale(1); }
-
 /* Sheets: rise from the bottom on phones, slide from the side on larger screens. */
 @keyframes mb-sheet-up {
   from {

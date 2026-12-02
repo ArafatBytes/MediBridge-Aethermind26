@@ -644,7 +644,7 @@ function RequestFlow({ viewerId, fresh, onReset }: { viewerId: ViewerId; fresh: 
                         </ol>
                       ) : (
                         <div className="grid justify-items-center gap-4 rounded-lg border-2 border-dashed border-[var(--lp-line-strong)] px-5 py-10 text-center">
-                          <DoelBadge pose="concerned" size={96} />
+                          <DoelBadge interactive pose="concerned" size={96} />
                           <p className="max-w-sm text-[1.1rem] leading-snug">{t('blood.results.empty')}</p>
                           {cityDonors.length === 0 && (
                             <p className="max-w-sm text-[0.92rem] leading-snug text-muted">{t('blood.results.emptyCity')}</p>

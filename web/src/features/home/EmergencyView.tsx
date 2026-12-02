@@ -65,6 +65,7 @@ export function EmergencyView({ viewer, subject, medicines, contact, contactRela
   return (
     <>
       <PageHeader
+        companion="concerned"
         eyebrow={L(subject.name)}
         title={
           <>
