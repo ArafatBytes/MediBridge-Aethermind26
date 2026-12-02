@@ -173,6 +173,7 @@ export function AddRecordPage() {
     <div className="space-y-8">
       <Rise i={0}>
         <PageHeader
+          companion={owner && !failed && !notOurs ? 'listening' : undefined}
           eyebrow={t('add.title')}
           title={
             <>
@@ -185,7 +186,7 @@ export function AddRecordPage() {
 
       {failed ? (
         <Card className="grid place-items-center gap-4 px-5 py-14 text-center">
-          <DoelBadge size={112} pose="concerned" />
+          <DoelBadge interactive size={112} pose="concerned" />
           <p className="max-w-sm text-lg">{t('add.choose.loadError')}</p>
           <Button
             onClick={() => {
@@ -205,7 +206,7 @@ export function AddRecordPage() {
         </div>
       ) : notOurs ? (
         <Card className="grid place-items-center gap-4 px-5 py-14 text-center">
-          <DoelBadge size={112} />
+          <DoelBadge interactive size={112} />
           <h2 className="lp-display lp-h3">{t('add.choose.notOursTitle')}</h2>
           <p className="max-w-md text-muted">{t('add.choose.notOursBody')}</p>
           <Button

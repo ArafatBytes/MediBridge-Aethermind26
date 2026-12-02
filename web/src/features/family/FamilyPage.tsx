@@ -390,6 +390,7 @@ export function FamilyPage() {
     <div className="space-y-10">
       <Rise i={0}>
         <PageHeader
+          companion="welcome"
           eyebrow={t('family.eyebrow', { n: formatNumber(links.length || 3, lang) })}
           title={
             <>

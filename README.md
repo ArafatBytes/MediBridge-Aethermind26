@@ -36,7 +36,7 @@ MediBridge is a web app for Bangladeshi families. It:
 ## Repository layout
 
 ```
-Assets/ Doel reference images (AI-generated, labelled)
+Assets/ Doel mascot artwork (AI-generated, labelled)
 docs/   Feature list, implementation plan and implementation status
 web/    The frontend: React, TypeScript, Vite and Tailwind CSS
 ```
@@ -89,16 +89,18 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | Tool | What it is used for |
 |---|---|
 | Claude Code (Anthropic) | Helping write the planning documents and the frontend code |
-| ChatGPT image generation (OpenAI) | The Doel reference images in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
+| Codex (OpenAI) | Helping author and integrate the 3D Doel model and its interactive animations |
+| ChatGPT image generation (OpenAI) | The Doel mascot art in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
 
 **Planned for the build phase from 11 December, and not used yet:** Gemini 3 Flash or Google Vision to read documents and write plain-Bangla text, a Bengali text-to-speech service, and whisper-large-v3-turbo-bn for Bangla speech recognition.
 
 **Outside APIs:** none in the Round 1 prototype.
 
-**AI-generated images:** the Doel reference images in `Assets/Mascot Asset Library/` are AI-generated, and labelled as such in `Assets/README.md`. They are not used in the app.
+**3D companion.** Doel greets visitors on the landing page and stays with them across screens. Tap Doel to wave, drag to turn, or use the arrow keys while the character has focus. The design page at `/design#doel` includes all six poses. The [asset library](Assets/README.md) documents the illustrated references, the reusable animated GLB and its authorship.
 
-**In the app, no image, video or sound is AI-generated:**
-- Doel, the mascot, is the team's own artwork from the proposal, redrawn as SVG.
+**Other media**
+
+- The app icon uses the team's proposal artwork, redrawn as SVG.
 - The social preview image (`web/public/og.png`) was drawn as an HTML page with inline SVG from that artwork, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
 - The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.
 - The sample "scans" of papers are drawn as SVG.
@@ -112,6 +114,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | TypeScript | Apache-2.0 | Type checking |
 | Tailwind CSS | MIT | Styling, on top of our own design tokens |
 | Radix UI | MIT | Accessible building blocks (switches, sliders, dialogs) |
+| Three.js and gltfpack | MIT | Rendering and optimizing the animated Doel model |
 | Motion | MIT | Animation, with reduced-motion support |
 | React Router | MIT | Page routing |
 | i18next and react-i18next | MIT | Bangla and English text |

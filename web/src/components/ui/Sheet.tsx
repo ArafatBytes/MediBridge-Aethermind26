@@ -2,6 +2,7 @@ import { X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import { useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DoelPerch } from '@/components/brand/Doel'
 import { cn } from '@/lib/cn'
 
 interface SheetProps {
@@ -54,12 +55,15 @@ export function Sheet({ open, onOpenChange, title, description, children, classN
                 <Dialog.Description className="sr-only">{title}</Dialog.Description>
               )}
             </div>
-            <Dialog.Close
-              className="grid size-11 shrink-0 place-items-center rounded-full border border-[var(--lp-line-strong)] text-ink transition-colors hover:bg-surface-2"
-              aria-label={t('common.close')}
-            >
-              <X className="size-5" aria-hidden />
-            </Dialog.Close>
+            <div className="flex shrink-0 flex-col items-center gap-1">
+              <Dialog.Close
+                className="grid size-11 shrink-0 place-items-center rounded-full border border-[var(--lp-line-strong)] text-ink transition-colors hover:bg-surface-2"
+                aria-label={t('common.close')}
+              >
+                <X className="size-5" aria-hidden />
+              </Dialog.Close>
+              <DoelPerch kind="dialog" pose="listening" size={48} />
+            </div>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
             {children}

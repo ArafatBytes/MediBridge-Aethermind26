@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, useLocation } from 'react-router'
+import { DoelPerch } from '@/components/brand/Doel'
 import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
 import { Button } from '@/components/ui/Button'
 import { Toaster } from '@/components/ui/Toaster'
@@ -101,8 +102,10 @@ function TopBar({ home, onOpenAccessibility }: { home: string; onOpenAccessibili
     <header data-secondary className="sticky top-0 z-30 px-3 pt-2 sm:px-6 sm:pt-3">
       <PrototypeNote className="pb-2 lg:hidden" />
       <div className="lp-glass mx-auto flex min-h-14 max-w-5xl items-center gap-2 rounded-full py-1.5 ps-3 pe-1.5">
-        {/* Simple Mode's larger buttons leave a phone no room for the name: the bird alone keeps the link's name. */}
-        <Wordmark to={home} className="me-auto lg:hidden simple:max-sm:[&>span]:hidden" />
+        <div className="me-auto flex min-w-0 items-center gap-1.5 lg:hidden">
+          <DoelPerch kind="navigation" size={48} />
+          <Wordmark to={home} className="min-h-11 min-w-6 [&>svg]:hidden" />
+        </div>
         <PrototypeNote className="me-auto hidden rounded-full bg-accent-soft px-3 py-1.5 lg:flex" />
         <AccessibilityExtras />
         <LangToggle className="shrink-0" />
@@ -241,7 +244,8 @@ function SideRail({ nav }: { nav: ShellNav }) {
             </ul>
           )}
         </nav>
-        <div className="mt-auto border-t border-[var(--lp-line)] pt-3 text-sm">
+        <DoelPerch kind="navigation" size={148} className="doel-rail" />
+        <div className="border-t border-[var(--lp-line)] pt-3 text-sm">
           <NavLink to="/design" className="flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-muted hover:bg-[var(--lp-line)] hover:text-ink">
             <Palette className="size-[1.1em]" aria-hidden />
             {t('shell.designSystem')}

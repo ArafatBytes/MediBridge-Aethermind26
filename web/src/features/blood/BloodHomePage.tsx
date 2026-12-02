@@ -454,6 +454,7 @@ export function BloodHomePage() {
     <div className="bb-page space-y-10">
       <Rise i={0}>
         <PageHeader
+          companion="idle"
           eyebrow={t('blood.home.eyebrow')}
           title={
             <>

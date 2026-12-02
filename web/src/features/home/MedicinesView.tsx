@@ -133,7 +133,7 @@ export function MedicinesView({ viewer, subject, carer, slots, events, medicines
           }
         />
         <Card className="flex flex-col items-center gap-5 p-6 text-center sm:p-8">
-          <DoelBadge pose={none ? 'idle' : 'happy'} size={132} />
+          <DoelBadge interactive pose={none ? 'idle' : 'happy'} size={132} />
           <p className="max-w-md text-[1.15rem] leading-relaxed">{t(none ? 'persona.med.noneBody' : 'persona.med.allDoneBody')}</p>
           {none ? (
             <Button asChild>
@@ -177,6 +177,7 @@ export function MedicinesView({ viewer, subject, carer, slots, events, medicines
   return (
     <>
       <PageHeader
+        companion={ticked ? 'happy' : 'listening'}
         eyebrow={eyebrow}
         title={
           <>
@@ -296,7 +297,7 @@ export function MedicinesView({ viewer, subject, carer, slots, events, medicines
           transition={{ duration: 0.4, ease: 'easeOut' }}
           className="flex flex-wrap items-center gap-5 rounded-lg bg-brand-soft p-5 sm:p-6"
         >
-          <DoelBadge pose="happy" size={88} />
+          <DoelBadge interactive pose="happy" size={88} />
           <div className="min-w-0 flex-[1_1_14rem]">
             <p className="text-[1.25rem] font-semibold leading-snug text-brand-strong">{t('persona.simple.medicinesDone')}</p>
             <p className="mt-1">{t('persona.med.allDoneBody')}</p>

@@ -3,7 +3,7 @@ import { FlaskConical, Printer } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { DoelBadge } from '@/components/brand/Doel'
+import { DoelBadge, DoelPerch } from '@/components/brand/Doel'
 import { Button } from '@/components/ui/Button'
 import { usePerson, useRecords } from '@/data/hooks'
 import type { Lang } from '@/data/types'
@@ -23,7 +23,7 @@ function InvalidLink() {
     <main className="lp grid min-h-dvh place-items-center px-4 py-10 text-center">
       <div className="max-w-md space-y-5">
         <div className="flex justify-center">
-          <DoelBadge size={112} pose="concerned" />
+          <DoelBadge interactive size={112} pose="concerned" />
         </div>
         <div lang="en">
           <h1 className="lp-display lp-h3">{en('pack.shared.invalidTitle')}</h1>
@@ -91,6 +91,7 @@ export function SharedPackPage() {
       <header className="px-3 pt-3 sm:px-6">
         <div className="lp-glass mx-auto flex max-w-[58rem] flex-wrap items-center gap-x-5 gap-y-3 rounded-[28px] px-4 py-3">
           <Wordmark />
+          <DoelPerch pose="listening" size={72} language={lang} />
           <div className="min-w-0 flex-[1_1_14rem]">
             <h1 className="font-semibold leading-snug">{t('pack.shared.title')}</h1>
             <p className="text-[0.9rem] leading-snug text-muted tabular">

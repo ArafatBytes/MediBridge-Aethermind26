@@ -7,12 +7,12 @@ import {
   FileText,
   Info,
   Maximize2,
-  MessageSquareText,
   TriangleAlert,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { RecordGlyph } from '@/components/glyphs/RecordGlyph'
+import { DoelPerch } from '@/components/brand/Doel'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
@@ -198,7 +198,10 @@ export function RecordPage() {
         {/* the original paper: beside the details on desktop, after them on phones */}
         <Card className="order-2 self-start p-4 sm:p-5 lg:sticky lg:top-24 lg:order-1">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-[1.1rem] font-semibold">{t('detail.scan')}</h2>
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <DoelPerch pose="listening" size={78} />
+              <h2 className="text-[1.1rem] font-semibold">{t('detail.scan')}</h2>
+            </div>
             {Scan && (
               <Button variant="ghost" size="sm" onClick={() => setViewerOpen(true)} aria-haspopup="dialog">
                 <Maximize2 aria-hidden />
@@ -301,7 +304,6 @@ export function RecordPage() {
               <div className="flex flex-wrap gap-2 border-t border-line-soft pt-5">
                 <Button asChild>
                   <Link to={`/records/${record.id}/explain`}>
-                    <MessageSquareText aria-hidden />
                     {t('detail.explain')}
                   </Link>
                 </Button>

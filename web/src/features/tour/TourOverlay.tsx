@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react'
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
-import { DoelBadge } from '@/components/brand/Doel'
+import { DoelBadge, DoelPerch } from '@/components/brand/Doel'
 import { Button } from '@/components/ui/Button'
 import { toast, useToasts } from '@/components/ui/toast'
 import { useSession, type ViewerId } from '@/data/session'
@@ -331,7 +331,7 @@ export function TourOverlay() {
                   )}
                   {/* At 200% text the marks drop below the count rather than splitting "Step 4 of 8" across lines. */}
                   <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <DoelBadge size={36} />
+                    <DoelPerch kind="tour" size={52} pose={current ? 'listening' : 'happy'} />
                     <p className="tabular whitespace-nowrap text-[0.9rem] font-semibold leading-snug">{current ? t('tour.stepOf', count) : t('tour.title')}</p>
                     <StepMarks step={step} />
                   </div>
@@ -355,7 +355,7 @@ export function TourOverlay() {
               >
                 {collapsed ? (
                   <>
-                    <DoelBadge size={36} animated={false} />
+                    <DoelBadge size={36} />
                     {current ? t('tour.pill', count) : t('tour.pillDone')}
                     <ChevronUp className="size-[1.1em] shrink-0 text-muted" aria-hidden />
                   </>

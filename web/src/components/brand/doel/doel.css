@@ -1,0 +1,120 @@
+.doel-perch {
+  --doel-size: 112px;
+  display: inline-grid;
+  position: relative;
+  isolation: isolate;
+  place-items: center;
+  width: var(--doel-size);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.doel-mount, .doel-handle, .doel-viewport, .doel-viewport canvas, .doel-loading {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.doel-perch > .doel-mount { position: absolute; inset: 0; }
+.doel-perch:has(> .doel-mount) > .doel-poster { visibility: hidden; }
+.doel-handle {
+  position: relative;
+  border: 0;
+  border-radius: 38%;
+  padding: 0;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.doel-handle:active { cursor: grabbing; }
+.doel-handle:focus-visible { outline: 3px solid var(--mb-brand); outline-offset: 0; }
+.doel-viewport, .doel-loading { position: absolute; inset: 0; pointer-events: none; }
+.doel-handle::before {
+  content: '';
+  position: absolute;
+  left: 20%; right: 20%; bottom: 1%;
+  height: 12%;
+  background: radial-gradient(ellipse closest-side, rgb(30 71 72 / 0.25), transparent);
+  pointer-events: none;
+}
+.doel-handle[data-ready='loading']::before { opacity: 0; }
+.doel-dock {
+  position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 24; width: clamp(74px, 8vw, 116px); aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 66%, rgb(239 251 248 / 0.94) 0%, rgb(239 251 248 / 0.8) 36%, transparent 72%);
+}
+.doel-dock[hidden] { display: none; }
+html[data-focus-mode='true'] .doel-dock { width: 64px; bottom: 12px; }
+@media (max-width: 63.99rem) {
+  body:has(#main + nav, nav.fixed.bottom-0) .doel-dock { bottom: calc(6.75rem + env(safe-area-inset-bottom)); }
+}
+.doel-rail { align-self: center; margin-top: auto; }
+.doel-rail:not(:has(.doel-mount)) > img { visibility: hidden; }
+@media (max-height: 640px) { .doel-rail { display: none; } }
+.doel-page-portrait { width: clamp(86px, 10vw, 134px); }
+.doel-controls {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px; max-width: 100%; flex-wrap: wrap;
+  border: 1px solid var(--lp-line-strong); border-radius: 24px; padding: 2px;
+  background: var(--lp-card-solid); color: var(--lp-ink); box-shadow: var(--lp-shadow);
+}
+.doel-controls button {
+  min-width: 42px; min-height: 42px; display: inline-flex; gap: 7px; justify-content: center; align-items: center;
+  padding: 5px 9px; border-radius: 22px; font-size: 0.85rem; line-height: 1.25; font-weight: 600; cursor: pointer;
+}
+.doel-controls button:hover, .doel-controls button:focus-visible { background: var(--mb-brand-soft); color: var(--mb-brand-strong); }
+.doel-heart {
+  position: absolute; right: 6%; top: 11%; display: grid; place-items: center;
+  width: clamp(21px, 20%, 43px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--mb-surface); box-shadow: var(--lp-shadow); color: var(--mb-danger);
+  pointer-events: none;
+}
+.doel-heart svg { width: 58%; height: 58%; fill: currentColor; }
+.doel-controls svg { width: 16px; height: 16px; flex-shrink: 0; }
+.doel-controls button:nth-child(2) { padding-inline: 13px; }
+html[data-theme='mono'] :is(.doel, .doel-viewport) { filter: grayscale(1); }
+@media print { .doel-perch, .doel-dock, .doel-controls, .doel-mount { display: none !important; } }
+
+.doel-hero-grid { display: grid; align-items: center; gap: 26px; }
+.doel-hero-copy { min-width: 0; text-align: center; }
+.doel-hero-figure { display: grid; justify-items: center; align-content: center; order: -1; }
+.doel-welcome-stage { position: relative; display: grid; place-items: center; width: 100%; isolation: isolate; }
+.doel-welcome-stage::before, .doel-studio-stage::before {
+  content: ''; position: absolute; inset: 8% 4% 0; z-index: -1; border-radius: 50%;
+  background: radial-gradient(ellipse at 43% 57%, color-mix(in srgb, var(--lp-glow-1) 55%, transparent), transparent 68%);
+}
+.doel-hero-bird { width: min(54vw, 195px); }
+.doel-welcome-line {
+  position: absolute; z-index: 1; top: 2%; left: 56%; max-width: 42%;
+  border: 1px solid var(--lp-line); border-radius: 18px 18px 18px 3px; padding: 6px 12px;
+  background: var(--lp-card-solid); color: var(--lp-ink); box-shadow: var(--lp-shadow);
+  font-size: 0.92rem; font-weight: 600; line-height: 1.3;
+  pointer-events: none; transform: rotate(3deg);
+}
+.doel-studio {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  align-items: center; overflow: hidden; border: 1px solid var(--lp-line-strong); border-radius: 28px;
+  background: linear-gradient(135deg, var(--mb-surface), var(--mb-brand-soft));
+}
+.doel-studio-stage { display: grid; place-items: center; min-width: 0; position: relative; isolation: isolate; }
+.doel-studio-bird { width: min(100%, 322px); }
+.doel-studio-tools { min-width: 0; padding: 20px; }
+.doel-studio-tools > * + * { margin-top: 14px; }
+.doel-pose-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.doel-pose-picker button {
+  min-height: 40px; border: 1px solid var(--lp-line-strong); border-radius: 18px;
+  background: var(--mb-surface); color: var(--mb-ink); padding: 4px 12px; font-size: 0.875rem; cursor: pointer;
+}
+.doel-pose-picker button[aria-pressed='true'] { background: var(--mb-brand); color: var(--mb-on-brand); border-color: var(--mb-brand); }
+@media (min-width: 54rem) {
+  .doel-hero-grid { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 72px); }
+  .doel-hero-figure { order: 0; }
+  .doel-hero-bird { width: min(100%, 430px); }
+  .doel-welcome-line { top: 1%; left: 56%; padding: 9px 17px; font-size: 1.05rem; }
+  .doel-hero-copy { text-align: start; }
+  .doel-hero-copy > h1, .doel-hero-copy > p { margin-inline: 0; }
+  .doel-hero-copy > div, .doel-hero-copy > ul { justify-content: flex-start; }
+}

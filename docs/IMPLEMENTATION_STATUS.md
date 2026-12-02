@@ -36,7 +36,7 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 | 8 | Check Daktarbhai and access to the national health record | 👥 | |
 | 9 | Find a doctor to review the rule tables | 👥 | |
 | 10 | Design sprint: principles, style tile, wireframes | ✅ | The style tile lives in code at `/design` (the Shetu design system). Paper or Figma wireframes are optional. |
-| 11 | Doel as an SVG with poses | ✅ | Rebuilt from the proposal's own vector paths. Five poses: idle, listening, speaking, happy and concerned. |
+| 11 | Doel and its poses | ✅ | The app icon uses the proposal vector. The interactive 3D companion has six poses on `/design#doel`. |
 | 12 | Frontend scaffold: Vite, React, TypeScript, tokens, themes, i18n, fonts, routing, lint | ✅ | Exit criterion met: the theme switcher restyles the whole page |
 | 13 | Hand-written mock data for the invented family (matches Figure 1) | ✅ | Behind a `DataSource` interface, so Supabase can replace it on 11 Dec without touching screens |
 
@@ -73,9 +73,9 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 - Settings are saved on the device, and an inline script applies them before first paint, so there is no flash of the wrong theme.
 
 **Doel, the companion**
-- Built from the exact vector paths of the Doel artwork in the proposal, so it is the team's own art, not AI-generated imagery.
-- Five poses: idle (blinks and bobs), listening (head tilt, sound coming in), speaking (beak moves, sound going out), happy (hop and tail wag) and concerned (brow and lowered head).
-- Ambient motion stops within 5 seconds (WCAG 2.2.2). Doel is fully still when animation is reduced, and a light disc keeps the dark bird visible in every theme.
+- One interactive 3D Doel greets the visitor on the landing page, joins the current screen, and moves to the navigation or a corner when its place on the page scrolls out of view. Drag or use the arrow keys to turn the character, press Home to face forward, and tap or press Enter to exchange a wave.
+- The animated GLB includes six articulated poses, a clipboard for record screens and a Blood Bridge pin. Playback in the explainer moves Doel's beak, and recording a dose or adding a timeline record triggers a celebration. The design page offers all six poses.
+- Ambient clips settle within five seconds. Reduced motion shows a still pose and allows manual rotation. Browsers without WebGL draw the same model with a software renderer. Small decorative portraits are stills rendered from the model.
 
 **The invented family (mock data)**
 - **Abdul Karim (Abba), 68, Rangpur.** Seven records that reproduce Figure 1 exactly. The Feb 2024 hospital stay links to the Mar 2024 prescription, and the 12 Mar 2026 lab report (HbA1c 8.1%, above target; creatinine normal) links to the 2 Apr 2026 prescription. That prescription lists five Bangladeshi brands, each mapped to its generic name and strength (Seclo 20 → omeprazole 20 mg).
@@ -253,6 +253,7 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 
 | Date | Change |
 |---|---|
+| 2 Dec 2026 | Integrated the interactive 3D Doel model, its page-specific poses and accessories, and the pose viewer on the design page. |
 | 2 Dec 2026 | Fixes after review: read-aloud uses only voices on the device; the explainer is offered only for prescriptions and for lab reports with measured values; sheets return focus to whatever opened them; on phones, keyboard focus stays clear of the dock on every screen; `/family` opened as another persona goes to their home; the Family ring counts doses as Home does; under reduced motion, stamps and the timeline card appear without fading. The newer screens' text now loads with the app, not on the landing page |
 | 2 Dec 2026 | The guided tour (eight steps and a closing card), "Take the guided tour" on the landing page, the social preview image and its meta tags |
 | 2 Dec 2026 | The Bridge Pack for Shahed: a one-page printable history, a real QR code, the doctor's read-only view at `/share/:token`, and Nasima's invented records |

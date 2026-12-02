@@ -10,7 +10,7 @@ export function ComingSoon() {
     <div className="grid place-items-center py-16 text-center">
       <div className="max-w-md space-y-4">
         <div className="flex justify-center">
-          <DoelBadge size={112} />
+          <DoelBadge interactive size={112} />
         </div>
         <h1 className="font-display text-3xl font-bold text-brand-strong">{t('comingSoon.title')}</h1>
         <p className="text-muted">{t('comingSoon.body')}</p>

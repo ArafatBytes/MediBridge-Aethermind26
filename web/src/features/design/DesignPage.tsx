@@ -1,8 +1,10 @@
 import { ArrowLeft, BadgeCheck, CircleCheck, Plus, ShieldCheck, TriangleAlert, Volume2 } from 'lucide-react'
+import { useState } from 'react'
+import { DoelControls } from '@/components/brand/doel/DoelControls'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { BrandMark } from '@/components/brand/BrandMark'
-import { DoelBadge, type DoelPose } from '@/components/brand/Doel'
+import { DoelPerch, type DoelPose } from '@/components/brand/Doel'
 import { LinkedArcGlyph, RecordGlyph, type RecordType } from '@/components/glyphs/RecordGlyph'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -31,7 +33,7 @@ const SWATCHES = [
   { token: 'info', key: 'info' },
 ] as const
 
-const POSES: DoelPose[] = ['idle', 'listening', 'speaking', 'happy', 'concerned']
+const POSES: DoelPose[] = ['welcome', 'idle', 'listening', 'speaking', 'happy', 'concerned']
 
 const GLYPHS: { type: RecordType; key: 'rx' | 'lab' | 'stay' | 'vax' | 'visit'; suggested?: boolean }[] = [
   { type: 'rx', key: 'rx' },
@@ -80,6 +82,8 @@ function TimelineSample() {
 
 export function DesignPage() {
   const { t } = useTranslation()
+  const [pose, setPose] = useState<DoelPose>('welcome')
+  const [playCount, setPlayCount] = useState(0)
   const { language, simpleMode, dyslexia, update } = useSettings()
 
   return (
@@ -125,6 +129,25 @@ export function DesignPage() {
             <p className="mt-3 max-w-2xl text-lg text-muted">{t('design.subtitle')}</p>
           </div>
 
+          <section id="doel" aria-labelledby="doel-title" className="doel-studio scroll-mt-24">
+            <div className="doel-studio-stage">
+              <DoelPerch pose={pose} revision={playCount} size={320} className="doel-studio-bird" />
+            </div>
+            <div className="doel-studio-tools">
+              <h2 id="doel-title" className="lp-display lp-h3">{t('design.doel')}</h2>
+              <p className="text-sm text-muted">{t('design.doelNote')}</p>
+              <div className="doel-pose-picker" role="group" aria-label={t('design.doel')}>
+                {POSES.map((option) => (
+                  <button key={option} type="button" aria-pressed={pose === option} onClick={() => {
+                    setPose(option)
+                    setPlayCount((n) => n + 1)
+                  }}>{t(`design.poses.${option}`)}</button>
+                ))}
+              </div>
+              <DoelControls />
+            </div>
+          </section>
+
           <Section title={t('design.colours')} note={t('design.coloursNote')}>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] gap-3">
               {SWATCHES.map(({ token, key }) => (
@@ -164,20 +187,6 @@ export function DesignPage() {
                 <ShieldCheck className="mt-0.5 size-5 shrink-0" aria-hidden />
                 {t('design.cvdNote')}
               </p>
-            </Card>
-          </Section>
-
-          <Section title={t('design.doel')} note={t('design.doelNote')}>
-            <Card className="p-5">
-              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))] gap-3">
-                {POSES.map((pose) => (
-                  <li key={pose} className="flex flex-col items-center gap-2 rounded-md bg-surface-2 px-3 py-4">
-                    <DoelBadge size={88} pose={pose} />
-                    <span className="font-semibold">{t(`design.poses.${pose}`)}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm text-muted">{t('design.doelMotionNote')}</p>
             </Card>
           </Section>
 

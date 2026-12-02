@@ -11,7 +11,6 @@ import {
   Users,
 } from 'lucide-react'
 import type { CSSProperties } from 'react'
-import { Doel } from '@/components/brand/Doel'
 import { PEOPLE } from '@/data/mock/people'
 import type { RecordType } from '@/data/types'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
@@ -343,18 +342,6 @@ export function BloodFloat() {
         <span className="flex-1 text-[12px] font-semibold">{L(COPY.float.bloodFound)}</span>
         <BadgeCheck className="size-4 text-brand" />
       </div>
-    </div>
-  )
-}
-
-export function DoelBubble() {
-  const L = useLocalized()
-  return (
-    <div className="flex items-end gap-1">
-      <Doel pose="happy" size={84} />
-      <span className="lp-card mb-12 rounded-[16px] rounded-bl-[4px] px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap">
-        {L(COPY.float.doel)}
-      </span>
     </div>
   )
 }

@@ -71,7 +71,6 @@ export const COPY = {
     bloodTitle: L('B+ রক্ত দরকার', 'B+ blood needed'),
     bloodWhere: L('রংপুর মেডিকেল · আজ বিকেল ৪টা', 'Rangpur Medical · today, 4 pm'),
     bloodFound: L('কাছেই ৩ জন যাচাই করা দাতা', '3 verified donors nearby'),
-    doel: L('ওষুধের সময় হয়েছে!', 'Medicine time!'),
   },
 
   marquee: [

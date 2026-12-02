@@ -10,12 +10,14 @@ import {
 } from 'motion/react'
 import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { DoelPerch } from '@/components/brand/Doel'
+import { DoelControls } from '@/components/brand/doel/DoelControls'
 import { PEOPLE } from '@/data/mock/people'
 import { useTour } from '@/features/tour/store'
 import { useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
 import { COPY } from './copy'
-import { BloodFloat, DoelBubble, LabFloat, PhoneMock, TakenFloat, TimelineFloat } from './HeroMocks'
+import { BloodFloat, LabFloat, PhoneMock, TakenFloat, TimelineFloat } from './HeroMocks'
 import { EASE, PillLink, SplitHeadline } from './parts'
 
 /** One layer of the stage: drifts with the pointer by `depth` px and flies in on load. */
@@ -109,9 +111,6 @@ function Stage() {
           <Layer depth={10} px={px} py={py} delay={0.35} className="left-1/2 top-0 -translate-x-1/2">
             <PhoneMock />
           </Layer>
-          <Layer depth={34} px={px} py={py} delay={0.65} className="left-[calc(50%+150px)] top-[-26px] hidden sm:block">
-            <DoelBubble />
-          </Layer>
           <Layer
             depth={-22}
             px={px}
@@ -142,7 +141,7 @@ export function Hero() {
   const people = [PEOPLE.rima, PEOPLE.abba, PEOPLE.ayra]
 
   return (
-    <section aria-labelledby="hero-title" className="relative isolate pt-32 sm:pt-40">
+    <section aria-labelledby="hero-title" className="relative isolate pt-24 sm:pt-28 lg:pt-36">
       <div aria-hidden className="lp-aurora -z-10">
         <span />
         <span />
@@ -151,88 +150,97 @@ export function Hero() {
       <div aria-hidden className="lp-rays -z-10" />
       <div aria-hidden className="lp-grain -z-10 [mask-image:linear-gradient(#000_60%,transparent)]" />
 
-      <div className="mx-auto max-w-[76rem] px-4 text-center sm:px-6">
-        <motion.p
-          initial={reduced ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="lp-glass mx-auto inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full py-1.5 ps-1.5 pe-1.5 text-[0.88rem] font-medium"
-        >
-          <span aria-hidden className="flex -space-x-1.5">
-            {people.map((p) => (
-              <span
-                key={p.id}
-                className="mb-avatar grid size-6 place-items-center rounded-full text-[0.68rem] font-bold ring-2 ring-[var(--lp-card-solid)]"
-                style={{ '--avatar-hue': p.hue } as CSSProperties}
+      <div className="doel-hero-grid mx-auto max-w-[76rem] px-4 sm:px-6">
+        <div className="doel-hero-copy">
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="lp-glass mx-auto inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full py-1.5 ps-1.5 pe-1.5 text-[0.88rem] font-medium"
+          >
+            <span aria-hidden className="flex -space-x-1.5">
+              {people.map((p) => (
+                <span
+                  key={p.id}
+                  className="mb-avatar grid size-6 place-items-center rounded-full text-[0.68rem] font-bold ring-2 ring-[var(--lp-card-solid)]"
+                  style={{ '--avatar-hue': p.hue } as CSSProperties}
+                >
+                  {L(p.shortName).slice(0, 1)}
+                </span>
+              ))}
+            </span>
+            <span className="px-1">{L(COPY.hero.badge)}</span>
+            <span className="rounded-full bg-[var(--lp-pill)] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[var(--lp-on-pill)]">
+              {L(COPY.hero.badgeTag)}
+            </span>
+          </motion.p>
+
+          <SplitHeadline
+            id="hero-title"
+            delay={0.1}
+            className="lp-display lp-h1 mx-auto mt-7 max-w-[21ch] [&:lang(bn)]:max-w-[22ch]"
+            parts={[
+              { text: L(COPY.hero.titleA), br: true },
+              { text: L(COPY.hero.titleEm), em: true },
+              { text: L(COPY.hero.titleB) },
+            ]}
+          />
+
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
+            className="mx-auto mt-6 max-w-[40rem] text-[1.08rem] leading-relaxed text-[var(--lp-muted)] sm:text-[1.15rem]"
+          >
+            {L(COPY.hero.sub)}
+          </motion.p>
+
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
+            className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          >
+            {/* The main way in starts the guided tour of Rima's core flow (plan §5.10). */}
+            <PillLink to="/home?tour=1" size="lg">
+              {L(COPY.hero.ctaPrimary)}
+            </PillLink>
+            <PillLink to="#how" size="lg" tone="ghost" arrow={false}>
+              {L(COPY.hero.ctaSecondary)}
+            </PillLink>
+            <p className="basis-full">
+              {/* Skipping the tour also ends one left running earlier in this tab (it is kept in sessionStorage). */}
+              <Link
+                to="/home"
+                onClick={() => useTour.getState().end()}
+                className="inline-flex min-h-11 items-center px-2 text-[0.95rem] font-medium text-[var(--lp-muted)] underline decoration-[var(--lp-line-strong)] underline-offset-4 transition-colors hover:text-[var(--lp-ink)] hover:decoration-current"
               >
-                {L(p.shortName).slice(0, 1)}
-              </span>
+                {L(COPY.hero.ctaOwn)}
+              </Link>
+            </p>
+          </motion.div>
+
+          <motion.ul
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.85 }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.9rem] text-[var(--lp-muted)]"
+          >
+            {COPY.hero.trust.map((item) => (
+              <li key={item.en} className="flex items-center gap-1.5">
+                <Check aria-hidden className="size-4 text-brand" strokeWidth={2.6} />
+                {L(item)}
+              </li>
             ))}
-          </span>
-          <span className="px-1">{L(COPY.hero.badge)}</span>
-          <span className="rounded-full bg-[var(--lp-pill)] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[var(--lp-on-pill)]">
-            {L(COPY.hero.badgeTag)}
-          </span>
-        </motion.p>
-
-        <SplitHeadline
-          id="hero-title"
-          delay={0.1}
-          className="lp-display lp-h1 mx-auto mt-7 max-w-[21ch] [&:lang(bn)]:max-w-[22ch]"
-          parts={[
-            { text: L(COPY.hero.titleA), br: true },
-            { text: L(COPY.hero.titleEm), em: true },
-            { text: L(COPY.hero.titleB) },
-          ]}
-        />
-
-        <motion.p
-          initial={reduced ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
-          className="mx-auto mt-6 max-w-[40rem] text-[1.08rem] leading-relaxed text-[var(--lp-muted)] sm:text-[1.15rem]"
-        >
-          {L(COPY.hero.sub)}
-        </motion.p>
-
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-3"
-        >
-          {/* The main way in starts the guided tour of Rima's core flow (plan §5.10). */}
-          <PillLink to="/home?tour=1" size="lg">
-            {L(COPY.hero.ctaPrimary)}
-          </PillLink>
-          <PillLink to="#how" size="lg" tone="ghost" arrow={false}>
-            {L(COPY.hero.ctaSecondary)}
-          </PillLink>
-          <p className="basis-full">
-            {/* Skipping the tour also ends one left running earlier in this tab (it is kept in sessionStorage). */}
-            <Link
-              to="/home"
-              onClick={() => useTour.getState().end()}
-              className="inline-flex min-h-11 items-center px-2 text-[0.95rem] font-medium text-[var(--lp-muted)] underline decoration-[var(--lp-line-strong)] underline-offset-4 transition-colors hover:text-[var(--lp-ink)] hover:decoration-current"
-            >
-              {L(COPY.hero.ctaOwn)}
-            </Link>
-          </p>
-        </motion.div>
-
-        <motion.ul
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.85 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.9rem] text-[var(--lp-muted)]"
-        >
-          {COPY.hero.trust.map((item) => (
-            <li key={item.en} className="flex items-center gap-1.5">
-              <Check aria-hidden className="size-4 text-brand" strokeWidth={2.6} />
-              {L(item)}
-            </li>
-          ))}
-        </motion.ul>
+          </motion.ul>
+        </div>
+        <figure className="doel-hero-figure">
+          <div className="doel-welcome-stage">
+            <p className="doel-welcome-line">{L({ en: 'Hi, I’m Doel!', bn: 'হ্যালো, আমি দোয়েল!' })}</p>
+            <DoelPerch size={420} className="doel-hero-bird" pose="welcome" />
+          </div>
+          <DoelControls />
+        </figure>
       </div>
 
       <div className="px-4 sm:px-6">

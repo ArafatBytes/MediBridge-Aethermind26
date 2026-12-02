@@ -19,7 +19,7 @@ import {
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
-import { Doel } from '@/components/brand/Doel'
+import { DoelPerch } from '@/components/brand/Doel'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -120,8 +120,8 @@ function Player({ order, player }: { order: ExplainSentence[]; player: ReturnTyp
       <span aria-hidden className="absolute -bottom-28 -right-16 size-72 rounded-full bg-[#b45309] opacity-45 blur-[80px]" />
       <div className="relative">
         <div className="flex flex-wrap items-center gap-5">
-          <span className="grid size-24 shrink-0 place-items-center rounded-full bg-white/95 shadow-[0_20px_50px_-20px_rgb(94_234_212/0.7)]">
-            <Doel pose={player.playing ? 'speaking' : 'idle'} animated={player.playing} size={72} />
+          <span className="grid size-28 shrink-0 place-items-center rounded-full bg-white/95 shadow-[0_20px_50px_-20px_rgb(94_234_212/0.7)]">
+            <DoelPerch pose={player.playing ? 'speaking' : 'listening'} repeat={player.playing} size={112} />
           </span>
           <div className="min-w-0 flex-[1_1_18rem]">
             <h2 id="listen-title" className="flex items-center gap-2 text-[0.9rem] font-semibold text-white/70">
@@ -429,7 +429,7 @@ export function ExplainPage() {
   if (!record || !isExplainable(record) || !explanation || !person) {
     return (
       <div className="grid place-items-center gap-4 py-16 text-center">
-        <Doel pose="concerned" size={96} />
+        <DoelPerch pose="concerned" size={96} />
         <p className="max-w-sm text-lg">{record ? t('explain.notExplainable') : t('detail.notFound')}</p>
         <Button asChild>
           <Link to={record ? `/records/${record.id}` : '/timeline'}>{t('explain.back')}</Link>

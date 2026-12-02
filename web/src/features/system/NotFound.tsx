@@ -10,7 +10,7 @@ export function NotFound() {
     <main className="lp grid min-h-dvh place-items-center px-4 text-center">
       <div className="max-w-md space-y-4">
         <div className="flex justify-center">
-          <DoelBadge size={112} pose="concerned" />
+          <DoelBadge interactive size={112} pose="concerned" />
         </div>
         <h1 className="lp-display lp-title">{t('notFound.title')}</h1>
         <p className="text-muted">{t('notFound.body')}</p>

@@ -81,6 +81,7 @@ export function BridgePackPage() {
     <div className="space-y-8">
       <Rise i={0}>
         <PageHeader
+          companion={records.length ? 'listening' : undefined}
           eyebrow={t('pack.title')}
           title={
             <>
@@ -100,7 +101,7 @@ export function BridgePackPage() {
         <div className="grid place-items-center py-10 text-center">
           <div className="max-w-md space-y-4">
             <div className="flex justify-center">
-              <DoelBadge size={112} />
+              <DoelBadge interactive size={112} />
             </div>
             <h2 className="lp-display lp-h3">{t('pack.empty.title', { of: person ? L(person.forms.possessive) : '' })}</h2>
             <p className="text-muted">{t('pack.empty.body')}</p>

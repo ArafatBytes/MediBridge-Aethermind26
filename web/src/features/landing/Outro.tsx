@@ -3,7 +3,7 @@ import { animate, useInView, useReducedMotionConfig } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { DoelMark } from '@/components/brand/BrandMark'
-import { Doel } from '@/components/brand/Doel'
+import { DoelPerch } from '@/components/brand/Doel'
 import type { Localized } from '@/data/types'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { formatNumber } from '@/lib/format'
@@ -79,7 +79,7 @@ export function FinalCta() {
         </div>
         <div className="relative">
           <span className="mx-auto grid size-24 place-items-center rounded-full bg-white/95 shadow-[0_20px_50px_-20px_rgb(94_234_212/0.6)]">
-            <Doel pose="happy" size={70} />
+            <DoelPerch pose="happy" size={92} />
           </span>
           <h2 id="cta-title" className="lp-display lp-h2 mx-auto mt-8 max-w-[18ch] [&:lang(bn)]:max-w-[20ch]">
             {L(COPY.cta.title)} <em className="lp-italic lp-italic-light">{L(COPY.cta.titleEm)}</em>
