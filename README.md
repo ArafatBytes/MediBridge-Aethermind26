@@ -62,7 +62,9 @@ npm run dev        # open http://localhost:5173
 
 | Page | What it shows |
 |---|---|
-| `/` | The landing page, with "Take the guided tour" |
+| `/` | A welcome page for new visitors. After demo sign-in, the original Doel homepage opens here with "Take the guided tour". |
+| `/login`, `/register` | Email and Google demo entry in Bangla and English |
+| `/forgot-password` | A preview of the password reset flow |
 | `/home` | Today: Rima's carer view, or Abba's four big tiles in Simple Mode |
 | `/timeline` | Screen 1: the family's health timeline |
 | `/records/:id` | One record beside its original paper |
@@ -78,6 +80,8 @@ npm run dev        # open http://localhost:5173
 
 Add `?as=abba`, `?as=shahed` or `?as=nabila` to any in-app link to see it through that persona, and `?tour=1` to start the guided tour. Everything you add or tick stays in memory and resets when you reload.
 
+Use made-up details or choose **Sign in with Google** to enter the prototype. Both methods run locally and remember only a signed-in flag for the current tab. A link to a specific app screen resumes after sign-in. Shared Bridge Packs and the design page open directly.
+
 **Deploying:** on Vercel or Netlify, set the project's root directory to `web`. The single-page-app rewrites are already in `web/vercel.json` and `web/public/_redirects`.
 
 ## AI and third-party tools
@@ -89,7 +93,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | Tool | What it is used for |
 |---|---|
 | Claude Code (Anthropic) | Helping write the planning documents and the frontend code |
-| Codex (OpenAI) | Helping author and integrate the 3D Doel model and its interactive animations |
+| Codex (OpenAI) | Helping author the interactive 3D Doel and the prototype welcome and account screens |
 | ChatGPT image generation (OpenAI) | The Doel mascot art in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
 
 **Planned for the build phase from 11 December, and not used yet:** Gemini 3 Flash or Google Vision to read documents and write plain-Bangla text, a Bengali text-to-speech service, and whisper-large-v3-turbo-bn for Bangla speech recognition.
@@ -101,6 +105,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 **Other media**
 
 - The app icon uses the team's proposal artwork, redrawn as SVG.
+- The demo Google sign-in button uses the official locally bundled mark. [Google Identity branding guidelines](https://developers.google.com/identity/branding-guidelines)
 - The social preview image (`web/public/og.png`) was drawn as an HTML page with inline SVG from that artwork, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
 - The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.
 - The sample "scans" of papers are drawn as SVG.

@@ -11,6 +11,7 @@ import { toast } from '@/components/ui/toast'
 import { usePeople, useViewerId } from '@/data/hooks'
 import { useSession, VIEWER_IDS, type ViewerId } from '@/data/session'
 import type { Person } from '@/data/types'
+import { SignOutButton } from '@/features/account/SignOutButton'
 import { useNow } from '@/hooks/useNow'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
@@ -192,6 +193,7 @@ export function PersonaSwitcher() {
             </Button>
           </div>
           <p className="mt-2.5 text-sm text-muted">{t('persona.resetHint')}</p>
+          <SignOutButton className="mt-3" />
         </section>
       </Sheet>
     </>

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useLocalized } from '@/i18n/useLocalized'
 import { AccessShowcase } from './AccessShowcase'
 import { Bridges } from './Bridges'
@@ -8,9 +9,13 @@ import { LandingNav } from './LandingNav'
 import { Marquee } from './Marquee'
 import { FinalCta, Footer, Impact } from './Outro'
 
-/** The public landing page (Phase 1, step 2). */
+/** The original Doel homepage, shown after demo sign-in. */
 export function LandingPage() {
   const L = useLocalized()
+  const main = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!window.location.hash) main.current?.focus({ preventScroll: true })
+  }, [])
   return (
     <div className="lp relative min-h-dvh">
       <a
@@ -20,7 +25,7 @@ export function LandingPage() {
         {L(COPY.skip)}
       </a>
       <LandingNav />
-      <main id="main" tabIndex={-1} className="relative outline-none">
+      <main ref={main} id="main" tabIndex={-1} className="relative outline-none">
         <Hero />
         <Marquee />
         <Bridges />

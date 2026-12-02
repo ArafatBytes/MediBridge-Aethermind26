@@ -1,8 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig, useReducedMotionConfig } from 'motion/react'
-import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router'
+import { lazy, Suspense } from 'react'
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { DoelCompanion } from '@/components/brand/doel/DoelCompanion'
+import { accountDestination, useDemoAccess } from '@/features/account/access'
+import type { AccountMode } from '@/features/account/copy'
 import { NotFound } from '@/features/system/NotFound'
 import { PageLoader } from '@/features/system/PageLoader'
 import { useApplySettings } from '@/state/useApplySettings'
@@ -10,6 +13,20 @@ import { useApplySettings } from '@/state/useApplySettings'
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false } },
 })
+
+const AccountPage = lazy(() => import('@/features/account/AccountPage'))
+const DoelHomepage = lazy(() => import('@/features/landing/LandingPage').then((m) => ({ default: m.LandingPage })))
+
+function AccountEntry({ mode }: { mode: AccountMode }) {
+  const signedIn = useDemoAccess((s) => s.signedIn)
+  const { state } = useLocation()
+  if (signedIn && mode !== 'welcome') return <Navigate replace to={accountDestination(state)} />
+  return (
+    <Suspense fallback={<PageLoader />}>
+      {signedIn ? <DoelHomepage /> : <AccountPage key={mode} mode={mode} />}
+    </Suspense>
+  )
+}
 
 function RootLayout() {
   const reduced = useReducedMotionConfig()
@@ -29,10 +46,10 @@ const router = createBrowserRouter([
     Component: RootLayout,
     HydrateFallback: PageLoader,
     children: [
-      {
-        index: true,
-        lazy: () => import('@/features/landing/LandingPage').then((m) => ({ Component: m.LandingPage })),
-      },
+      { index: true, element: <AccountEntry mode="welcome" /> },
+      { path: 'login', element: <AccountEntry mode="login" /> },
+      { path: 'register', element: <AccountEntry mode="register" /> },
+      { path: 'forgot-password', element: <AccountEntry mode="reset" /> },
       {
         path: 'design',
         lazy: () => import('@/features/design/DesignPage').then((m) => ({ Component: m.DesignPage })),
