@@ -19,6 +19,7 @@ import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { useNavigate } from 'react-router'
 import { DoelBadge } from '@/components/brand/Doel'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { InviteBar } from '@/features/invite/InviteBar'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -695,6 +696,7 @@ function RequestFlow({ viewerId, fresh, onReset }: { viewerId: ViewerId; fresh: 
         </>
       )}
 
+      <InviteBar />
       <ProvenanceSheet donor={donors?.find((d) => d.id === cardFor) ?? null} today={today} onClose={() => setCardFor(null)} />
       {group && <RankingSheet group={group} open={rankOpen} onOpenChange={setRankOpen} />}
     </div>

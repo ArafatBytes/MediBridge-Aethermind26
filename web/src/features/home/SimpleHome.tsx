@@ -11,6 +11,7 @@ import { useDoseEvents, useDoseSlots, useFamily, usePeople, useRecords, useViewe
 import { dataSource } from '@/data/source'
 import type { Family, Medicine, Person } from '@/data/types'
 import { selfName } from '@/features/persona/personas'
+import { InviteBar } from '@/features/invite/InviteBar'
 import { useNow } from '@/hooks/useNow'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
@@ -228,6 +229,7 @@ function SimpleScreens({
               </li>
             </ul>
           </nav>
+          <InviteBar />
         </>
       )}
 

@@ -12,6 +12,7 @@ import { usePeople, useViewerId } from '@/data/hooks'
 import { useSession, VIEWER_IDS, type ViewerId } from '@/data/session'
 import type { Person } from '@/data/types'
 import { SignOutButton } from '@/features/account/SignOutButton'
+import { ProMembership } from '@/features/invite/ProMembership'
 import { useNow } from '@/hooks/useNow'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
@@ -169,6 +170,7 @@ export function PersonaSwitcher() {
           })}
         </div>
 
+        {open && <ProMembership onOpen={() => setOpen(false)} />}
         <section aria-labelledby="persona-demo" className="mt-6 border-t border-[var(--lp-line)] pt-5">
           <h3 id="persona-demo" className="lp-eyebrow">
             {t('persona.demo')}

@@ -7,6 +7,9 @@ import { DoelPerch } from '@/components/brand/Doel'
 import { Button } from '@/components/ui/Button'
 import { LangToggle, Wordmark } from '@/components/brand/HeaderBrand'
 import { useLocalized } from '@/i18n/useLocalized'
+import { joinPath, referralFrom } from '@/features/invite/links'
+import { registerMember } from '@/features/invite/rules'
+import { updateBook } from '@/features/invite/store'
 import { useDemoAccess } from './access'
 import { AccountForm } from './AccountForm'
 import { ACCOUNT, type AccountMode } from './copy'
@@ -43,9 +46,12 @@ function FamilyFolder({ welcome }: { welcome: boolean }) {
 export default function AccountPage({ mode }: { mode: AccountMode }) {
   const { t } = useTranslation()
   const L = useLocalized()
-  const { state } = useLocation()
+  const { state, search } = useLocation()
+  const referral = referralFrom(search)
   const setSignedIn = useDemoAccess((s) => s.setSignedIn)
   const [resetDone, setResetDone] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [entryFailed, setEntryFailed] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const welcome = mode === 'welcome'
   const reset = mode === 'reset'
@@ -66,9 +72,18 @@ export default function AccountPage({ mode }: { mode: AccountMode }) {
     if (!welcome) heading.current?.focus({ preventScroll: true })
   }, [welcome, resetDone])
 
-  function enterDemo() {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    setSignedIn(true)
+  async function enterDemo(email?: string) {
+    if (busy) return
+    setBusy(true)
+    setEntryFailed(false)
+    try {
+      const key = await updateBook((book) => registerMember(book, email, register ? referral : undefined))
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      setSignedIn(true, key)
+    } catch {
+      setBusy(false)
+      setEntryFailed(true)
+    }
   }
 
   return (
@@ -81,7 +96,7 @@ export default function AccountPage({ mode }: { mode: AccountMode }) {
       <main id="main" className="account-main" tabIndex={-1}>
         <section className="account-content" aria-labelledby="account-title">
           {!welcome && (
-            <Link className="account-back" to={reset ? '/login' : '/'} state={state}>
+            <Link className="account-back" to={reset ? '/login' + search : referral ? joinPath(referral) : '/'} state={state}>
               <ArrowLeft aria-hidden /> {L(reset ? ACCOUNT.backToLogin : ACCOUNT.back)}
             </Link>
           )}
@@ -90,6 +105,7 @@ export default function AccountPage({ mode }: { mode: AccountMode }) {
             {L(title)}{welcome && <> <em>{L(ACCOUNT.welcomeEm)}</em></>}
           </h1>
           <p className="account-lead">{L(description)}</p>
+          {referral && register && <p className="mt-2 text-sm text-brand-strong">{L(ACCOUNT.referred)}</p>}
           <div className="account-actions">
             {welcome ? (
               <div className="account-choices">
@@ -97,14 +113,14 @@ export default function AccountPage({ mode }: { mode: AccountMode }) {
                 <Button asChild size="lg" variant="secondary"><Link to="/login" state={state}>{L(ACCOUNT.signIn)}</Link></Button>
               </div>
             ) : resetDone ? (
-              <Button asChild size="lg"><Link to="/login" state={state}>{L(ACCOUNT.backToLogin)}<ArrowRight aria-hidden /></Link></Button>
+              <Button asChild size="lg"><Link to={'/login' + search} state={state}>{L(ACCOUNT.backToLogin)}<ArrowRight aria-hidden /></Link></Button>
             ) : (
-              <AccountForm mode={mode} onSuccess={reset ? () => setResetDone(true) : enterDemo} />
+              <AccountForm mode={mode} busy={busy} onSuccess={reset ? () => setResetDone(true) : enterDemo} />
             )}
             {!reset && (
               <>
                 <div className="account-or"><span>{L(ACCOUNT.or)}</span></div>
-                <button type="button" className="account-google" aria-describedby="account-demo" onClick={enterDemo}>
+                <button type="button" className="account-google" aria-describedby="account-demo" disabled={busy} onClick={() => void enterDemo()}>
                   <img src={googleMark} width="20" height="20" alt="" />
                   {L(ACCOUNT.google)}
                 </button>
@@ -113,9 +129,10 @@ export default function AccountPage({ mode }: { mode: AccountMode }) {
             {!welcome && !reset && (
               <p className="account-switch">
                 {L(register ? ACCOUNT.hasAccount : ACCOUNT.newHere)}{' '}
-                <Link to={register ? '/login' : '/register'} state={state}>{L(register ? ACCOUNT.signIn : ACCOUNT.create)}</Link>
+                <Link to={(register ? '/login' : '/register') + search} state={state}>{L(register ? ACCOUNT.signIn : ACCOUNT.create)}</Link>
               </p>
             )}
+            {entryFailed && <p role="alert" className="account-error">{L(ACCOUNT.tryAgain)}</p>}
             {!resetDone && (
               <p id="account-demo" className="account-note">
                 <FlaskConical aria-hidden />{L(reset ? ACCOUNT.sampleDetails : ACCOUNT.demo)}

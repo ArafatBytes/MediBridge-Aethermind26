@@ -5,6 +5,8 @@ const L = (bn: string, en: string): Localized => ({ bn, en })
 export type AccountMode = 'welcome' | 'login' | 'register' | 'reset'
 
 export const ACCOUNT = {
+  referred: L('অ্যাকাউন্ট খোলার পর চাইলে রক্তের নেটওয়ার্কে যোগ দিতে পারবেন।', 'After registration, you can choose whether to join the blood network.'),
+  tryAgain: L('প্রবেশ করা যায়নি। আবার চেষ্টা করুন।', 'Couldn’t open the demo account. Please try again.'),
   welcomeTitle: L('পরিবারের যত্ন', 'Family care'),
   welcomeEm: L('শুরু হোক এখানে।', 'starts here.'),
   welcomeBody: L(

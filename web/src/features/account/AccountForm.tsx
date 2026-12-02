@@ -9,9 +9,9 @@ type Field = 'name' | 'email' | 'password'
 type Errors = Partial<Record<Field, keyof typeof ACCOUNT>>
 const missing = { name: 'missingName', email: 'missingEmail', password: 'missingPassword' } as const
 
-export function AccountForm({ mode, onSuccess }: { mode: Exclude<AccountMode, 'welcome'>; onSuccess: () => void }) {
+export function AccountForm({ mode, onSuccess, busy }: { mode: Exclude<AccountMode, 'welcome'>; onSuccess: (email: string) => void; busy: boolean }) {
   const L = useLocalized()
-  const { state } = useLocation()
+  const { state, search } = useLocation()
   const [visible, setVisible] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const register = mode === 'register'
@@ -35,7 +35,7 @@ export function AccountForm({ mode, onSuccess }: { mode: Exclude<AccountMode, 'w
     }
     setErrors(next)
     if (firstInvalid) firstInvalid.focus()
-    else onSuccess()
+    else onSuccess((event.currentTarget.elements.namedItem('email') as HTMLInputElement).value)
   }
 
   return (
@@ -49,7 +49,7 @@ export function AccountForm({ mode, onSuccess }: { mode: Exclude<AccountMode, 'w
           <div key={field} className="account-field">
             <div className="account-label-row">
               <label htmlFor={id}>{L(ACCOUNT[field])}</label>
-              {password && !register && <Link to="/forgot-password" state={state}>{L(ACCOUNT.forgot)}</Link>}
+              {password && !register && <Link to={'/forgot-password' + search} state={state}>{L(ACCOUNT.forgot)}</Link>}
             </div>
             <div className="account-input-wrap">
               <input
@@ -81,7 +81,7 @@ export function AccountForm({ mode, onSuccess }: { mode: Exclude<AccountMode, 'w
           </div>
         )
       })}
-      <Button type="submit" size="lg" className="account-submit">
+      <Button type="submit" size="lg" className="account-submit" disabled={busy}>
         {L(register ? ACCOUNT.create : reset ? ACCOUNT.resetAction : ACCOUNT.signIn)}
         <ArrowRight aria-hidden />
       </Button>

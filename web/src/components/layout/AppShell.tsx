@@ -1,5 +1,5 @@
 import '@/i18n/features'
-import { Accessibility, Droplet, FlaskConical, House, Palette, Plus, Users, X } from 'lucide-react'
+import { Accessibility, Droplet, FlaskConical, House, MailPlus, Palette, Plus, Users, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -24,11 +24,12 @@ interface NavItem {
   id: string
   to: string
   icon: ComponentType<{ className?: string; strokeWidth?: number }>
-  label: `shell.nav.${'home' | 'timeline' | 'add' | 'family' | 'blood'}` | `persona.nav.${'pack' | 'bloodHome' | 'request'}`
+  label: `shell.nav.${'home' | 'timeline' | 'add' | 'family' | 'blood' | 'invite'}` | `persona.nav.${'pack' | 'bloodHome' | 'request'}`
 }
 
 const HOME: NavItem = { id: 'home', to: '/home', icon: House, label: 'shell.nav.home' }
 const TIMELINE: NavItem = { id: 'timeline', to: '/timeline', icon: TimelineIcon, label: 'shell.nav.timeline' }
+const INVITE: NavItem = { id: 'invite', to: '/invite', icon: MailPlus, label: 'shell.nav.invite' }
 
 // Each persona only sees what exists for them (plan §5.10). "Home" is where their own app starts.
 const NAV: Record<ViewerId, NavItem[]> = {
@@ -38,13 +39,15 @@ const NAV: Record<ViewerId, NavItem[]> = {
     { id: 'add', to: '/add', icon: Plus, label: 'shell.nav.add' },
     { id: 'family', to: '/family', icon: Users, label: 'shell.nav.family' },
     { id: 'blood', to: '/blood/request', icon: Droplet, label: 'shell.nav.blood' },
+    INVITE,
   ],
-  abba: [HOME, TIMELINE],
-  shahed: [{ id: 'home', to: PERSONA_HOME.shahed, icon: House, label: 'persona.nav.pack' }, TIMELINE],
+  abba: [HOME, TIMELINE, INVITE],
+  shahed: [{ id: 'home', to: PERSONA_HOME.shahed, icon: House, label: 'persona.nav.pack' }, TIMELINE, INVITE],
   nabila: [
     { id: 'home', to: PERSONA_HOME.nabila, icon: House, label: 'persona.nav.bloodHome' },
     TIMELINE,
     { id: 'request', to: '/blood/request', icon: Droplet, label: 'persona.nav.request' },
+    INVITE,
   ],
 }
 
@@ -163,7 +166,7 @@ function BottomNav({ nav }: { nav: ShellNav }) {
                     <>
                       <span
                         className={cn(
-                          'grid size-14 place-items-center rounded-full bg-brand text-on-brand shadow-3 ring-4 ring-[var(--lp-bg)] transition-transform group-active:scale-95',
+                          'grid size-11 place-items-center rounded-full bg-brand text-on-brand shadow-3 ring-4 ring-[var(--lp-bg)] transition-transform group-active:scale-95 min-[400px]:size-14',
                           isActive && 'bg-brand-hover',
                         )}
                       >
@@ -204,7 +207,7 @@ function SideRail({ nav }: { nav: ShellNav }) {
   const { t } = useTranslation()
   return (
     <aside data-secondary className="sticky top-0 hidden h-dvh p-3 lg:block">
-      <div className="lp-glass flex h-full flex-col gap-7 rounded-[28px] p-4">
+      <div className="lp-glass flex h-full flex-col gap-5 overflow-y-auto rounded-[28px] p-4">
         <Wordmark to={nav.home} className="px-1 pt-1" />
         {!nav.homeOnly && nav.items.some((n) => n.id === 'add') && (
           <Button asChild size="lg" className="w-full justify-between ps-5 pe-2">

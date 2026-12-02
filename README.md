@@ -57,6 +57,7 @@ npm run dev        # open http://localhost:5173
 | `npm run build` | Type-checks and builds the production site into `web/dist` |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs ESLint, including the accessibility rules |
+| `npm run test:invites` | Checks monthly invitation limits, consent and Pro rewards |
 
 **Pages:**
 
@@ -72,6 +73,8 @@ npm run dev        # open http://localhost:5173
 | `/family` | Screen 3: the family dashboard |
 | `/blood/request` | Screen 4: a blood request with ranked donors |
 | `/blood` | The donor's side of Blood Bridge (as Nabila) |
+| `/invite` | Doel’s blood-network invitations, monthly allowance and earned Pro access |
+| `/join/:code` | A friend’s invitation to register and opt into the blood network |
 | `/settings/accessibility` | Screen 5: the accessibility panel |
 | `/add` | Adding a paper record (simulated) |
 | `/bridge-pack` | A one-page history to print or share (as Shahed) |
@@ -80,7 +83,9 @@ npm run dev        # open http://localhost:5173
 
 Add `?as=abba`, `?as=shahed` or `?as=nabila` to any in-app link to see it through that persona, and `?tour=1` to start the guided tour. Everything you add or tick stays in memory and resets when you reload.
 
-Use made-up details or choose **Sign in with Google** to enter the prototype. Both methods run locally and remember only a signed-in flag for the current tab. A link to a specific app screen resumes after sign-in. Shared Bridge Packs and the design page open directly.
+Use made-up details or choose **Sign in with Google** to enter the prototype. The tab remembers its demo account. The browser stores anonymous identifiers for referral tracking and discards the email and password entries. An in-app link resumes after sign-in. Shared Bridge Packs, invitation links and the design page open directly.
+
+**Blood-network invitations.** Each account can create five single-use invitation links per Bangladesh calendar month. When a new invited member registers and opts into the network, the sender earns seven days of demo Pro. Further weeks extend an active plan. The frontend credits same-browser referrals automatically. Friends using separate devices can return a confirmation link to the sender’s issuing browser.
 
 **Deploying:** on Vercel or Netlify, set the project's root directory to `web`. The single-page-app rewrites are already in `web/vercel.json` and `web/public/_redirects`.
 
@@ -93,7 +98,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | Tool | What it is used for |
 |---|---|
 | Claude Code (Anthropic) | Helping write the planning documents and the frontend code |
-| Codex (OpenAI) | Helping author the interactive 3D Doel and the prototype welcome and account screens |
+| Codex (OpenAI) | Helping author the interactive 3D Doel, the account screens and blood-network invitations |
 | ChatGPT image generation (OpenAI) | The Doel mascot art in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
 
 **Planned for the build phase from 11 December, and not used yet:** Gemini 3 Flash or Google Vision to read documents and write plain-Bangla text, a Bengali text-to-speech service, and whisper-large-v3-turbo-bn for Bangla speech recognition.
@@ -124,6 +129,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | React Router | MIT | Page routing |
 | i18next and react-i18next | MIT | Bangla and English text |
 | Zustand | MIT | Saving the reader's accessibility settings, and the demo's in-memory state |
+| @noble/hashes | MIT | Deriving anonymous account and referral identifiers on the device |
 | TanStack Query | MIT | Data loading |
 | d3-scale, d3-time, d3-shape | ISC | Timeline and chart geometry |
 | Lucide | ISC | Icons |
