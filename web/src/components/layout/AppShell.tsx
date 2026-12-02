@@ -136,11 +136,16 @@ function HomeButton({ nav, className }: { nav: ShellNav; className?: string }) {
   )
 }
 
-/** Phones: a floating glass dock with a sliding highlight and, when Add is on the list, a raised Add button. */
+/**
+ * Phones: a floating glass dock with a sliding highlight and, when Add is on the list, a raised Add button.
+ * Invite is left out so Add stays in the middle and the dock fits a small phone; on phones it lives in
+ * the persona menu, and Doel asks for invitations on Home and Blood Bridge.
+ */
 function BottomNav({ nav }: { nav: ShellNav }) {
   const { t } = useTranslation()
   // On the Simple Mode home the four tiles are the navigation.
   if (nav.homeOnly && nav.atHome) return null
+  const items = nav.items.filter((n) => n.id !== 'invite')
   return (
     <nav
       aria-label={t('shell.navLabel')}
@@ -154,11 +159,11 @@ function BottomNav({ nav }: { nav: ShellNav }) {
           className="lp-glass mx-auto grid items-end rounded-[28px] p-1.5"
           // Two or three tabs make a shorter dock, so it still looks meant.
           style={{
-            gridTemplateColumns: `repeat(${nav.items.length}, minmax(0, 1fr))`,
-            maxWidth: `min(28rem, ${nav.items.length * 7}rem)`,
+            gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
+            maxWidth: `min(28rem, ${items.length * 7}rem)`,
           }}
         >
-          {nav.items.map(({ id, to, icon: Icon, label }) =>
+          {items.map(({ id, to, icon: Icon, label }) =>
             id === 'add' ? (
               <li key={id} className="flex justify-center">
                 <NavLink to={to} className="group -mt-7 flex flex-col items-center gap-1 pb-1.5">

@@ -1,4 +1,4 @@
-import { ChevronDown, CircleCheck, Compass, Eye, RotateCcw, Undo2 } from 'lucide-react'
+import { ChevronDown, CircleCheck, Compass, Eye, MailPlus, RotateCcw, Undo2 } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
@@ -170,6 +170,13 @@ export function PersonaSwitcher() {
           })}
         </div>
 
+        {/* Phones keep Invite here rather than in the dock; desktop has it in the side rail. */}
+        <Button asChild variant="secondary" className="mt-5 w-full lg:hidden">
+          <Link to="/invite" onClick={() => setOpen(false)}>
+            <MailPlus aria-hidden />
+            {t('shell.nav.invite')}
+          </Link>
+        </Button>
         {open && <ProMembership onOpen={() => setOpen(false)} />}
         <section aria-labelledby="persona-demo" className="mt-6 border-t border-[var(--lp-line)] pt-5">
           <h3 id="persona-demo" className="lp-eyebrow">
