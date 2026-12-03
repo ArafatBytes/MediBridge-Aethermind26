@@ -63,11 +63,11 @@ npm run dev        # open http://localhost:5173
 
 | Page | What it shows |
 |---|---|
-| `/` | A welcome page for new visitors. After demo sign-in, the original Doel homepage opens here with "Take the guided tour". |
-| `/login`, `/register` | Email and Google demo entry in Bangla and English. New accounts require a sample Bangladesh NID number. |
+| `/` | The homepage, open to everyone, with "Log in / Register" in the navigation bar and "Take the guided tour" |
+| `/login`, `/register` | Simulated email and Google login and registration, in Bangla and English. Every account screen says it is a mock-up. |
 | `/forgot-password` | A preview of the password reset flow |
 | `/home` | Today: Rima's carer view, or Abba's four big tiles in Simple Mode |
-| `/timeline` | Screen 1: the family's health timeline |
+| `/timeline` | Screen 1: the family's health timeline, as a 3D graph or a list |
 | `/records/:id` | One record beside its original paper |
 | `/records/:id/explain` | Screen 2: the record in plain Bangla, read aloud |
 | `/family` | Screen 3: the family dashboard |
@@ -83,7 +83,7 @@ npm run dev        # open http://localhost:5173
 
 Add `?as=abba`, `?as=shahed` or `?as=nabila` to any in-app link to see it through that persona, and `?tour=1` to start the guided tour. Everything you add or tick stays in memory and resets when you reload.
 
-Use made-up details or choose **Sign in with Google** to enter the prototype. The tab remembers its demo account. The browser stores anonymous identifiers for referral tracking and discards the email and password entries. An in-app link resumes after sign-in. Shared Bridge Packs, invitation links and the design page open directly.
+Login and registration are simulated: use any made-up details, or choose **Sign in with Google** to enter in one tap. Logging in opens the app at `/home`. The tab remembers its demo account. The browser stores anonymous identifiers for referral tracking and discards the email and password entries. An in-app link, including the guided tour, resumes after login. Shared Bridge Packs, invitation links and the design page open directly.
 
 **Blood-network invitations.** Each account can create five single-use invitation links per Bangladesh calendar month. When a new invited member registers and opts into the network, the sender earns seven days of demo Pro. Further weeks extend an active plan. The frontend credits same-browser referrals automatically. Friends using separate devices can return a confirmation link to the sender’s issuing browser.
 
@@ -109,9 +109,9 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 
 **Other media**
 
-- The app icon uses the team's proposal artwork, redrawn as SVG.
+- The logo, browser icon and installed app icons are cut from `Assets/Mascot Asset Library/6 Basic.png`, which is AI-generated (see the table above).
 - The demo Google sign-in button uses the official locally bundled mark. [Google Identity branding guidelines](https://developers.google.com/identity/branding-guidelines)
-- The social preview image (`web/public/og.png`) was drawn as an HTML page with inline SVG from that artwork, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
+- The social preview image (`web/public/og.png`) was drawn as an HTML page with the logo, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
 - The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.
 - The sample "scans" of papers are drawn as SVG.
 
@@ -124,7 +124,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | TypeScript | Apache-2.0 | Type checking |
 | Tailwind CSS | MIT | Styling, on top of our own design tokens |
 | Radix UI | MIT | Accessible building blocks (switches, sliders, dialogs) |
-| Three.js and gltfpack | MIT | Rendering and optimizing the animated Doel model |
+| Three.js and gltfpack | MIT | Rendering the 3D health timeline and the animated Doel model, and optimizing the model |
 | Motion | MIT | Animation, with reduced-motion support |
 | React Router | MIT | Page routing |
 | i18next and react-i18next | MIT | Bangla and English text |

@@ -4,10 +4,13 @@ import { Dialog } from 'radix-ui'
 import { useEffect, useState } from 'react'
 import { DoelPerch } from '@/components/brand/Doel'
 import { LangToggle, Wordmark } from '@/components/brand/HeaderBrand'
+import { useDemoAccess } from '@/features/account/access'
+import { ACCOUNT } from '@/features/account/copy'
 import { SignOutButton } from '@/features/account/SignOutButton'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
 import { localizeDigits } from '@/lib/format'
+import { useSettings } from '@/state/settings'
 import { COPY } from './copy'
 import { EASE, PillLink } from './parts'
 
@@ -44,6 +47,8 @@ export function LandingNav() {
   const L = useLocalized()
   const lang = useLang()
   const active = useActiveSection()
+  const signedIn = useDemoAccess((s) => s.signedIn)
+  const largeText = useSettings((s) => s.textScale > 1)
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -57,7 +62,8 @@ export function LandingNav() {
           scrolled ? 'lp-glass' : 'border border-transparent',
         )}
       >
-        <Wordmark />
+        {/* On phones the login button needs the room, so the mark stands alone instead of a cut-off name. */}
+        <Wordmark className={signedIn ? undefined : 'shrink-0 max-[480px]:[&>span]:hidden'} />
 
         <nav aria-label={L(COPY.nav.label)} className="hidden lg:block">
           <ul className="flex items-center gap-1 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] p-1 backdrop-blur-md">
@@ -87,10 +93,23 @@ export function LandingNav() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LangToggle />
-          <SignOutButton className="hidden lg:inline-flex max-xl:[&>span]:sr-only" />
-          <PillLink to="/home?tour=1" size="sm" className="max-sm:hidden">
-            {L(COPY.nav.demo)}
-          </PillLink>
+          {signedIn ? (
+            <>
+              <SignOutButton className="hidden lg:inline-flex max-xl:[&>span]:sr-only" />
+              <PillLink to="/home?tour=1" size="sm" className="max-sm:hidden">
+                {L(COPY.nav.demo)}
+              </PillLink>
+            </>
+          ) : (
+            // With large text a phone has no room for it here; it is then the last item in the menu.
+            <PillLink
+              to="/login"
+              size="sm"
+              className={cn('max-sm:pe-4 max-sm:[&>span:last-child]:hidden', largeText && 'max-sm:hidden')}
+            >
+              {L(ACCOUNT.entry)}
+            </PillLink>
+          )}
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger asChild>
               <button
@@ -114,7 +133,7 @@ export function LandingNav() {
                   </Dialog.Overlay>
                   <Dialog.Content asChild forceMount aria-describedby={undefined}>
                     <motion.div
-                      className="lp fixed inset-x-3 top-3 z-50 rounded-[1.75rem] p-5 shadow-[var(--lp-shadow-lg)]"
+                      className="lp fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-[1.75rem] p-5 shadow-[var(--lp-shadow-lg)]"
                       initial={{ opacity: 0, y: -16, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -12, scale: 0.98 }}
@@ -156,7 +175,13 @@ export function LandingNav() {
                       <PillLink to="/home?tour=1" size="lg" className="mt-5 w-full justify-between">
                         {L(COPY.nav.demo)}
                       </PillLink>
-                      <SignOutButton className="mt-2 w-full" />
+                      {signedIn ? (
+                        <SignOutButton className="mt-2 w-full" />
+                      ) : (
+                        <PillLink to="/login" size="lg" tone="ghost" className="mt-2 w-full justify-between">
+                          {L(ACCOUNT.entry)}
+                        </PillLink>
+                      )}
                     </motion.div>
                   </Dialog.Content>
                 </Dialog.Portal>

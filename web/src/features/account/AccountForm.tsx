@@ -5,57 +5,45 @@ import { Button } from '@/components/ui/Button'
 import { useLocalized } from '@/i18n/useLocalized'
 import { ACCOUNT, type AccountMode } from './copy'
 
-type Field = 'name' | 'email' | 'nid' | 'password'
+type Field = 'name' | 'email' | 'password'
 type Errors = Partial<Record<Field, keyof typeof ACCOUNT>>
-const missing = { name: 'missingName', email: 'missingEmail', nid: 'missingNid', password: 'missingPassword' } as const
-const fieldsByMode: Record<Exclude<AccountMode, 'welcome'>, Field[]> = {
-  register: ['name', 'email', 'nid', 'password'],
+const missing = { name: 'missingName', email: 'missingEmail', password: 'missingPassword' } as const
+const fieldsByMode: Record<AccountMode, Field[]> = {
+  register: ['name', 'email', 'password'],
   login: ['email', 'password'],
   reset: ['email'],
 }
-const googleFields: Field[] = ['nid']
-
-function validNid(value: string) {
-  const digits = value.replace(/\s/g, '')
-  return [10, 13, 17].includes(digits.length) && /^[0-9০-৯]+$/u.test(digits)
-}
 
 interface FormProps {
-  mode: Exclude<AccountMode, 'welcome'>
-  onSuccess: (email?: string) => void
+  mode: AccountMode
+  onSuccess: (email: string) => void
   busy: boolean
-  googleOnly: boolean
 }
 
-export function AccountForm({ mode, onSuccess, busy, googleOnly }: FormProps) {
+export function AccountForm({ mode, onSuccess, busy }: FormProps) {
   const L = useLocalized()
   const { state, search } = useLocation()
   const [visible, setVisible] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const register = mode === 'register'
   const reset = mode === 'reset'
-  const fields = googleOnly ? googleFields : fieldsByMode[mode]
+  const fields = fieldsByMode[mode]
   const placeholders: Partial<Record<Field, string>> = {
     name: L(ACCOUNT.nameExample),
     email: 'rima@example.com',
-    nid: L(ACCOUNT.nidExample),
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (busy) return
-    const submitter = (event.nativeEvent as SubmitEvent).submitter
-    const google = register && (googleOnly || (submitter instanceof HTMLButtonElement && submitter.value === 'google'))
     const next: Errors = {}
     let firstInvalid: HTMLInputElement | undefined
-    for (const field of google ? googleFields : fields) {
+    for (const field of fields) {
       const input = event.currentTarget.elements.namedItem(field) as HTMLInputElement
       if (!input.value.trim()) {
         next[field] = missing[field]
       } else if (field === 'email' && input.validity.typeMismatch) {
         next[field] = 'invalidEmail'
-      } else if (field === 'nid' && !validNid(input.value)) {
-        next.nid = 'invalidNid'
       } else if (field === 'password' && register && input.value.length < 8) {
         next[field] = 'shortPassword'
       }
@@ -63,7 +51,7 @@ export function AccountForm({ mode, onSuccess, busy, googleOnly }: FormProps) {
     }
     setErrors(next)
     if (firstInvalid) firstInvalid.focus()
-    else onSuccess(google ? undefined : (event.currentTarget.elements.namedItem('email') as HTMLInputElement).value)
+    else onSuccess((event.currentTarget.elements.namedItem('email') as HTMLInputElement).value)
   }
 
   return (
@@ -71,7 +59,7 @@ export function AccountForm({ mode, onSuccess, busy, googleOnly }: FormProps) {
       {fields.map((field) => {
         const error = errors[field]
         const password = field === 'password'
-        const hint = field === 'nid' ? ACCOUNT.nidHint : password && register ? ACCOUNT.passwordHint : undefined
+        const hint = password && register ? ACCOUNT.passwordHint : undefined
         const id = 'account-' + field
         return (
           <div key={field} className="account-field">
@@ -84,9 +72,7 @@ export function AccountForm({ mode, onSuccess, busy, googleOnly }: FormProps) {
                 id={id}
                 name={field}
                 type={password ? (visible ? 'text' : 'password') : field === 'email' ? 'email' : 'text'}
-                autoComplete={field === 'nid' ? 'off' : password ? (register ? 'new-password' : 'current-password') : field}
-                inputMode={field === 'nid' ? 'numeric' : undefined}
-                spellCheck={field === 'nid' ? false : undefined}
+                autoComplete={password ? (register ? 'new-password' : 'current-password') : field}
                 placeholder={placeholders[field]}
                 required
                 minLength={password && register ? 8 : undefined}

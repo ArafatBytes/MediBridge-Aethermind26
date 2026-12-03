@@ -116,7 +116,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[76rem] gap-10 border-t border-[var(--lp-line)] pt-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <div className="flex items-center gap-2.5">
-            <DoelMark size={34} className="rounded-[10px]" />
+            <DoelMark size={38} />
             <span className="text-[1.08rem] font-semibold" lang="en">
               MediBridge
             </span>

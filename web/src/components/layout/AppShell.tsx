@@ -108,7 +108,7 @@ function TopBar({ home, onOpenAccessibility }: { home: string; onOpenAccessibili
       <div className="lp-glass mx-auto flex min-h-14 max-w-5xl items-center gap-2 rounded-full py-1.5 ps-3 pe-1.5">
         <div className="me-auto flex min-w-0 items-center gap-1.5 lg:hidden">
           <DoelPerch kind="navigation" size={48} />
-          <Wordmark to={home} className="min-h-11 min-w-6 [&>svg]:hidden" />
+          <Wordmark to={home} className="min-h-11 min-w-6 [&>img]:hidden" />
         </div>
         <PrototypeNote className="me-auto hidden rounded-full bg-accent-soft px-3 py-1.5 lg:flex" />
         <AccessibilityExtras />

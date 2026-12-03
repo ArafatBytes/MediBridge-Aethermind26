@@ -10,4 +10,8 @@ The character sheet and turnarounds guide the proportions, plumage, teal collar 
 
 The [model authoring script](../web/scripts/doel/build-model.mjs) builds the geometry and packs the GLB. The [gesture definitions](../web/scripts/doel/gestures.mjs) animate the wings, head, beak, eyelids and tail. Run `node scripts/doel/build-model.mjs` from `web/` after installing its dependencies to regenerate the asset. The adjacent WebP files are stills rendered from the model for small illustrations and loading placeholders.
 
-The design page at `/design#doel` lets you rotate Doel and replay each pose. The navigation mark and social preview use the team's proposal SVG.
+The design page at `/design#doel` lets you rotate Doel and replay each pose.
+
+## Logo and app icons
+
+The logo (`web/src/assets/brand/doel-mark.webp`), the browser and installed app icons (`web/public/favicon.ico`, `icon-*.png`, `apple-touch-icon.png`) and the mark in the social preview are Doel's head from `6 Basic.png` on a pale mint background. Like the original, they are AI-generated.

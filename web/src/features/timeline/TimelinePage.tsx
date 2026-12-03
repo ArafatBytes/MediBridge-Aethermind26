@@ -1,10 +1,9 @@
-import { ArrowRight, List, Plus, RotateCcw } from 'lucide-react'
+import { ArrowRight, Box, List, Plus, RotateCcw } from 'lucide-react'
 import { ToggleGroup } from 'radix-ui'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { DoelBadge } from '@/components/brand/Doel'
 import { LinkedArcGlyph, RecordGlyph } from '@/components/glyphs/RecordGlyph'
-import { TimelineIcon } from '@/components/glyphs/TimelineIcon'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { PersonAvatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
@@ -13,11 +12,11 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { useFamily, usePeople, useRecords } from '@/data/hooks'
 import { SAMPLES } from '@/data/mock/samples'
 import type { RecordType } from '@/data/types'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
 import { useRecordText } from '@/features/records/recordText'
-import { HorizontalTimeline } from './HorizontalTimeline'
+import { useSettings } from '@/state/settings'
+import { TimelineGraph } from './TimelineGraph'
 import { TrendCard } from './TrendCard'
 import { VerticalTimeline } from './VerticalTimeline'
 
@@ -32,8 +31,13 @@ export function TimelinePage() {
   const personId = params.get('p') ?? family.data?.focusPersonId ?? ''
   const people = usePeople()
   const records = useRecords(personId)
-  const wide = useMediaQuery('(min-width: 48rem)')
-  const [view, setView] = useState<'timeline' | 'list'>('timeline')
+  // Simple Mode and very large text start on the list, which suits them better; the 3D graph is one tap away.
+  const [view, setView] = useState<'timeline' | 'list'>(() => {
+    const { simpleMode, textScale } = useSettings.getState()
+    return simpleMode || textScale > 1.5 ? 'list' : 'timeline'
+  })
+  const [no3d, setNo3d] = useState(false)
+  const graph = view === 'timeline' && !no3d
   const [hidden, setHidden] = useState<Set<RecordType>>(new Set())
 
   // A record just added on the Add-record screen arrives with a spring and a badge.
@@ -161,7 +165,7 @@ export function TimelinePage() {
                 )
               })}
             </div>
-            {wide && (
+            {!no3d && (
               <ToggleGroup.Root
                 type="single"
                 value={view}
@@ -173,7 +177,7 @@ export function TimelinePage() {
                   value="timeline"
                   className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-muted data-[state=on]:bg-[var(--lp-pill)] data-[state=on]:text-[var(--lp-on-pill)]"
                 >
-                  <TimelineIcon className="size-4" />
+                  <Box className="size-4" aria-hidden />
                   {t('timeline.viewTimeline')}
                 </ToggleGroup.Item>
                 <ToggleGroup.Item
@@ -191,28 +195,39 @@ export function TimelinePage() {
             <Skeleton className="h-72" />
           ) : visible.length === 0 ? (
             <p className="py-10 text-center text-muted">{t('timeline.noneSelected')}</p>
-          ) : wide && view === 'timeline' ? (
-            <HorizontalTimeline key={personId} records={visible} ownerPossessive={owner} newId={newId} />
+          ) : graph ? (
+            <TimelineGraph
+              key={personId}
+              records={visible}
+              ownerPossessive={owner}
+              newId={newId}
+              onUnavailable={() => setNo3d(true)}
+            />
           ) : (
-            <VerticalTimeline records={visible} newId={newId} />
+            <>
+              {no3d && <p className="text-sm text-muted">{t('timeline.no3d')}</p>}
+              <VerticalTimeline records={visible} newId={newId} />
+            </>
           )}
 
-          {/* legend, as in Figure 1 */}
-          <div className="border-t border-[var(--lp-line)] pt-4">
-            <p className="sr-only">{t('timeline.legend')}</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {TYPES.map((type) => (
-                <li key={type} className="flex items-center gap-2">
-                  <RecordGlyph type={type} size={18} />
-                  {typeLabel(type)}
+          {/* legend, as in Figure 1; the 3D stage carries its own */}
+          {!graph && (
+            <div className="border-t border-[var(--lp-line)] pt-4">
+              <p className="sr-only">{t('timeline.legend')}</p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {TYPES.map((type) => (
+                  <li key={type} className="flex items-center gap-2">
+                    <RecordGlyph type={type} size={18} />
+                    {typeLabel(type)}
+                  </li>
+                ))}
+                <li className="flex items-center gap-2">
+                  <LinkedArcGlyph size={26} />
+                  {t('record.linked')}
                 </li>
-              ))}
-              <li className="flex items-center gap-2">
-                <LinkedArcGlyph size={26} />
-                {t('record.linked')}
-              </li>
-            </ul>
-          </div>
+              </ul>
+            </div>
+          )}
         </Card>
       )}
 

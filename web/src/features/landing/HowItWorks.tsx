@@ -60,7 +60,7 @@ function ExplainVisual() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 + i * 0.12, duration: 0.5, ease: EASE }}
-            className="flex items-center gap-3 rounded-[16px] bg-surface-2 p-2.5"
+            className="flex flex-col gap-2 rounded-[16px] bg-surface-2 p-2.5 sm:flex-row sm:items-center sm:gap-3"
           >
             <span className="min-w-0 flex-1 leading-tight">
               <span className="flex flex-wrap items-center gap-x-1.5 text-[0.92rem] font-semibold">
@@ -73,7 +73,7 @@ function ExplainVisual() {
               </span>
               <span className="mt-0.5 block truncate text-[0.8rem] text-muted">{L(m.purpose)}</span>
             </span>
-            <span className="shrink-0">
+            <span className="shrink-0 max-sm:[&>div]:w-full">
               <PictureSchedule pattern={m.pattern} size="sm" />
             </span>
           </motion.li>
@@ -172,7 +172,7 @@ export function HowItWorks() {
         className="relative mx-auto mt-14 max-w-[76rem] overflow-hidden rounded-[36px] border border-[var(--lp-line)] p-3 sm:p-4"
         style={{ background: 'linear-gradient(140deg, color-mix(in oklab, var(--lp-glow-1) 45%, var(--lp-bg)), var(--lp-bg) 45%, color-mix(in oklab, var(--lp-glow-2) 45%, var(--lp-bg)))' }}
       >
-        <Tabs.Root value={String(step)} onValueChange={(v) => setStep(Number(v))} orientation="vertical" className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <Tabs.Root value={String(step)} onValueChange={(v) => setStep(Number(v))} orientation="vertical" className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="flex flex-col gap-3 p-2 sm:p-4">
             <Tabs.List aria-label={L(COPY.how.eyebrow)} className="flex flex-col gap-2">
               {COPY.how.steps.map((s, i) => {

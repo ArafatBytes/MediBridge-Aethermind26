@@ -30,17 +30,17 @@ export const useDemoAccess = create<{
   },
 }))
 
-/** Only the app shell sets a return address, for links to a particular demo screen. */
+/** Only the app shell sets a return address, for links to a particular demo screen. Otherwise the app opens at Home. */
 export function accountDestination(state: unknown): string {
   const to = state && typeof state === 'object' && 'returnTo' in state ? state.returnTo : null
-  if (typeof to !== 'string' || !to.startsWith('/') || to.startsWith('//') || to.includes('\\')) return '/'
+  if (typeof to !== 'string' || !to.startsWith('/') || to.startsWith('//') || to.includes('\\')) return '/home'
   try {
     const url = new URL(to, window.location.origin)
     if (url.origin === window.location.origin && !url.pathname.startsWith('//')) {
       return url.pathname + url.search + url.hash
     }
   } catch {
-    // An unusable return address opens the regular Doel homepage.
+    // An unusable return address opens the app's Home.
   }
-  return '/'
+  return '/home'
 }
