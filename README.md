@@ -67,7 +67,7 @@ npm run dev        # open http://localhost:5173
 | `/login`, `/register` | Simulated email and Google login and registration, in Bangla and English. Every account screen says it is a mock-up. |
 | `/forgot-password` | A preview of the password reset flow |
 | `/home` | Today: Rima's carer view, or Abba's four big tiles in Simple Mode |
-| `/timeline` | Screen 1: the family's health timeline |
+| `/timeline` | Screen 1: the family's health timeline, as a 3D graph or a list |
 | `/records/:id` | One record beside its original paper |
 | `/records/:id/explain` | Screen 2: the record in plain Bangla, read aloud |
 | `/family` | Screen 3: the family dashboard |
@@ -109,9 +109,9 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 
 **Other media**
 
-- The app icon uses the team's proposal artwork, redrawn as SVG.
+- The logo, browser icon and installed app icons are cut from `Assets/Mascot Asset Library/6 Basic.png`, which is AI-generated (see the table above).
 - The demo Google sign-in button uses the official locally bundled mark. [Google Identity branding guidelines](https://developers.google.com/identity/branding-guidelines)
-- The social preview image (`web/public/og.png`) was drawn as an HTML page with inline SVG from that artwork, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
+- The social preview image (`web/public/og.png`) was drawn as an HTML page with the logo, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
 - The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.
 - The sample "scans" of papers are drawn as SVG.
 
@@ -124,7 +124,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | TypeScript | Apache-2.0 | Type checking |
 | Tailwind CSS | MIT | Styling, on top of our own design tokens |
 | Radix UI | MIT | Accessible building blocks (switches, sliders, dialogs) |
-| Three.js and gltfpack | MIT | Rendering and optimizing the animated Doel model |
+| Three.js and gltfpack | MIT | Rendering the 3D health timeline and the animated Doel model, and optimizing the model |
 | Motion | MIT | Animation, with reduced-motion support |
 | React Router | MIT | Page routing |
 | i18next and react-i18next | MIT | Bangla and English text |

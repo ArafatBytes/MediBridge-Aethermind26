@@ -47,7 +47,7 @@
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 66%, rgb(239 251 248 / 0.94) 0%, rgb(239 251 248 / 0.8) 36%, transparent 72%);
 }
-.doel-dock[hidden] { display: none; }
+.doel-dock[hidden], body:has([data-graph-full]) .doel-dock { display: none; }
 html[data-focus-mode='true'] .doel-dock { width: 64px; bottom: 12px; }
 @media (max-width: 63.99rem) {
   body:has(#main + nav, nav.fixed.bottom-0) .doel-dock { bottom: calc(6.75rem + env(safe-area-inset-bottom)); }
