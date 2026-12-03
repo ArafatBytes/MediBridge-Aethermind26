@@ -16,6 +16,7 @@
 }
 .account-content { min-width: 0; padding-inline-start: clamp(0px, 1.5vw, 22px); }
 .account-title { font-size: calc(clamp(2.8rem, 4.6vw, 4.5rem) * var(--lp-damp)); }
+.account-title:lang(bn) { font-size: calc(clamp(1.85rem, 1.05rem + 1.9vw, 2.75rem) * var(--lp-damp)); }
 .account-title:focus, .account-main:focus { outline: none; }
 .account-title em { display: block; color: var(--mb-brand-strong); font-style: italic; }
 .account-title em:lang(bn) { font-style: normal; }
@@ -119,6 +120,7 @@
   .account-content { padding: 0; }
   .account-actions, .account-simulated { max-width: none; }
   .account-title { font-size: calc(2.65rem * var(--lp-damp)); }
+  .account-title:lang(bn) { font-size: calc(1.85rem * var(--lp-damp)); }
   .account-figure { border-radius: 22px; }
   .account-scene { aspect-ratio: 1.7; }
   .account-folder { width: 47%; height: 76%; left: 15%; }
