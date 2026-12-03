@@ -36,7 +36,7 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 | 8 | Check Daktarbhai and access to the national health record | 👥 | |
 | 9 | Find a doctor to review the rule tables | 👥 | |
 | 10 | Design sprint: principles, style tile, wireframes | ✅ | The style tile lives in code at `/design` (the Shetu design system). Paper or Figma wireframes are optional. |
-| 11 | Doel and its poses | ✅ | The app icon uses the proposal vector. The interactive 3D companion has six poses on `/design#doel`. |
+| 11 | Doel and its poses | ✅ | The logo and app icons are Doel's portrait from the mascot library. The interactive 3D companion has six poses on `/design#doel`. |
 | 12 | Frontend scaffold: Vite, React, TypeScript, tokens, themes, i18n, fonts, routing, lint | ✅ | Exit criterion met: the theme switcher restyles the whole page |
 | 13 | Hand-written mock data for the invented family (matches Figure 1) | ✅ | Behind a `DataSource` interface, so Supabase can replace it on 11 Dec without touching screens |
 
@@ -135,7 +135,6 @@ On Invite, staff and volunteers can select a partner organization and activate f
 - Timeline and record detail are restyled to match:
   - serif page titles with small eyebrow labels
   - a frosted person switcher with a dark active pill
-  - a dotted canvas behind the desktop timeline, with more room above the axis for the summary card
   - serif year headings in the phone list, and a serif trend title
   - on desktop, the paper scan stays in view while the details scroll
 
@@ -148,11 +147,12 @@ On Invite, staff and volunteers can select a partner organization and activate f
 - Doel's daily tip (DL-02), marked as general advice, not treatment, plus quick actions.
 
 **Screen 1 · Health timeline (`/timeline`)**
-- **Desktop: Figure 1, live.** Shape-coded nodes spring in, and dashed arcs link records to the record they led to (TL-06–08).
-  - The axis is time-aware: every gap has a fixed minimum, so labels never collide, plus room that grows with the months between records. "Show everything" fits the whole story, and the axis ends at a Today marker.
-  - Pointing at or focusing a record opens its summary card (TL-09) and lights up its whole illness story: related records stay bright, the arcs between them turn amber and march, and everything else dims. With nothing pointed at, the latest record is featured.
-  - Clicking opens the full record (TL-10). There are zoom buttons, and arrow, Home and End keys move between records, so nothing needs dragging (WCAG 2.5.7).
-- **Phones and the list view:** a vertical spine, newest first, grouped by year. Each card shows the summary and its "Led to" link, and a tap opens the record.
+- **Figure 1 as a live 3D graph, on phones and desktop.** Drawn with Three.js on a dark stage. Records keep their shapes in 3D (sphere, cube, octahedron, cone) and spring in along a winding path in date order, where a longer gap in time is a longer step, up to a Today marker (TL-06, TL-07).
+  - Each record sits in a glass bubble with the medicines, results, findings or vaccines it holds; results outside their range stand out. Dashed amber arcs link a record to the one it led to (TL-08), and thin threads follow the same medicine from record to record.
+  - Pointing at a record, or moving to it with the keyboard, lights up its whole illness story, dims the rest and shows its summary in the panel (TL-09). Choosing it moves the camera close, names what is inside, and offers its connected records and "Open the full record" (TL-10).
+  - Drag to turn, pinch or use the buttons to zoom, "Spin", "Show everything" and full screen. On phones the timeline stands upright, newest first, and an up-and-down swipe still scrolls the page.
+  - Every record is a real button in date order, so arrow keys, Enter and screen readers work. Each colour-safe theme has its own bright palette for the dark stage. Under reduced motion nothing spins, springs or flows. The 3D code loads only with this view.
+- **List view:** a vertical spine, newest first, grouped by year. Each card shows the summary and its "Led to" link, and a tap opens the record. It is one tap away from the graph, opens first in Simple Mode and at very large text sizes, and replaces the graph on a device without WebGL 2.
 - A person switcher (Abba, Rima, Ayra) kept in the URL (`?p=abba`); type filters using the same shapes, with counts; and the Figure 1 legend.
 - **Trend (TL-13):** HbA1c over time with the target band shaded, a plain-language summary, and a "See the numbers" table.
 
@@ -267,6 +267,7 @@ On Invite, staff and volunteers can select a partner organization and activate f
 
 | Date | Change |
 |---|---|
+| 3 Dec 2026 | The timeline is now a 3D graph on phones and desktop. Doel is the logo, browser icon and installed app icon, with a web app manifest. Fixed the cut-off "How it works" section on phones and the oversized Bangla titles on the account screens |
 | 3 Dec 2026 | The homepage opens first for everyone, with "Log in / Register" in its navigation bar. Login and registration no longer ask for an NID number, and every account screen says they are simulated |
 | 2 Dec 2026 | Integrated the interactive 3D Doel model, its page-specific poses and accessories, and the pose viewer on the design page. |
 | 2 Dec 2026 | Fixes after review: read-aloud uses only voices on the device; the explainer is offered only for prescriptions and for lab reports with measured values; sheets return focus to whatever opened them; on phones, keyboard focus stays clear of the dock on every screen; `/family` opened as another persona goes to their home; the Family ring counts doses as Home does; under reduced motion, stamps and the timeline card appear without fading. The newer screens' text now loads with the app, not on the landing page |
