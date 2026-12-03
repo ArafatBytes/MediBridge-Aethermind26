@@ -11,7 +11,7 @@ import { COPY, REPO_URL } from './copy'
 import { LangToggle } from '@/components/brand/HeaderBrand'
 import { PillLink, Reveal, SectionHeading } from './parts'
 
-function CountUp({ value, decimals, prefix, suffix }: { value: number; decimals: number; prefix?: Localized; suffix: Localized }) {
+function CountUp({ value, decimals, suffix }: { value: number; decimals: number; suffix: Localized }) {
   const L = useLocalized()
   const lang = useLang()
   const reduced = useReducedMotionConfig()
@@ -23,8 +23,8 @@ function CountUp({ value, decimals, prefix, suffix }: { value: number; decimals:
     const controls = animate(0, value, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: setShown })
     return () => controls.stop()
   }, [inView, reduced, value])
-  const text = `${prefix ? L(prefix) : ''}${formatNumber(shown, lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${L(suffix)}`
-  const final = `${prefix ? L(prefix) : ''}${formatNumber(value, lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${L(suffix)}`
+  const text = `${formatNumber(shown, lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${L(suffix)}`
+  const final = `${formatNumber(value, lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${L(suffix)}`
   return (
     <span ref={ref} className="tabular">
       <span aria-hidden>{text}</span>
@@ -43,7 +43,7 @@ export function Impact() {
           {COPY.impact.stats.map((s, i) => (
             <Reveal as="li" key={s.label.en} delay={i * 0.08} className="flex flex-col gap-3 bg-[var(--lp-card-solid)] p-6 sm:p-8">
               <span className="lp-display lp-stat">
-                <CountUp value={s.value} decimals={s.decimals} prefix={'prefix' in s ? s.prefix : undefined} suffix={s.suffix} />
+                <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} />
               </span>
               <span className="text-[1rem] leading-relaxed text-[var(--lp-muted)]">{L(s.label)}</span>
             </Reveal>

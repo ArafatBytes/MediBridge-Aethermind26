@@ -5,17 +5,17 @@ import {
   Contrast,
   Droplet,
   Eye,
+  FileText,
   GitCommitHorizontal,
   Languages,
   Pill,
-  Type,
   Users,
   Waves,
 } from 'lucide-react'
 import { useLocalized } from '@/i18n/useLocalized'
 import { COPY } from './copy'
 
-const ICONS = [GitCommitHorizontal, Languages, Pill, BellRing, Users, Droplet, Contrast, Type, Eye, Waves, Baby, AudioLines]
+const ICONS = [GitCommitHorizontal, Languages, Pill, BellRing, Users, Droplet, Contrast, FileText, Eye, Waves, Baby, AudioLines]
 
 /** The dark feature strip under the hero; pauses on hover and stops under reduced motion. */
 export function Marquee() {

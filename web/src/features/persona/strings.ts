@@ -21,7 +21,7 @@ export const personaBn = {
     },
     nabila: {
       situation: 'বিশ্ববিদ্যালয়ের ছাত্রী। রক্ত দেন, আর বিনা খরচের প্ল্যান ব্যবহার করেন।',
-      sees: 'রক্তের সেতু: একজন রক্তদাতার চোখে অ্যাপ।',
+      sees: 'ব্লাড ব্রিজ: একজন রক্তদাতার চোখে অ্যাপ।',
     },
   },
   switched: 'এখন {{name}} হিসেবে দেখছেন',
@@ -38,7 +38,7 @@ export const personaBn = {
 
   // Navigation that follows the persona
   nav: {
-    bloodHome: 'রক্তের সেতু',
+    bloodHome: 'ব্লাড ব্রিজ',
     pack: 'ব্রিজ প্যাক',
     request: 'রক্তের অনুরোধ',
   },

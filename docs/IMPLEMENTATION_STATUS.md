@@ -109,18 +109,18 @@ The homepage is open to everyone, with a "Log in / Register" button in its navig
 
 **Blood-network invitations (GRO-04)**
 
-Invite appears in the main navigation and Doel asks for invitations on both sides of Blood Bridge and on the Simple Mode home. Each demo account has five link slots per Bangladesh calendar month. Registration and voluntary network opt-in through a single-use link earn the sender seven days of Pro. The Invite page and the persona menu show active Pro access. Browser storage keeps allowances and rewards across reloads. Web Locks coordinate tabs on HTTPS and localhost. A recipient on another device can share a confirmation back to the issuing browser. Production account verification and billing belong to the backend phase.
+Invite appears in the main navigation and Doel asks for invitations on both sides of Blood Bridge and on the Simple Mode home. Each demo account has five link slots per Bangladesh calendar month. Registration and voluntary network opt-in through a single-use link earn the sender seven days of the Family plan. The Invite page and the persona menu show active Family plan access. Browser storage keeps allowances and rewards across reloads. Web Locks coordinate tabs on HTTPS and localhost. A recipient on another device can share a confirmation back to the issuing browser. Production account verification and billing belong to the backend phase.
 
-**Organization-sponsored Pro (PAY-06)**
+**Organization-sponsored Family plan (PAY-06)**
 
-On Invite, staff and volunteers can select a partner organization and activate free demo Pro. The account remembers the organization on this device and shows its name in the persona menu. A 2D network diagram shows all 19 fictional partners, grouped into community NGOs, donor groups and social service teams. Selecting a partner highlights it in the diagram. Sponsorship and earned referral weeks are tracked separately.
+On Invite, staff and volunteers can select a partner organization and activate a free demo Family plan. The account remembers the organization on this device and shows its name in the persona menu. A 2D network diagram shows all 19 fictional partners, grouped into community NGOs, donor groups and social service teams. Selecting a partner highlights it in the diagram. Sponsorship and earned referral weeks are tracked separately.
 
 **Doel homepage (`/`)**
 - Visual language: editorial serif headlines (Instrument Serif for English, Tiro Bangla for Bangla), Geist for body text, soft studio-light gradients with faint light rays and film grain, glass cards and dark pill buttons with an arrow in a circle.
 - **Navigation:** a floating pill bar that turns to glass on scroll, with a sliding highlight on the section you are reading, a language toggle and "Log in / Register" (after login, "Log out" and "Take the tour"). Phones get a full menu sheet.
-- **Hero:** the headline reveals word by word. Below it, a product stage: Rima's phone showing the Home screen, surrounded by floating cards (Abba's timeline, a dose-taken notification, the HbA1c result in plain words, a B+ blood request) and Doel. The cards drift with the mouse in layers, and the stage straightens as it scrolls into view.
+- **Hero:** the headline says what MediBridge is for, scattered papers on one family health timeline, and reveals word by word. Below it, a product stage: Rima's phone showing the Home screen, surrounded by floating cards (Abba's timeline, a dose-taken notification, the HbA1c result in plain words, a B+ blood request) and Doel. The cards drift with the mouse in layers, and the stage straightens as it scrolls into view.
 - **Feature marquee:** a dark strip of twelve features that pauses on hover.
-- **Three bridges:** five live cards using the real mock data and rules.
+- **Three bridges:** the proposal's own three (paper to timeline, jargon to understanding, person to family and care), shown by five live cards using the real mock data and rules.
   - Abba's timeline: pick a record (by mouse or arrow keys) to light its chain.
   - A "Report says / MediBridge says" toggle.
   - A picture schedule with "Mark night dose taken", which moves the weekly ring from 12/14 to 13/14.
@@ -128,8 +128,8 @@ On Invite, staff and volunteers can select a partner organization and activate f
   - A blood-group picker that re-ranks donors with the real 120-day rule.
 - **How it works:** three steps that advance every six seconds, with a pause button; it also pauses on hover and stops under reduced motion. The steps show the prescription being scanned, the five medicines decoded, and the new record landing on the timeline with the family notified. The page says plainly that reading is simulated.
 - **Accessibility playground:** try all six themes, text size up to 200% and dyslexia-friendly text on a live medicine card, then apply them to the whole app in one tap.
-- **Why it matters:** four counting figures from the proposal's §2, with their source and the SDG 3 tag.
-- **Closing call to action and footer:** "Spend a day with Rima's family", the demo and design-system links, a note that the family is invented, and a link to the source code.
+- **Why it matters:** four counting figures from the proposal's §2, on paper records, literacy, missed medicines and diabetes, with their source and the SDG targets (3.8, 3.4 and 10.2).
+- **Closing call to action and footer:** "From paper to timeline, see it for yourself", the demo and design-system links, a note that the family is invented, and a link to the source code.
 - **Guided tour:** "Take the guided tour" in the hero, the navigation bar, the phone menu and the closing section starts the tour; a quiet "or explore on your own" opens the app without it.
 - Every animation respects reduced motion, and decorative mock-ups are hidden from screen readers behind one plain description.
 
@@ -272,6 +272,7 @@ On Invite, staff and volunteers can select a partner organization and activate f
 
 | Date | Change |
 |---|---|
+| 3 Dec 2026 | Wording reworked against the proposal, in Bangla and English: the homepage, page introductions, guided tour and invitations now lead with the family health timeline, with blood as a supporting service. The "Pro" plan in the invitations is now the proposal's Family plan. The homepage no longer says handwriting is read automatically |
 | 3 Dec 2026 | "Demo login" that needs nothing typed; a loading screen on which Doel is drawn from the feet up; a skeleton for every screen; and the 3D timeline in the app's own light look, following all six themes |
 | 3 Dec 2026 | A new logo for the app, browser tab, installed app icon and link preview: Doel in a doctor's coat, with a stethoscope and a medical cross on the sleeve. On phones the logo replaces the moving Doel in the top bar |
 | 3 Dec 2026 | The timeline is now a 3D graph on phones and desktop. Added a web app manifest. Fixed the cut-off "How it works" section on phones and the oversized Bangla titles on the account screens |
