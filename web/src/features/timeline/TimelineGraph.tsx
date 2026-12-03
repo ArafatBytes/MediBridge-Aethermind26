@@ -56,7 +56,7 @@ function StageButton({ label, icon, onClick, text }: StageButtonProps) {
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-black/50 px-2.5 text-sm font-semibold text-ink backdrop-blur-md transition-colors hover:bg-white/15 [&_svg]:size-4"
+      className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line-strong)] bg-[var(--lp-card)] px-2.5 text-sm font-semibold text-ink shadow-1 backdrop-blur-md transition-colors hover:bg-surface [&_svg]:size-4"
     >
       {icon}
       {text && <span className="hidden pe-1 lg:inline">{label}</span>}
@@ -209,7 +209,6 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
   return (
     <div
       ref={shell}
-      data-theme="dark"
       data-graph-full={full || undefined}
       role={full ? 'dialog' : undefined}
       aria-modal={full || undefined}
@@ -218,7 +217,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
       style={stageStyle(palette)}
       className={cn(
         'isolate flex flex-col overflow-hidden text-ink',
-        full ? 'fixed inset-0 z-[80] lg:flex-row' : 'relative rounded-[22px] border border-black/20 shadow-2',
+        full ? 'fixed inset-0 z-[80] lg:flex-row' : 'relative rounded-[22px] border-theme border-[var(--lp-line-strong)]',
       )}
     >
       <div
@@ -247,7 +246,8 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
           >
             {model.nodes.map((node, i) => {
               const isNew = node.id === newId
-              const label = describe(node.record)
+              // Starts with the words on the button, so voice control can use them (WCAG 2.5.3).
+              const label = `${monthYear(node.record.date)} ${t(`timeline.short.${node.type}`)}. ${describe(node.record)}`
               return (
                 <button
                   key={node.id}
@@ -267,14 +267,16 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
                   onKeyDown={(e) => onNodeKey(e, i)}
                   className={cn(
                     'pointer-events-auto absolute left-0 top-0 cursor-pointer rounded-[10px] border px-2 py-1 text-center leading-tight transition-[opacity,background-color,border-color] duration-200',
-                    node.id === litId ? 'border-white/60 bg-black/90' : 'border-white/20 bg-black/65 hover:border-white/50',
+                    node.id === litId
+                      ? 'border-[var(--lp-ink)] bg-surface shadow-2'
+                      : 'border-[var(--lp-line-strong)] bg-[color-mix(in_oklab,var(--mb-surface)_88%,transparent)] shadow-1 hover:border-[var(--lp-ink)]/40',
                     story && !story.has(node.id) && 'opacity-35',
                   )}
                 >
                   <span className="flex items-center justify-center gap-1.5 whitespace-nowrap text-[0.78rem] font-semibold">
                     <RecordGlyph type={node.type} size={11} />
                     {monthYear(node.record.date)}
-                  </span>
+                  </span>{' '}
                   <span className="block whitespace-nowrap text-[0.7rem] text-muted">{t(`timeline.short.${node.type}`)}</span>
                   {isNew && (
                     <span className="mx-auto mt-0.5 flex w-fit items-center gap-1 rounded-full bg-accent-soft px-1.5 py-0.5 text-[0.68rem] font-bold text-accent-strong">
@@ -292,7 +294,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
                 data-label={item.id}
                 aria-hidden
                 className={cn(
-                  'absolute left-0 top-0 max-w-[8rem] truncate rounded-md bg-black/60 px-1.5 text-[0.7rem] font-medium leading-[1.6]',
+                  'absolute left-0 top-0 max-w-[8rem] truncate rounded-md bg-[color-mix(in_oklab,var(--mb-surface)_90%,transparent)] px-1.5 text-[0.7rem] font-medium leading-[1.6]',
                   item.flagged && 'text-[color:var(--stage-flag)]',
                 )}
               >
@@ -310,7 +312,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
         </div>
 
         <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2">
-          <p className="inline-flex min-h-10 items-center gap-2 rounded-[20px] border border-white/15 bg-black/50 px-3 py-1 text-[0.78rem] font-semibold backdrop-blur-md">
+          <p className="inline-flex min-h-10 items-center gap-2 rounded-[20px] border border-[var(--lp-line-strong)] bg-[var(--lp-card)] px-3 py-1 text-[0.78rem] font-semibold shadow-1 backdrop-blur-md">
             <Box className="size-3.5 shrink-0 text-brand" aria-hidden />
             {t('timeline.counts', {
               n: formatNumber(records.length, lang),
@@ -338,7 +340,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
         <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-3">
           <p
             id="timeline-hint"
-            className="flex min-w-0 items-center gap-2 rounded-[18px] border border-white/10 bg-black/50 px-3 py-1.5 text-[0.75rem] leading-snug text-muted backdrop-blur-md"
+            className="flex min-w-0 items-center gap-2 rounded-[18px] border border-[var(--lp-line)] bg-[var(--lp-card)] px-3 py-1.5 text-[0.75rem] leading-snug text-muted backdrop-blur-md"
           >
             <MousePointerClick className="size-3.5 shrink-0" aria-hidden />
             <span>
@@ -372,7 +374,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
 
       <div
         className={cn(
-          'flex flex-col border-t border-white/10 bg-black/40',
+          'flex flex-col border-t border-[var(--lp-line-strong)] bg-[color-mix(in_oklab,var(--mb-surface)_86%,transparent)]',
           full && 'max-h-[42svh] overflow-y-auto lg:max-h-none lg:w-[23rem] lg:border-l lg:border-t-0',
         )}
       >
@@ -407,7 +409,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
                           <button
                             type="button"
                             onClick={() => setPickedId(id)}
-                            className="inline-flex min-h-10 items-center gap-2 rounded-[20px] border border-white/25 px-3 py-1.5 text-start text-sm font-semibold transition-colors hover:bg-white/10"
+                            className="inline-flex min-h-10 items-center gap-2 rounded-[20px] border border-[var(--lp-line-strong)] bg-surface px-3 py-1.5 text-start text-sm font-semibold transition-colors hover:bg-surface-2"
                           >
                             <Link2 className="size-4 shrink-0 text-accent" aria-hidden />
                             {t(key, { type: typeLabel(other.type), date: shortDate(other.date) })}
@@ -428,7 +430,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
           </section>
         )}
         {/* legend, as in Figure 1 */}
-        <div className={cn('border-t border-white/10 px-4 py-3 sm:px-5', full && 'lg:mt-auto')}>
+        <div className={cn('border-t border-[var(--lp-line)] px-4 py-3 sm:px-5', full && 'lg:mt-auto')}>
           <p className="sr-only">{t('timeline.legend')}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[0.82rem]">
             {TYPES.map((type) => (
@@ -446,7 +448,7 @@ export function TimelineGraph({ records, ownerPossessive, newId, onUnavailable }
               {t('timeline.sameMedicine')}
             </li>
             <li className="flex items-center gap-2">
-              <span aria-hidden className="size-3.5 shrink-0 rounded-full border border-white/60 bg-white/10" />
+              <span aria-hidden className="size-3.5 shrink-0 rounded-full border-2 border-brand/40 bg-brand/10" />
               {t('timeline.bubble')}
             </li>
           </ul>

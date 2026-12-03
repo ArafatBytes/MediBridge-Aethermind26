@@ -192,7 +192,7 @@ export function TimelinePage() {
           </div>
 
           {loading ? (
-            <Skeleton className="h-72" />
+            <Skeleton className="h-[500px] rounded-[22px]" />
           ) : visible.length === 0 ? (
             <p className="py-10 text-center text-muted">{t('timeline.noneSelected')}</p>
           ) : graph ? (
