@@ -14,4 +14,4 @@ The design page at `/design#doel` lets you rotate Doel and replay each pose.
 
 ## Logo and app icons
 
-The logo (`web/src/assets/brand/doel-mark.webp`), the browser and installed app icons (`web/public/favicon.ico`, `icon-*.png`, `apple-touch-icon.png`) and the mark in the social preview are Doel's head from `6 Basic.png` on a pale mint background. Like the original, they are AI-generated.
+The MediBridge logo is a medical cross with an amber bridge passing through it, on deep teal. The master is [`web/src/assets/brand/logo.svg`](../web/src/assets/brand/logo.svg); the browser and installed app icons in `web/public/` are rendered from the same shapes. Doel is the guide inside the app and is not used as the logo.

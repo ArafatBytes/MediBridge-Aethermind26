@@ -2,13 +2,13 @@ import { Link } from 'react-router'
 import { useLang } from '@/i18n/useLocalized'
 import { cn } from '@/lib/cn'
 import { useSettings } from '@/state/settings'
-import { DoelMark } from './BrandMark'
+import { LogoMark } from './BrandMark'
 
 export function Wordmark({ to = '/', className }: { to?: string; className?: string }) {
   const lang = useLang()
   return (
     <Link to={to} className={cn('flex min-w-0 items-center gap-2.5 rounded-full', className)} aria-label="MediBridge, মেডিব্রিজ">
-      <DoelMark size={38} />
+      <LogoMark size={38} />
       <span className="flex min-w-0 flex-col leading-none">
         <span className="truncate text-[1.08rem] font-semibold tracking-[-0.01em]" lang="en">
           MediBridge
