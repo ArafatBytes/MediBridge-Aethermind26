@@ -1,36 +1,65 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig, useReducedMotionConfig } from 'motion/react'
-import { lazy, Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { DoelCompanion } from '@/components/brand/doel/DoelCompanion'
+import { lazyPage, fetchScreensWhenIdle } from '@/components/layout/lazyPage'
+import { Screen } from '@/components/layout/Screen'
+import { ShellSkeleton } from '@/components/layout/ScreenSkeleton'
 import { accountDestination, useDemoAccess } from '@/features/account/access'
 import type { AccountMode } from '@/features/account/copy'
 import { joinPath, referralFrom } from '@/features/invite/links'
 import { NotFound } from '@/features/system/NotFound'
-import { PageLoader } from '@/features/system/PageLoader'
 import { useApplySettings } from '@/state/useApplySettings'
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, refetchOnWindowFocus: false } },
 })
 
-const AccountPage = lazy(() => import('@/features/account/AccountPage'))
+const page = {
+  landing: lazyPage(() => import('@/features/landing/LandingPage').then((m) => m.LandingPage)),
+  login: accountPage('login'),
+  register: accountPage('register'),
+  reset: accountPage('reset'),
+  join: lazyPage(() => import('@/features/invite/JoinPage').then((m) => m.JoinPage)),
+  design: lazyPage(() => import('@/features/design/DesignPage').then((m) => m.DesignPage)),
+  shell: lazyPage(() => import('@/components/layout/AppShell').then((m) => m.AppShell)),
+  home: lazyPage(() => import('@/features/home/HomePage').then((m) => m.HomePage)),
+  timeline: lazyPage(() => import('@/features/timeline/TimelinePage').then((m) => m.TimelinePage)),
+  record: lazyPage(() => import('@/features/records/RecordPage').then((m) => m.RecordPage)),
+  explain: lazyPage(() => import('@/features/explain/ExplainPage').then((m) => m.ExplainPage)),
+  family: lazyPage(() => import('@/features/family/FamilyPage').then((m) => m.FamilyPage)),
+  add: lazyPage(() => import('@/features/add/AddRecordPage').then((m) => m.AddRecordPage)),
+  blood: lazyPage(() => import('@/features/blood/BloodHomePage').then((m) => m.BloodHomePage)),
+  request: lazyPage(() => import('@/features/blood/BloodRequestPage').then((m) => m.BloodRequestPage)),
+  pack: lazyPage(() => import('@/features/bridgepack/BridgePackPage').then((m) => m.BridgePackPage)),
+  settings: lazyPage(() => import('@/features/accessibility/AccessibilityPage').then((m) => m.AccessibilityPage)),
+  invite: lazyPage(() => import('@/features/invite/InvitePage').then((m) => m.InvitePage)),
+  shared: lazyPage(() => import('@/features/bridgepack/SharedPackPage').then((m) => m.SharedPackPage)),
+  missing: lazyPage(() => Promise.resolve(NotFound)),
+}
+
+function accountPage(mode: AccountMode) {
+  return lazyPage(() =>
+    import('@/features/account/AccountPage').then(({ default: AccountPage }) => {
+      const Page = () => <AccountPage mode={mode} />
+      return Page
+    }),
+  )
+}
 
 function AccountEntry({ mode }: { mode: AccountMode }) {
   const signedIn = useDemoAccess((s) => s.signedIn)
   const { state, search } = useLocation()
   const referral = referralFrom(search)
   if (signedIn) return <Navigate replace to={referral ? joinPath(referral) : accountDestination(state)} />
-  return (
-    <Suspense fallback={<PageLoader />}>
-      <AccountPage key={mode} mode={mode} />
-    </Suspense>
-  )
+  return <Screen page={page[mode]} shape="account" />
 }
 
 function RootLayout() {
   const reduced = useReducedMotionConfig()
+  useEffect(fetchScreensWhenIdle, [])
   return (
     <DoelCompanion reduced={!!reduced}>
       <Outlet />
@@ -39,80 +68,41 @@ function RootLayout() {
   )
 }
 
-// Every screen is its own chunk, so phones on weak connections only download
-// what they open (plan §5.9).
 const router = createBrowserRouter([
   {
     path: '/',
     Component: RootLayout,
-    HydrateFallback: PageLoader,
     children: [
-      {
-        index: true,
-        lazy: () => import('@/features/landing/LandingPage').then((m) => ({ Component: m.LandingPage })),
-      },
+      { index: true, element: <Screen page={page.landing} shape="landing" /> },
       { path: 'login', element: <AccountEntry mode="login" /> },
       { path: 'register', element: <AccountEntry mode="register" /> },
       { path: 'forgot-password', element: <AccountEntry mode="reset" /> },
-      { path: 'join/:code', lazy: () => import('@/features/invite/JoinPage').then((m) => ({ Component: m.JoinPage })) },
+      { path: 'join/:code', element: <Screen page={page.join} shape="page" /> },
+      { path: 'design', element: <Screen page={page.design} shape="page" /> },
       {
-        path: 'design',
-        lazy: () => import('@/features/design/DesignPage').then((m) => ({ Component: m.DesignPage })),
-      },
-      {
-        // Every in-app screen sits inside the shell (navigation, settings, toasts).
-        lazy: () => import('@/components/layout/AppShell').then((m) => ({ Component: m.AppShell })),
+        // Every in-app screen sits inside the shell (navigation, settings, toasts), which stays put between them.
+        element: (
+          <Suspense key="shell" fallback={<ShellSkeleton shape="home" />}>
+            <page.shell.Page />
+          </Suspense>
+        ),
         children: [
-          { path: 'invite', lazy: () => import('@/features/invite/InvitePage').then((m) => ({ Component: m.InvitePage })) },
-          {
-            path: 'home',
-            lazy: () => import('@/features/home/HomePage').then((m) => ({ Component: m.HomePage })),
-          },
-          {
-            path: 'timeline',
-            lazy: () => import('@/features/timeline/TimelinePage').then((m) => ({ Component: m.TimelinePage })),
-          },
-          {
-            path: 'records/:id',
-            lazy: () => import('@/features/records/RecordPage').then((m) => ({ Component: m.RecordPage })),
-          },
-          {
-            path: 'records/:id/explain',
-            lazy: () => import('@/features/explain/ExplainPage').then((m) => ({ Component: m.ExplainPage })),
-          },
-          {
-            path: 'family',
-            lazy: () => import('@/features/family/FamilyPage').then((m) => ({ Component: m.FamilyPage })),
-          },
-          {
-            path: 'add',
-            lazy: () => import('@/features/add/AddRecordPage').then((m) => ({ Component: m.AddRecordPage })),
-          },
-          {
-            path: 'blood',
-            lazy: () => import('@/features/blood/BloodHomePage').then((m) => ({ Component: m.BloodHomePage })),
-          },
-          {
-            path: 'blood/request',
-            lazy: () => import('@/features/blood/BloodRequestPage').then((m) => ({ Component: m.BloodRequestPage })),
-          },
-          {
-            path: 'bridge-pack',
-            lazy: () => import('@/features/bridgepack/BridgePackPage').then((m) => ({ Component: m.BridgePackPage })),
-          },
-          {
-            path: 'settings/accessibility',
-            lazy: () =>
-              import('@/features/accessibility/AccessibilityPage').then((m) => ({ Component: m.AccessibilityPage })),
-          },
+          { path: 'invite', element: <Screen page={page.invite} shape="invite" /> },
+          { path: 'home', element: <Screen page={page.home} shape="home" /> },
+          { path: 'timeline', element: <Screen page={page.timeline} shape="timeline" /> },
+          { path: 'records/:id', element: <Screen page={page.record} shape="record" /> },
+          { path: 'records/:id/explain', element: <Screen page={page.explain} shape="explain" /> },
+          { path: 'family', element: <Screen page={page.family} shape="family" /> },
+          { path: 'add', element: <Screen page={page.add} shape="add" /> },
+          { path: 'blood', element: <Screen page={page.blood} shape="blood" /> },
+          { path: 'blood/request', element: <Screen page={page.request} shape="request" /> },
+          { path: 'bridge-pack', element: <Screen page={page.pack} shape="pack" /> },
+          { path: 'settings/accessibility', element: <Screen page={page.settings} shape="settings" /> },
         ],
       },
-      {
-        // What a doctor sees after scanning a Bridge Pack's QR code: no app shell (BP-04, BP-05).
-        path: 'share/:token',
-        lazy: () => import('@/features/bridgepack/SharedPackPage').then((m) => ({ Component: m.SharedPackPage })),
-      },
-      { path: '*', Component: NotFound },
+      // What a doctor sees after scanning a Bridge Pack's QR code: no app shell (BP-04, BP-05).
+      { path: 'share/:token', element: <Screen page={page.shared} shape="page" /> },
+      { path: '*', element: <Screen page={page.missing} shape="page" /> },
     ],
   },
 ])

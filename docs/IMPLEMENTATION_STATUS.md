@@ -87,6 +87,11 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 - **Shahed, 45, Chattogram**, and his wife **Nasima**: seven invented records from May 2024 to Oct 2026 (thyroid tests, a dengue stay, an ultrasound, a biopsy result and prescriptions), linked into one story, with three new medicines (Thyrox 50, Angilock 50, Calbo-D).
 - All dates are relative to today, so the demo looks the same on any day.
 
+**Loading and moving between screens**
+- **First load:** Doel, from the mascot library, is drawn line by line from the feet up while his colour rises behind the pen. It is plain HTML and CSS in `web/index.html`, so it shows before any script arrives. It goes once the first screen, its data, the fonts and the 3D Doel are ready and the drawing is finished. Under reduced motion the finished picture is shown instead.
+- **Every screen has a skeleton** shaped like itself (`components/layout/ScreenSkeleton.tsx`). A tap answers at once with that outline and the real screen fades in over it, while the navigation and Doel stay in place. Back and forward show the screen directly and keep the scroll position.
+- After the first screen, the others are fetched quietly in the background, except when the device is saving data.
+
 **App shell**
 - A skip link; the "Prototype · sample data" ribbon; and a sticky top bar with a language toggle, the Accessibility button and the persona switcher.
 - Phones get labelled tabs with a raised Add button. Desktop gets a side rail with a large "Add a record" button. The tabs follow the persona: Rima has five, Nabila three (Blood Bridge, Timeline, Request blood) and Shahed two (Bridge Pack, Timeline). In Simple Mode they give way to one large Home button.
@@ -100,7 +105,7 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 
 The homepage is open to everyone, with a "Log in / Register" button in its navigation bar. It leads to the login screen, which links to registration and a password reset preview. Every account screen carries a notice that login, registration, Google sign-in and password reset are simulated, that no real account is created and that nothing is sent to a server.
 
-Any made-up email and password work, on either screen, and the Google button enters in one tap. No NID number is asked for. The bilingual forms include field validation and a password visibility control, and form entries are discarded. Logging in opens Home; a visitor who followed an in-app link, or pressed "Take the guided tour", continues there. The tab remembers its demo account. Log out is on the homepage and in the persona menu.
+"Demo login" opens the dashboard at once, with the email and password left empty or filled with anything, and the Google button does the same. Registration takes any made-up details. No NID number is asked for. The bilingual forms include field validation and a password visibility control, and form entries are discarded. Logging in opens Home; a visitor who followed an in-app link, or pressed "Take the guided tour", continues there. The tab remembers its demo account. Log out is on the homepage and in the persona menu.
 
 **Blood-network invitations (GRO-04)**
 
@@ -147,11 +152,11 @@ On Invite, staff and volunteers can select a partner organization and activate f
 - Doel's daily tip (DL-02), marked as general advice, not treatment, plus quick actions.
 
 **Screen 1 · Health timeline (`/timeline`)**
-- **Figure 1 as a live 3D graph, on phones and desktop.** Drawn with Three.js on a dark stage. Records keep their shapes in 3D (sphere, cube, octahedron, cone) and spring in along a winding path in date order, where a longer gap in time is a longer step, up to a Today marker (TL-06, TL-07).
+- **Figure 1 as a live 3D graph, on phones and desktop.** Drawn with Three.js on the app's own light studio background, in whichever of the six themes is on. Records keep their shapes in 3D (sphere, cube, octahedron, cone) and spring in along a winding path in date order, where a longer gap in time is a longer step, up to a Today marker (TL-06, TL-07).
   - Each record sits in a glass bubble with the medicines, results, findings or vaccines it holds; results outside their range stand out. Dashed amber arcs link a record to the one it led to (TL-08), and thin threads follow the same medicine from record to record.
   - Pointing at a record, or moving to it with the keyboard, lights up its whole illness story, dims the rest and shows its summary in the panel (TL-09). Choosing it moves the camera close, names what is inside, and offers its connected records and "Open the full record" (TL-10).
   - Drag to turn, pinch or use the buttons to zoom, "Spin", "Show everything" and full screen. On phones the timeline stands upright, newest first, and an up-and-down swipe still scrolls the page.
-  - Every record is a real button in date order, so arrow keys, Enter and screen readers work. Each colour-safe theme has its own bright palette for the dark stage. Under reduced motion nothing spins, springs or flows. The 3D code loads only with this view.
+  - Every record is a real button in date order, so arrow keys, Enter and screen readers work. The shapes use each theme's own record colours. Under reduced motion nothing spins, springs or flows. The 3D code loads only with this view.
 - **List view:** a vertical spine, newest first, grouped by year. Each card shows the summary and its "Led to" link, and a tap opens the record. It is one tap away from the graph, opens first in Simple Mode and at very large text sizes, and replaces the graph on a device without WebGL 2.
 - A person switcher (Abba, Rima, Ayra) kept in the URL (`?p=abba`); type filters using the same shapes, with counts; and the Figure 1 legend.
 - **Trend (TL-13):** HbA1c over time with the target band shaded, a plain-language summary, and a "See the numbers" table.
@@ -267,6 +272,7 @@ On Invite, staff and volunteers can select a partner organization and activate f
 
 | Date | Change |
 |---|---|
+| 3 Dec 2026 | "Demo login" that needs nothing typed; a loading screen on which Doel is drawn from the feet up; a skeleton for every screen; and the 3D timeline in the app's own light look, following all six themes |
 | 3 Dec 2026 | A new logo for the app, browser tab, installed app icon and link preview: Doel in a doctor's coat, with a stethoscope and a medical cross on the sleeve. On phones the logo replaces the moving Doel in the top bar |
 | 3 Dec 2026 | The timeline is now a 3D graph on phones and desktop. Added a web app manifest. Fixed the cut-off "How it works" section on phones and the oversized Bangla titles on the account screens |
 | 3 Dec 2026 | The homepage opens first for everyone, with "Log in / Register" in its navigation bar. Login and registration no longer ask for an NID number, and every account screen says they are simulated |

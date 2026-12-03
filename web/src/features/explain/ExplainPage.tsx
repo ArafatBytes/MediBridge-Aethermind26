@@ -21,9 +21,9 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { DoelPerch } from '@/components/brand/Doel'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { ScreenSkeleton } from '@/components/layout/ScreenSkeleton'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
 import { toast } from '@/components/ui/toast'
 import { usePerson, useRecord, useRecords } from '@/data/hooks'
 import type { LabValue, Localized } from '@/data/types'
@@ -382,17 +382,6 @@ function Facts({ explanation }: { explanation: Explanation }) {
 
 /* ------------------------------------------------------------------ */
 
-function ExplainSkeleton() {
-  return (
-    <div className="space-y-6" aria-hidden>
-      <Skeleton className="h-10 w-40 rounded-full" />
-      <Skeleton className="h-16 w-2/3" />
-      <Skeleton className="h-64 rounded-[32px]" />
-      <Skeleton className="h-72 rounded-lg" />
-    </div>
-  )
-}
-
 /** Screen 2 · A prescription or lab report, explained in plain words and read aloud (EX-01–06). */
 export function ExplainPage() {
   const { id = '' } = useParams()
@@ -424,7 +413,7 @@ export function ExplainPage() {
       ?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
   }, [activeId, player.playing, follow, reduced])
 
-  if (recordQuery.isPending || (record && (!person || !explanation))) return <ExplainSkeleton />
+  if (recordQuery.isPending || (record && (!person || !explanation))) return <ScreenSkeleton shape="explain" />
 
   if (!record || !isExplainable(record) || !explanation || !person) {
     return (
