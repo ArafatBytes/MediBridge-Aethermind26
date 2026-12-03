@@ -16,6 +16,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
+  NormalBlending,
   OctahedronGeometry,
   PerspectiveCamera,
   Points,
@@ -86,12 +87,12 @@ function coreGeometry(type: RecordType): BufferGeometry {
   }
 }
 
-/** A glass bubble: clear in the middle, bright at the rim. */
-function bubbleMaterial(color: string) {
+/** A glass bubble: clear in the middle, coloured at the rim. */
+function bubbleMaterial(color: string, dark: boolean) {
   return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uColor: { value: new Color(color) }, uOpacity: { value: 1 } },
+    uniforms: { uColor: { value: new Color(color) }, uOpacity: { value: 1 }, uFill: { value: dark ? 0.07 : 0.09 }, uRim: { value: dark ? 0.62 : 0.55 } },
     vertexShader: `
       varying vec3 vNormal; varying vec3 vView;
       void main() {
@@ -100,11 +101,11 @@ function bubbleMaterial(color: string) {
         gl_Position = projectionMatrix * p;
       }`,
     fragmentShader: `
-      uniform vec3 uColor; uniform float uOpacity;
+      uniform vec3 uColor; uniform float uOpacity; uniform float uFill; uniform float uRim;
       varying vec3 vNormal; varying vec3 vView;
       void main() {
         float rim = pow(1.0 - abs(dot(normalize(vNormal), normalize(vView))), 2.4);
-        gl_FragColor = vec4(uColor, (0.07 + rim * 0.62) * uOpacity);
+        gl_FragColor = vec4(uColor, (uFill + rim * uRim) * uOpacity);
         #include <colorspace_fragment>
       }`,
   })
@@ -143,11 +144,12 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
 
   const scene = new Scene()
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 120)
+  const ambient = new AmbientLight(0xffffff, 0.75)
   const key = new DirectionalLight(0xffffff, 2.4)
   key.position.set(-4, 7, 8)
   const rim = new DirectionalLight(0x9be5d3, 1.5)
   rim.position.set(6, -3, -6)
-  scene.add(new AmbientLight(0xffffff, 0.75), key, rim)
+  scene.add(ambient, key, rim)
   const glow = glowTexture()
   const raycaster = new Raycaster()
 
@@ -290,6 +292,10 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
     clear()
     model = next
     const now = performance.now()
+    const { dark } = palette
+    // On a light stage the shapes are lit and shaded; on a dark one they also glow.
+    ambient.intensity = dark ? 0.75 : 1.7
+    key.intensity = dark ? 2.4 : 2.1
 
     next.nodes.forEach((node, i) => {
       const group = new Group()
@@ -301,7 +307,7 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
       const coreMaterial = new MeshStandardMaterial({
         color,
         emissive: color,
-        emissiveIntensity: 0.42,
+        emissiveIntensity: dark ? 0.42 : 0.12,
         roughness: 0.28,
         metalness: 0.08,
       })
@@ -310,15 +316,15 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
       if (node.type === 'vax') core.rotation.y = 0.5
       core.userData.id = node.id
       cores.push(core)
-      const halo = new Sprite(new SpriteMaterial({ map: glow, color, blending: AdditiveBlending, depthWrite: false }))
+      const halo = new Sprite(new SpriteMaterial({ map: glow, color, blending: dark ? AdditiveBlending : NormalBlending, depthWrite: false }))
       halo.scale.setScalar(1.35)
-      const glass = bubbleMaterial(color)
+      const glass = bubbleMaterial(color, dark)
       const bubble = new Mesh(new SphereGeometry(node.radius, 48, 32), glass)
       bubble.userData.id = node.id
       bubbles.push(bubble)
       group.add(core, halo, bubble)
       addFade(coreMaterial, 1, owners)
-      addFade(halo.material, 0.55, owners)
+      addFade(halo.material, dark ? 0.55 : 0.34, owners)
       addFade(glass, 1, owners)
 
       node.items.forEach((item, k) => {
@@ -327,7 +333,7 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
         const material = new MeshStandardMaterial({
           color: tint,
           emissive: tint,
-          emissiveIntensity: item.flagged ? 0.55 : 0.25,
+          emissiveIntensity: dark ? (item.flagged ? 0.55 : 0.25) : 0.15,
           roughness: 0.4,
         })
         const shape =
@@ -340,7 +346,7 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
         const thin = new LineBasicMaterial({ color: tint })
         group.add(dot, new Line(new BufferGeometry().setFromPoints([new Vector3(), at]), thin))
         addFade(material, 1, owners)
-        addFade(thin, 0.32, owners)
+        addFade(thin, dark ? 0.32 : 0.5, owners)
         anchors.set(item.id, { group, local: at })
       })
 
@@ -392,7 +398,7 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
       root.add(new Mesh(dashes(curve, 0.023), material))
       addFade(material, 0.92, owners)
       const dots = Array.from({ length: 3 }, () => {
-        const dot = new Mesh(new SphereGeometry(0.055, 14, 10), new MeshBasicMaterial({ color: '#ffffff' }))
+        const dot = new Mesh(new SphereGeometry(0.055, 14, 10), new MeshBasicMaterial({ color: dark ? '#ffffff' : palette.ink }))
         dot.visible = false
         root.add(dot)
         return dot
@@ -404,7 +410,7 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
       const ends = [from, to].map((end) => anchors.get(end.item)!.local.clone().add(groups.get(end.node)!.group.position))
       const material = new LineBasicMaterial({ color: palette.record.rx })
       root.add(new Line(new BufferGeometry().setFromPoints(ends), material))
-      addFade(material, 0.34, [from.node, to.node])
+      addFade(material, dark ? 0.34 : 0.45, [from.node, to.node])
     }
 
     // A quiet field of dots behind it all gives turning its depth.
@@ -417,7 +423,7 @@ export function mountGraph(host: HTMLElement, options: SceneOptions) {
     root.add(
       new Points(
         new BufferGeometry().setAttribute('position', new Float32BufferAttribute(field, 3)),
-        new PointsMaterial({ color: palette.quiet, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.32 }),
+        new PointsMaterial({ color: palette.quiet, size: 1.6, sizeAttenuation: false, transparent: true, opacity: dark ? 0.32 : 0.38 }),
       ),
     )
     scene.add(root)

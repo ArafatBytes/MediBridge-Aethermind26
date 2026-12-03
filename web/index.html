@@ -32,6 +32,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=5" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
     <link rel="manifest" href="/manifest.webmanifest?v=5" />
+    <link rel="preload" as="image" href="/splash.webp" fetchpriority="high" />
     <title>MediBridge · মেডিব্রিজ</title>
     <script>
       // Apply saved accessibility settings before the first paint, so a returning
@@ -53,8 +54,70 @@
         }
       })()
     </script>
+    <style>
+      /* The loading screen: Doel is drawn from the feet up while the app loads. It is plain HTML and CSS, so
+         it shows before any script arrives. state/splash.ts takes it away once the first screen is ready. */
+      #splash {
+        position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 20px;
+        background: radial-gradient(60% 45% at 18% 30%, #d3f0e8, transparent 70%), radial-gradient(50% 45% at 88% 74%, #fdeeda, transparent 70%), #f2f4f3;
+        color: #0d1c1c; transition: opacity 0.45s ease, visibility 0.45s;
+      }
+      #splash.done { opacity: 0; visibility: hidden; }
+      #splash .draw { position: relative; width: min(46vw, 34vh, 250px); aspect-ratio: 87 / 118; }
+      #splash .draw > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #splash img { clip-path: inset(100% 0 0 0); animation: splash-fill 2s 0.5s linear forwards; }
+      #splash svg { overflow: visible; fill: none; stroke: #34334f; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; animation: splash-ink 0.5s 2.2s ease forwards; }
+      #splash path { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; animation: splash-draw var(--t) var(--a) linear forwards; }
+      #splash p { margin: 0; font: 600 22px/1.2 'Geist Variable', system-ui, sans-serif; letter-spacing: -0.01em; }
+      #splash i { display: block; width: 120px; height: 3px; border-radius: 3px; overflow: hidden; background: rgb(11 94 94 / 0.14); }
+      #splash i::after { content: ''; display: block; width: 45%; height: 100%; border-radius: 3px; background: #0b5e5e; animation: splash-wait 1.15s ease-in-out infinite alternate; }
+      @keyframes splash-draw { to { stroke-dashoffset: 0; } }
+      @keyframes splash-fill { to { clip-path: inset(0); } }
+      @keyframes splash-ink { to { opacity: 0; } }
+      @keyframes splash-wait { from { transform: translateX(-60%); } to { transform: translateX(182%); } }
+      [data-theme='dark'] #splash { background: radial-gradient(60% 45% at 18% 30%, #0f3a36, transparent 70%), #0a1414; color: #ecf3f1; }
+      [data-theme='dark'] #splash svg { stroke: #9fd8cf; }
+      [data-theme='dark'] #splash i { background: rgb(236 243 241 / 0.16); }
+      [data-theme='dark'] #splash i::after { background: #2dd4bf; }
+      [data-theme='contrast'] #splash { background: #fff; color: #000; }
+      [data-theme='mono'] #splash { background: #f2f4f3; filter: grayscale(1); }
+      html[data-motion='reduce'] #splash * { animation: none; }
+      html[data-motion='reduce'] #splash img { clip-path: none; }
+      html[data-motion='reduce'] #splash svg { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        html:not([data-motion]) #splash * { animation: none; }
+        html:not([data-motion]) #splash img { clip-path: none; }
+        html:not([data-motion]) #splash svg { display: none; }
+      }
+      @media print { #splash { display: none; } }
+    </style>
   </head>
   <body>
+    <div id="splash" role="status">
+      <div class="draw" aria-hidden="true">
+        <img src="/splash.webp" alt="" width="435" height="590" />
+        <svg viewBox="140 50 870 1180"><path pathLength="1" style="--a:0.00s;--t:1.89s" d="M481 1214Q572 1209 582 1206Q593 1203 599 1197Q605 1192 606 1184Q608 1177 602 1167Q597 1158 585 1151Q574 1145 559 1141Q544 1137 546 1125Q548 1113 552 1105Q556 1097 587 1100Q619 1104 646 1103Q674 1103 675 1106Q677 1110 675 1122Q673 1135 660 1144Q648 1154 645 1160Q642 1167 643 1175Q645 1184 653 1189Q661 1195 695 1200Q730 1206 770 1205Q810 1205 830 1200Q850 1196 856 1188Q862 1181 862 1174Q862 1167 858 1160Q854 1153 846 1147Q839 1141 829 1137Q820 1133 792 1130Q765 1127 763 1123Q762 1120 764 1103Q767 1087 799 1071Q832 1055 856 1035Q880 1016 900 1005Q920 995 931 984Q943 973 959 945Q976 918 982 891Q989 864 986 837Q984 811 972 783Q961 755 945 732Q929 710 905 689Q881 669 872 658Q864 648 865 644Q867 641 889 622Q912 604 921 592Q930 581 941 561Q952 541 957 522Q963 504 964 479Q965 455 963 442Q961 430 954 407Q947 385 934 358Q922 331 908 307Q894 284 870 253Q847 223 815 189Q784 155 768 142Q753 130 728 116Q703 102 687 96Q671 90 651 85Q632 80 572 72"/><path pathLength="1" style="--a:0.00s;--t:1.89s" d="M481 1214Q421 1206 413 1200Q405 1195 403 1189Q401 1184 405 1170Q410 1157 419 1149Q429 1141 442 1134Q455 1128 462 1104Q470 1080 469 1077Q469 1075 453 1068Q438 1062 410 1074Q383 1087 352 1097Q321 1108 297 1113Q273 1118 252 1118Q232 1119 214 1115Q196 1111 185 1104Q174 1098 168 1090Q162 1082 160 1068Q158 1054 164 1036Q171 1019 187 1002Q204 985 223 975Q242 965 273 956Q305 948 306 917Q308 887 315 862Q323 838 332 818Q342 799 361 770Q381 742 398 724Q416 706 429 695Q443 685 446 676Q449 667 426 652Q404 637 382 616Q360 595 346 574Q332 553 325 536Q319 520 316 491Q313 463 317 441Q321 420 334 389Q347 358 364 334Q381 310 380 307Q380 304 366 301Q353 298 346 292Q339 287 337 283Q336 280 337 270Q338 261 349 244Q360 228 375 215Q390 202 410 190Q431 179 454 171Q477 163 464 152Q451 141 447 134Q443 127 443 118Q444 109 451 100Q458 92 467 87Q476 82 488 78Q501 75 572 72"/><path pathLength="1" style="--a:0.00s;--t:0.28s" d="M481 1214Q540 1213 564 1209Q588 1205 595 1200Q603 1195 605 1186Q608 1177 604 1169Q601 1162 595 1157Q589 1152 566 1144Q544 1137 547 1117Q551 1097 474 1076"/><path pathLength="1" style="--a:0.00s;--t:0.28s" d="M481 1214Q421 1206 413 1201Q406 1196 403 1190Q401 1184 405 1170Q410 1157 419 1149Q429 1141 442 1134Q455 1128 462 1103Q470 1078 474 1076"/><path pathLength="1" style="--a:0.02s;--t:0.28s" d="M732 1206Q832 1202 841 1198Q851 1195 856 1188Q862 1181 860 1170Q859 1160 849 1150Q839 1141 820 1135Q802 1129 783 1128Q765 1127 763 1125Q762 1124 765 1086"/><path pathLength="1" style="--a:0.02s;--t:0.28s" d="M732 1206Q661 1195 653 1189Q645 1184 644 1173Q643 1163 649 1155Q655 1147 663 1142Q672 1137 675 1120Q678 1103 765 1086"/><path pathLength="1" style="--a:0.19s;--t:0.64s" d="M619 1104Q710 1098 748 1087Q787 1077 820 1058Q854 1039 868 1025Q883 1012 894 997Q905 983 919 952Q933 922 936 896Q940 871 938 870Q936 870 932 877Q928 884 919 892Q910 900 901 903Q893 907 881 907Q870 908 859 904Q848 900 840 893Q832 886 825 870Q818 854 819 842Q820 830 825 819Q831 808 837 802Q843 796 854 789Q866 783 866 763Q867 743 862 720"/><path pathLength="1" style="--a:0.19s;--t:0.64s" d="M619 1104Q555 1097 516 1087Q478 1077 451 1064Q425 1052 414 1044Q404 1037 402 1033Q400 1030 416 1029Q432 1028 446 1024Q460 1021 475 1014Q491 1007 506 996Q522 986 546 960Q571 934 580 919Q590 904 601 878Q613 852 614 852Q616 853 618 871Q621 889 624 894Q627 900 632 903Q638 907 644 919Q650 931 659 942Q669 954 670 965Q671 976 675 979Q680 983 686 983Q692 984 708 978Q724 972 728 967Q732 962 731 956Q730 950 725 947Q721 944 711 946Q701 948 696 945Q691 943 681 932Q672 921 666 908Q660 896 661 890Q662 884 657 872Q653 861 653 852Q654 844 659 835Q665 827 671 824Q678 821 684 821Q691 821 699 824Q707 828 713 834Q719 840 722 847Q726 854 731 856Q737 859 741 865Q746 871 754 893Q762 916 761 921Q761 927 755 933Q749 940 750 946Q751 952 755 955Q759 958 764 958Q769 958 781 952Q793 947 797 941Q802 935 801 929Q801 924 792 918Q784 912 780 897Q777 882 770 877Q764 873 761 867Q759 861 759 850Q760 840 755 831Q751 823 735 808Q720 794 710 790Q700 786 688 785Q676 784 670 771Q664 759 697 770Q731 782 757 782Q783 782 793 779Q803 776 815 769Q827 762 862 720"/><path pathLength="1" style="--a:0.25s;--t:0.28s" d="M160 1066Q183 1042 201 1029Q219 1017 239 1007Q260 997 284 989Q308 981 309 979Q311 977 302 953"/><path pathLength="1" style="--a:0.25s;--t:0.28s" d="M160 1066Q160 1046 165 1034Q170 1022 185 1005Q200 989 223 976Q247 964 302 953"/><path pathLength="1" style="--a:0.31s;--t:0.57s" d="M410 1028Q350 1026 329 1005Q308 985 306 955Q304 925 308 887Q312 850 331 810Q350 770 375 741Q400 712 446 682"/><path pathLength="1" style="--a:0.31s;--t:0.57s" d="M410 1028Q480 1024 520 987Q560 950 581 915Q602 880 611 840Q620 800 619 772Q618 745 599 725Q580 705 500 684"/><path pathLength="1" style="--a:0.39s;--t:0.39s" d="M355 980Q382 977 394 971Q407 966 420 957Q433 948 447 934Q462 920 469 923Q477 926 487 925Q498 925 508 920Q519 915 530 905Q541 896 556 874Q572 853 580 834Q588 815 590 797Q592 779 582 744"/><path pathLength="1" style="--a:0.39s;--t:0.39s" d="M355 980Q336 969 333 962Q331 956 331 947Q331 939 336 922Q342 906 352 891Q363 876 369 870Q375 865 386 872Q398 879 405 878Q413 878 424 873Q436 868 450 856Q464 845 474 831Q485 818 499 816Q513 815 527 806Q542 798 552 787Q562 776 569 761Q577 746 582 744"/><path pathLength="1" style="--a:0.51s;--t:0.28s" d="M870 906Q895 905 905 900Q916 895 924 885Q933 876 936 866Q940 856 939 843Q939 831 934 820Q929 810 919 801Q910 793 890 786"/><path pathLength="1" style="--a:0.51s;--t:0.28s" d="M870 906Q850 899 840 890Q831 882 826 871Q821 861 820 848Q820 836 823 826Q827 816 835 806Q844 797 854 792Q865 787 890 786"/><path pathLength="1" style="--a:0.52s;--t:0.42s" d="M634 902Q660 888 656 876Q652 865 651 857Q651 849 654 841Q657 833 664 827Q672 821 681 820Q690 819 698 822Q706 825 713 831Q720 838 726 847Q732 857 745 850Q758 843 754 833Q750 824 737 811Q725 799 713 793Q701 788 689 787Q677 787 665 768Q654 749 643 735Q632 721 633 717Q635 714 650 720Q666 726 686 730Q706 735 735 735Q764 735 779 730Q794 726 804 720Q814 714 830 696Q846 678 851 685Q856 692 860 705Q865 719 867 750Q869 782 884 785Q899 788 902 787Q905 786 905 766Q906 747 903 732Q901 718 894 699Q887 681 861 647"/><path pathLength="1" style="--a:0.52s;--t:0.42s" d="M634 902Q627 897 623 886Q619 876 618 860Q618 845 628 824Q638 803 622 775Q606 747 587 727Q568 707 549 694Q531 682 512 676Q494 670 482 670Q471 671 459 676Q448 681 446 678Q445 676 447 671Q449 667 461 659Q473 651 490 649Q507 648 562 662Q618 676 665 678Q713 681 752 676Q792 671 861 647"/><path pathLength="1" style="--a:0.59s;--t:0.28s" d="M856 862Q868 857 865 847Q863 837 865 831Q867 825 871 820Q876 816 885 814Q895 813 900 815Q905 818 910 824Q916 831 920 828Q924 826 917 816Q910 806 894 799"/><path pathLength="1" style="--a:0.59s;--t:0.28s" d="M856 862Q849 849 849 839Q849 829 851 824Q853 819 863 810Q873 801 894 799"/><path pathLength="1" style="--a:1.10s;--t:0.41s" d="M541 553Q585 549 596 544Q608 540 618 533Q629 526 643 509Q657 492 665 469Q673 446 672 420Q671 394 659 370Q648 346 632 332Q617 318 577 305"/><path pathLength="1" style="--a:1.10s;--t:0.41s" d="M541 553Q500 538 482 521Q464 504 455 485Q447 467 446 441Q446 415 453 394Q461 373 476 353Q492 334 511 322Q531 311 577 305"/><path pathLength="1" style="--a:1.14s;--t:0.28s" d="M736 531Q770 529 783 521Q797 513 812 494Q828 475 834 461Q840 447 836 438Q833 430 822 421Q811 412 798 407Q786 402 760 399"/><path pathLength="1" style="--a:1.14s;--t:0.28s" d="M736 531Q712 522 701 513Q691 504 685 495Q679 486 677 477Q676 468 680 458Q684 448 695 433Q706 419 720 410Q734 402 760 399"/><path pathLength="1" style="--a:1.16s;--t:0.28s" d="M590 516Q564 513 551 506Q539 500 528 488Q518 476 512 457Q507 439 508 425Q510 411 518 394Q527 378 539 367Q552 356 581 346"/><path pathLength="1" style="--a:1.16s;--t:0.28s" d="M590 516Q621 507 634 495Q647 484 654 469Q661 455 662 436Q664 418 659 403Q655 388 644 375Q633 362 619 355Q605 348 581 346"/><path pathLength="1" style="--a:1.17s;--t:0.28s" d="M574 513Q603 512 616 505Q630 499 641 486Q652 473 657 456Q662 440 661 425Q661 411 654 395Q648 380 636 369Q624 358 593 348"/><path pathLength="1" style="--a:1.17s;--t:0.28s" d="M574 513Q548 504 536 493Q524 482 517 467Q511 452 510 437Q510 422 515 406Q521 390 531 378Q541 366 554 358Q567 351 593 348"/><path pathLength="1" style="--a:1.21s;--t:0.28s" d="M734 487Q775 481 800 467Q825 453 826 448"/><path pathLength="1" style="--a:1.21s;--t:0.28s" d="M734 487Q720 484 719 482Q718 480 733 480Q748 481 757 479Q766 477 826 448"/><path pathLength="1" style="--a:1.21s;--t:0.37s" d="M874 486Q900 483 911 474Q923 465 929 449Q935 434 934 413Q934 392 927 371Q921 351 907 328Q894 305 880 291Q866 277 835 264"/><path pathLength="1" style="--a:1.21s;--t:0.37s" d="M874 486Q844 475 839 469Q835 464 838 459Q841 455 854 456Q867 458 873 455Q880 453 889 441Q899 430 901 420Q904 410 903 396Q903 382 898 367Q894 353 887 342Q881 332 873 324Q865 316 854 310Q844 305 833 304Q823 304 817 306Q811 309 804 317Q797 325 794 335Q791 346 791 357Q791 369 795 386Q799 403 797 402Q795 402 786 378Q778 355 778 336Q778 318 784 301Q791 285 801 276Q811 268 835 264"/><path pathLength="1" style="--a:1.26s;--t:0.28s" d="M853 456Q874 454 883 446Q892 439 896 427Q901 416 901 403Q902 390 899 376Q896 363 888 349Q881 335 871 325Q862 316 839 306"/><path pathLength="1" style="--a:1.26s;--t:0.28s" d="M853 456Q842 452 841 445Q840 439 835 432Q831 426 818 416Q805 407 799 388Q793 369 793 354Q794 340 798 330Q802 320 809 314Q817 308 839 306"/><path pathLength="1" style="--a:1.33s;--t:0.28s" d="M616 412Q600 408 594 400Q588 392 588 384Q589 376 603 365"/><path pathLength="1" style="--a:1.33s;--t:0.28s" d="M616 412Q631 402 632 394Q634 386 629 378Q624 370 603 365"/><path pathLength="1" style="--a:1.34s;--t:0.28s" d="M611 410Q624 407 628 401Q632 395 630 386Q629 378 613 367"/><path pathLength="1" style="--a:1.34s;--t:0.28s" d="M611 410Q593 399 591 391Q589 383 592 376Q596 370 613 367"/><path pathLength="1" style="--a:1.42s;--t:0.28s" d="M846 357Q831 354 825 347Q820 341 819 334Q819 328 831 317"/><path pathLength="1" style="--a:1.42s;--t:0.28s" d="M846 357Q855 350 855 342Q856 335 850 327Q844 320 831 317"/><path pathLength="1" style="--a:1.43s;--t:0.28s" d="M837 355Q850 353 852 346Q855 339 853 334Q851 329 836 319"/><path pathLength="1" style="--a:1.43s;--t:0.28s" d="M837 355Q824 345 822 341Q821 338 822 331Q823 324 836 319"/><path pathLength="1" style="--a:1.52s;--t:0.28s" d="M400 300Q460 240 560 203"/><path pathLength="1" style="--a:1.74s;--t:0.28s" d="M500 165Q560 155 612 150"/></svg>
+      </div>
+      <p lang="en">MediBridge</p>
+      <i aria-hidden="true"></i>
+    </div>
+    <script>
+      // While the loading screen is up, keys must not reach the page forming behind it.
+      ;(function () {
+        var splash = document.getElementById('splash')
+        function hold(e) {
+          if (!splash.isConnected || splash.className) removeEventListener('keydown', hold, true)
+          else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.indexOf('F') !== 0) {
+            e.preventDefault()
+            e.stopImmediatePropagation()
+          }
+        }
+        addEventListener('keydown', hold, true)
+        // Never a dead end: whatever happens, the page is shown.
+        setTimeout(function () { splash.className = 'done' }, 15000)
+      })()
+    </script>
+    <noscript><style>#splash { display: none; }</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

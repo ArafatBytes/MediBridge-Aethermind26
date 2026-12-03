@@ -6,6 +6,7 @@ import { useLang } from '@/i18n/useLocalized'
 import { useSettings } from '@/state/settings'
 import { DirectDoel, RegisterPerch, type DoelCommand, type DoelPose, type DoelProp, type Perch } from './perches'
 import type { DoelController } from './scene'
+import { markCompanionReady } from '@/state/splash'
 import { Doel } from '../Doel'
 import './doel.css'
 
@@ -15,7 +16,8 @@ function exposed({ element }: Perch) {
   if (!rect.width || !rect.height) return false
   const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2
   if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) return false
-  const top = document.elementFromPoint(x, y)
+  // The loading screen covers everything for a moment; his place is under it.
+  const top = document.elementsFromPoint(x, y).find((el) => !el.closest('#splash')) ?? null
   return element.contains(top) || !!top?.closest('.doel-dock')
 }
 
@@ -150,6 +152,9 @@ export function DoelCompanion({ children, reduced }: { children: ReactNode; redu
     controller.current?.front()
   }, [pathname])
   useEffect(() => () => clearTimeout(replyTimer.current), [])
+  useEffect(() => {
+    if (status !== 'loading') markCompanionReady()
+  }, [status])
 
   const direct = useCallback(
     (command: DoelCommand) => {

@@ -194,6 +194,31 @@ html[data-focus-mode='true'] [data-secondary] {
   display: none !important;
 }
 
+/* Loading outlines: a soft sheen passes over them. A screen that arrives fades in over its outline. */
+.mb-skeleton {
+  background: linear-gradient(100deg, transparent 30%, var(--mb-skeleton-sheen) 50%, transparent 70%) 0 0 / 250% 100%
+    color-mix(in oklab, var(--mb-brand) 14%, var(--mb-surface));
+  --mb-skeleton-sheen: color-mix(in oklab, var(--mb-surface) 75%, transparent);
+  animation: mb-sheen 1.5s ease-in-out infinite;
+}
+[data-theme='dark'] .mb-skeleton {
+  --mb-skeleton-sheen: rgb(236 243 241 / 0.07);
+}
+[data-theme='contrast'] .mb-skeleton {
+  background: #d9d9d9;
+}
+@keyframes mb-sheen {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+.mb-arrive {
+  animation: mb-fade-in 240ms ease-out;
+}
+
 /* Sheets: rise from the bottom on phones, slide from the side on larger screens. */
 @keyframes mb-sheet-up {
   from {

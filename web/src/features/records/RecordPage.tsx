@@ -16,7 +16,7 @@ import { DoelPerch } from '@/components/brand/Doel'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { ScreenSkeleton } from '@/components/layout/ScreenSkeleton'
 import { toast } from '@/components/ui/toast'
 import { usePeople, useRecord, useRecords } from '@/data/hooks'
 import type { HealthRecord, LabValue, Medicine } from '@/data/types'
@@ -143,12 +143,7 @@ export function RecordPage() {
   const [remindersOn, setRemindersOn] = useState(false)
 
   if (recordQuery.isPending) {
-    return (
-      <div className="space-y-4" aria-hidden>
-        <Skeleton className="h-10 w-48" />
-        <Skeleton className="h-96" />
-      </div>
-    )
+    return <ScreenSkeleton shape="record" />
   }
 
   const record = recordQuery.data
