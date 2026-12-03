@@ -49,8 +49,9 @@
 }
 .doel-dock[hidden], body:has([data-graph-full]) .doel-dock { display: none; }
 html[data-focus-mode='true'] .doel-dock { width: 64px; bottom: 12px; }
+/* Inside the app on phones and tablets the corner belongs to the content: there Doel appears in the page. */
 @media (max-width: 63.99rem) {
-  body:has(#main + nav, nav.fixed.bottom-0) .doel-dock { bottom: calc(6.75rem + env(safe-area-inset-bottom)); }
+  body:has([data-app-bar]) .doel-dock { display: none; }
 }
 .doel-rail { align-self: center; margin-top: auto; }
 .doel-rail:not(:has(.doel-mount)) > img { visibility: hidden; }
@@ -75,7 +76,7 @@ html[data-focus-mode='true'] .doel-dock { width: 64px; bottom: 12px; }
 .doel-heart svg { width: 58%; height: 58%; fill: currentColor; }
 .doel-controls svg { width: 16px; height: 16px; flex-shrink: 0; }
 .doel-controls button:nth-child(2) { padding-inline: 13px; }
-html[data-theme='mono'] :is(.doel, .doel-viewport) { filter: grayscale(1); }
+html[data-theme='mono'] :is(.doel, .doel-viewport, .brand-logo) { filter: grayscale(1); }
 @media print { .doel-perch, .doel-dock, .doel-controls, .doel-mount { display: none !important; } }
 
 .doel-hero-grid { display: grid; align-items: center; gap: 26px; }

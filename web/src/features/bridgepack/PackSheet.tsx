@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, BadgeCheck, CircleCheck, FlaskConical, Info, TriangleAlert } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DoelMark } from '@/components/brand/BrandMark'
+import { LogoMark } from '@/components/brand/BrandMark'
 import { RecordGlyph } from '@/components/glyphs/RecordGlyph'
 import { Skeleton } from '@/components/ui/Skeleton'
 import type { HealthRecord, LabValue, Lang, Person } from '@/data/types'
@@ -123,7 +123,7 @@ export function PackSheet({ person, records, purpose, lang, now }: PackSheetProp
     <article lang={lang} aria-labelledby={titleId} className={cn('bp-sheet @container space-y-6 text-[0.92rem] leading-[1.6] text-ink', SHEET)}>
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-2 border-ink pb-4">
         <div className="flex min-w-0 items-center gap-3">
-          <DoelMark size={44} />
+          <LogoMark size={44} />
           <div className="min-w-0">
             <h2 id={titleId} className="lp-display text-[calc(1.75rem*var(--lp-damp))]">
               {t('pack.sheet.name')}

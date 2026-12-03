@@ -2,7 +2,7 @@ import { CodeXml } from 'lucide-react'
 import { animate, useInView, useReducedMotionConfig } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { DoelMark } from '@/components/brand/BrandMark'
+import { LogoMark } from '@/components/brand/BrandMark'
 import { DoelPerch } from '@/components/brand/Doel'
 import type { Localized } from '@/data/types'
 import { useLang, useLocalized } from '@/i18n/useLocalized'
@@ -116,7 +116,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[76rem] gap-10 border-t border-[var(--lp-line)] pt-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <div className="flex items-center gap-2.5">
-            <DoelMark size={38} />
+            <LogoMark size={38} />
             <span className="text-[1.08rem] font-semibold" lang="en">
               MediBridge
             </span>

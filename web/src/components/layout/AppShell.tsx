@@ -103,13 +103,10 @@ function PrototypeNote({ className }: { className?: string }) {
 function TopBar({ home, onOpenAccessibility }: { home: string; onOpenAccessibility: () => void }) {
   const { t } = useTranslation()
   return (
-    <header data-secondary className="sticky top-0 z-30 px-3 pt-2 sm:px-6 sm:pt-3">
+    <header data-secondary data-app-bar className="sticky top-0 z-30 px-3 pt-2 sm:px-6 sm:pt-3">
       <PrototypeNote className="pb-2 lg:hidden" />
       <div className="lp-glass mx-auto flex min-h-14 max-w-5xl items-center gap-2 rounded-full py-1.5 ps-3 pe-1.5">
-        <div className="me-auto flex min-w-0 items-center gap-1.5 lg:hidden">
-          <DoelPerch kind="navigation" size={48} />
-          <Wordmark to={home} className="min-h-11 min-w-6 [&>img]:hidden" />
-        </div>
+        <Wordmark to={home} className="me-auto min-h-11 lg:hidden" />
         <PrototypeNote className="me-auto hidden rounded-full bg-accent-soft px-3 py-1.5 lg:flex" />
         <AccessibilityExtras />
         <LangToggle className="shrink-0" />
