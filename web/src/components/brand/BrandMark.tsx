@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import logo from '@/assets/brand/logo.webp'
 import { cn } from '@/lib/cn'
 
-/** The logo: the 3D Doel, full figure with stethoscope and prescription, in front of a medical cross. */
+/** The logo: Doel in a doctor's coat with a stethoscope, from the mascot library (see Assets/README.md). */
 export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
     <img

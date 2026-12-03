@@ -14,4 +14,4 @@ The design page at `/design#doel` lets you rotate Doel and replay each pose.
 
 ## Logo and app icons
 
-The MediBridge logo is the full figure of the 3D Doel, with the stethoscope and the prescription clipboard, in front of a teal medical cross on a white tile. It is rendered from the [Doel model](../web/src/assets/doel/doel.glb) in its resting pose. The app uses `web/src/assets/brand/logo.webp`; the browser and installed app icons are in `web/public/`.
+The MediBridge logo is Doel in a doctor's coat, with his stethoscope and a medical cross on the sleeve, on a pale mint background. It is `7 Basic 2.png` with the coat and cross drawn over it as SVG, so like the original it is AI-generated art. The app uses `web/src/assets/brand/logo.webp`; the browser and installed app icons are in `web/public/`.
