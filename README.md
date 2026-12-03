@@ -109,7 +109,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 
 **Other media**
 
-- The logo and app icons (a medical cross with a bridge through it) were drawn as SVG with Claude Code; the PNG and ICO sizes are rendered from that SVG.
+- The logo and app icons (a doel with a medical cross on its breast) were drawn as SVG with Claude Code; the PNG and ICO sizes are rendered from that SVG.
 - The demo Google sign-in button uses the official locally bundled mark. [Google Identity branding guidelines](https://developers.google.com/identity/branding-guidelines)
 - The social preview image (`web/public/og.png`) was drawn as an HTML page with the logo, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
 - The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.

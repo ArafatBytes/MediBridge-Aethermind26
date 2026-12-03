@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import logo from '@/assets/brand/logo.svg'
 import { cn } from '@/lib/cn'
 
-/** The logo: a medical cross with a bridge passing through it. Doel is the guide inside the app, not the logo. */
+/** The logo: a doel in its own dark-and-light markings, with a medical cross on its breast. The 3D Doel is the guide inside the app. */
 export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
     <img

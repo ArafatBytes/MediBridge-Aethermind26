@@ -36,7 +36,7 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 | 8 | Check Daktarbhai and access to the national health record | 👥 | |
 | 9 | Find a doctor to review the rule tables | 👥 | |
 | 10 | Design sprint: principles, style tile, wireframes | ✅ | The style tile lives in code at `/design` (the Shetu design system). Paper or Figma wireframes are optional. |
-| 11 | Doel and its poses | ✅ | Doel is the in-app guide. The logo and app icons are a separate mark: a medical cross with a bridge through it. The interactive 3D companion has six poses on `/design#doel`. |
+| 11 | Doel and its poses | ✅ | Doel is the in-app guide. The logo and app icons are a separate flat mark: a doel with a medical cross on its breast. The interactive 3D companion has six poses on `/design#doel`. |
 | 12 | Frontend scaffold: Vite, React, TypeScript, tokens, themes, i18n, fonts, routing, lint | ✅ | Exit criterion met: the theme switcher restyles the whole page |
 | 13 | Hand-written mock data for the invented family (matches Figure 1) | ✅ | Behind a `DataSource` interface, so Supabase can replace it on 11 Dec without touching screens |
 
@@ -267,7 +267,7 @@ On Invite, staff and volunteers can select a partner organization and activate f
 
 | Date | Change |
 |---|---|
-| 3 Dec 2026 | A new logo for the app, browser tab, installed app icon and link preview: a medical cross with a bridge through it. On phones it replaces Doel in the top bar |
+| 3 Dec 2026 | A new logo for the app, browser tab, installed app icon and link preview: a flat doel emblem with a medical cross on its breast. On phones it replaces the 3D Doel in the top bar |
 | 3 Dec 2026 | The timeline is now a 3D graph on phones and desktop. Added a web app manifest. Fixed the cut-off "How it works" section on phones and the oversized Bangla titles on the account screens |
 | 3 Dec 2026 | The homepage opens first for everyone, with "Log in / Register" in its navigation bar. Login and registration no longer ask for an NID number, and every account screen says they are simulated |
 | 2 Dec 2026 | Integrated the interactive 3D Doel model, its page-specific poses and accessories, and the pose viewer on the design page. |
