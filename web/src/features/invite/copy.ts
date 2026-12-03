@@ -4,14 +4,14 @@ const L = (bn: string, en: string): Localized => ({ bn, en })
 
 export const INVITE = {
   from: L('ব্লাড ব্রিজের দোয়েল বলছি', 'A note from Doel at Blood Bridge'),
-  title: L('আমাদের রক্তের নেটওয়ার্ক বড় করতে পাশে থাকবেন?', 'Will you help me grow our blood network?'),
+  title: L('পরিবারগুলোকে যাচাই করা রক্তদাতা পেতে সাহায্য করবেন?', 'Will you help families find donors they can trace?'),
   story: L(
-    'পরিচিত কাউকে আমন্ত্রণ জানান। কোনো পরিবারের রক্তের প্রয়োজন হলে খবরটি আরও একজনের কাছে পৌঁছাতে পারে।',
-    'Invite someone you know. When a family needs blood, that’s one more person who can help spread the word.',
+    'রক্তের দরকারে অনেক পরিবারকে শেষ মুহূর্তে অচেনা কারও ওপর ভরসা করতে হয়। পরিচিত কাউকে ব্লাড ব্রিজে আমন্ত্রণ জানান। রক্ত দেওয়া আর চাওয়া, দুটোই বিনামূল্যে।',
+    'Many families have to rely on a stranger found at the last minute. Invite someone you know to Blood Bridge. Giving and requesting blood are both free.',
   ),
   bar: L(
-    'দোয়েল বলছি। রক্তের নেটওয়ার্কে একজন বন্ধুকে আমন্ত্রণ জানাবেন?',
-    'Doel here. Will you invite a friend to our blood network?',
+    'দোয়েল বলছি। ব্লাড ব্রিজ সবার জন্য ফ্রি। একজন বন্ধুকে আমন্ত্রণ জানাবেন?',
+    'Doel here. Blood Bridge is free for everyone. Will you invite a friend?',
   ),
   barLink: L('আমন্ত্রণ জানান', 'Invite a friend'),
   month: L('এই মাসের আমন্ত্রণ', 'Your invitations this month'),

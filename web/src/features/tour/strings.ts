@@ -23,7 +23,7 @@ export const tourBn = {
   steps: {
     home: {
       title: 'রিমার সকাল',
-      body: 'রিমা থাকেন ঢাকায়, আব্বা রংপুরে। এক স্ক্রিনেই তিনি জানতে পারেন আব্বার দিন কেমন যাচ্ছে।',
+      body: 'রিমা থাকেন ঢাকায়, তাঁর আব্বা রংপুরে। আব্বার ডায়াবেটিস। দূরে থেকেও রিমা দেখতে পান, আব্বা ওষুধ খেয়েছেন কি না।',
       hints: [
         'ওপরে দেখুন, গত রাতের ওষুধ বাদ পড়েছে।',
         'আব্বার আজকের ওষুধগুলো দেখুন।',
@@ -37,7 +37,7 @@ export const tourBn = {
     },
     timeline: {
       title: 'স্বাস্থ্য টাইমলাইন',
-      body: 'আব্বার সব কাগজ তারিখ অনুযায়ী সাজানো। প্রতিটি ধরনের রেকর্ডের নিজস্ব আকার আছে।',
+      body: 'আব্বার ছড়ানো কাগজগুলো এখন তারিখ ধরে এক টাইমলাইনে। কোন রিপোর্ট থেকে কোন প্রেসক্রিপশন এল, তা-ও দেখা যায়।',
       hints: ['কোনো রেকর্ডে মাউস রাখুন বা চাপুন, তার সঙ্গে সংযুক্ত রেকর্ডগুলো উজ্জ্বল হয়ে উঠবে।', 'নিচে রক্তের শর্করার ধারা দেখুন।'],
     },
     record: {
@@ -50,11 +50,11 @@ export const tourBn = {
     },
     explain: {
       title: 'সহজ বাংলায় ব্যাখ্যা',
-      body: 'প্রেসক্রিপশনটি সহজ বাংলায় বোঝানো হয়, পড়েও শোনানো হয়। প্রতিটি বাক্য কোন তথ্য থেকে এসেছে, তা-ও দেখা যায়।',
+      body: 'আব্বা প্রেসক্রিপশন পড়তে পারেন না। তাই এটি সহজ বাংলায় বোঝানো হয়, পড়েও শোনানো হয়। প্রতিটি বাক্য কোন তথ্য থেকে এসেছে, তা-ও দেখা যায়।',
       hints: ['“{{listen}}” চাপুন।', 'বাক্যের নম্বর ধরে নিচের তথ্যগুলো মিলিয়ে দেখুন।'],
     },
     family: {
-      title: 'পরিবার, এক জায়গায়',
+      title: 'দূরে থেকেও পরিবারের যত্ন',
       body: 'কে ওষুধ খেয়েছেন আর কে কী দেখতে পারেন, সব এক নজরে। আব্বা নিজের ফোনে টিক দিলে রিমার ফোনে তা দেখা যায়।',
       hints: [
         'গত রাতের ডোজে “{{late}}” চাপুন।',
@@ -63,19 +63,19 @@ export const tourBn = {
       ],
     },
     blood: {
-      title: 'এক মিনিটে রক্তের খোঁজ',
-      body: 'চারটি ছোট ধাপ, পাশে সময় গোনার ঘড়ি। প্রতিটি দাতার কার্ডে লেখা থাকে, তাঁর তথ্য কীভাবে যাচাই করা হয়েছে।',
+      title: 'রক্ত কোথা থেকে আসছে',
+      body: 'এক মিনিটেই রক্তের অনুরোধ করা যায়। প্রতিটি দাতার কার্ডে থাকে তাঁর রক্তের গ্রুপ, শেষ রক্তদান আর স্ক্রিনিংয়ের উত্তর।',
       hints: ['অনুরোধটি পূরণ করে দাতা খুঁজুন।', 'কোনো দাতার কার্ড খুলে দেখুন।'],
     },
     access: {
-      title: 'অ্যাপ নিজেই বদলে যায়',
-      body: 'সেটিং বদলালেই পুরো অ্যাপ সঙ্গে সঙ্গে বদলে যায়। কোনো তথ্য শুধু রঙ দিয়ে বলা হয় না।',
+      title: 'যাঁর যেভাবে সুবিধা',
+      body: 'বয়স্ক মানুষ, চোখে কম দেখেন বা পড়তে পারেন না এমন মানুষও যেন নিজের স্বাস্থ্যের কথা বোঝেন। সেটিং বদলালে পুরো অ্যাপ বদলে যায়।',
       hints: ['“{{theme}}” বদলান।', '“{{textSize}}” বড় করুন।', '“{{simple}}” চালু করে দেখুন।'],
     },
   },
   closing: {
     title: 'মূল গল্পটা এখানেই শেষ',
-    body: 'কাগজের প্রেসক্রিপশন থেকে শুরু করে পরিবারের সবার খোঁজ রাখা পর্যন্ত। দেখার আরও কিছু আছে।',
+    body: 'কাগজ থেকে টাইমলাইন, জটিল থেকে সহজ, একা থেকে পরিবার: এই তিনটি সেতুই মেডিব্রিজ। দেখার আরও কিছু আছে।',
     more: 'আরও যা দেখতে পারেন',
     nabila: 'নাবিলা, একজন রক্তদাতা',
     shahed: 'শাহেদ, ডাক্তারের জন্য ব্রিজ প্যাক নিয়ে',
@@ -104,7 +104,7 @@ export const tourEn: typeof tourBn = {
   steps: {
     home: {
       title: 'Rima’s morning',
-      body: 'Rima lives in Dhaka; her father is in Rangpur. One screen tells her how his day is going.',
+      body: 'Rima lives in Dhaka; her father, who has diabetes, is in Rangpur. Even from afar she can see whether he took his medicines.',
       hints: [
         'See last night’s missed dose at the top.',
         'Check Abba’s medicines for today.',
@@ -118,7 +118,7 @@ export const tourEn: typeof tourBn = {
     },
     timeline: {
       title: 'The health timeline',
-      body: 'Every paper Abba has, in date order. Each kind of record keeps its own shape.',
+      body: 'Abba’s scattered papers, now on one timeline in date order. You can see which report led to which prescription.',
       hints: ['Point at or tap a record: the records linked to it light up.', 'See the blood sugar trend below.'],
     },
     record: {
@@ -131,11 +131,11 @@ export const tourEn: typeof tourBn = {
     },
     explain: {
       title: 'Explained in plain words',
-      body: 'The prescription in plain Bangla, read aloud. Every sentence points to the fact it came from.',
+      body: 'Abba cannot read his prescription. Here it is in plain words, read aloud. Every sentence points to the fact it came from.',
       hints: ['Press “{{listen}}”.', 'Follow the numbers to the list of facts below.'],
     },
     family: {
-      title: 'The family, in one place',
+      title: 'Family care, near or far',
       body: 'Who took their medicines, and who can see what. A tick on Abba’s phone shows up on Rima’s.',
       hints: [
         'Press “{{late}}” on last night’s dose.',
@@ -144,19 +144,19 @@ export const tourEn: typeof tourBn = {
       ],
     },
     blood: {
-      title: 'Blood in under a minute',
-      body: 'Four short steps and a timer. Each donor’s card says how their details were verified.',
+      title: 'Where the blood comes from',
+      body: 'A request takes under a minute. Each donor’s card shows their blood group, last donation and screening answers.',
       hints: ['Fill in the request and find donors.', 'Open a donor’s provenance card.'],
     },
     access: {
-      title: 'The app reshapes itself',
-      body: 'Each setting restyles the whole app at once. Nothing is ever said by colour alone.',
+      title: 'Easy for everyone in the family',
+      body: 'So that older people, and people who see poorly or cannot read, can follow their own health. Each setting changes the whole app.',
       hints: ['Change the “{{theme}}”.', 'Make the “{{textSize}}” larger.', 'Try “{{simple}}”.'],
     },
   },
   closing: {
     title: 'That was the core flow',
-    body: 'From a paper prescription to a family that stays in step. There is more to look at.',
+    body: 'Paper to timeline, jargon to understanding, person to family: those three bridges are MediBridge. There is more to look at.',
     more: 'More to try',
     nabila: 'Nabila, a blood donor',
     shahed: 'Shahed, with a Bridge Pack for a doctor',
