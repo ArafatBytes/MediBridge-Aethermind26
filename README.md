@@ -109,7 +109,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 
 **Other media**
 
-- The logo and app icons show the 3D Doel with a stethoscope and prescription in front of a medical cross. They are rendered from our own model (`web/src/assets/doel/doel.glb`) and composed with a script written with Claude Code.
+- The logo and app icons show Doel in a doctor's coat. The bird is `Assets/Mascot Asset Library/7 Basic 2.png`, which is AI-generated (see the table above); the coat and the medical cross were drawn over it as SVG with Claude Code.
 - The demo Google sign-in button uses the official locally bundled mark. [Google Identity branding guidelines](https://developers.google.com/identity/branding-guidelines)
 - The social preview image (`web/public/og.png`) was drawn as an HTML page with the logo, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
 - The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.
