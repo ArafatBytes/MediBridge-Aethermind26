@@ -4,9 +4,9 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 | | |
 |---|---|
-| **Last updated** | Wed 2 Dec 2026 |
+| **Last updated** | Thu 3 Dec 2026 |
 | **Current phase** | Phase 1: Round 1 mock-up, deck and video (due **Sat 5 Dec**) |
-| **Live mock-up** | Not deployed yet (connect the repo to Vercel or Netlify with root directory `web`) |
+| **Live mock-up** | https://medibridge-tan-three.vercel.app (Vercel, deployed from `main`) |
 | **Code rule in force** | Frontend mock-up and docs only until 11 Dec, 12:00 PM ([plan §1](IMPLEMENTATION_PLAN.md#1-rules-and-dates-that-shape-the-plan)) |
 
 **Legend:** ✅ done · 🚧 in progress · ⏳ not started · 👥 team task (not code)
@@ -15,7 +15,7 @@ Tracks progress against the [implementation plan](IMPLEMENTATION_PLAN.md). Featu
 
 All five Round 1 screens, the guided tour and the four personas are built. What is left before the 5 Dec submission:
 
-1. Deploy (connect the repo to Vercel or Netlify with root directory `web`), then make `og:image` in `web/index.html` an absolute URL and add `og:url`
+1. Make the GitHub repository public, then make `og:image` in `web/index.html` an absolute URL and add `og:url`
 2. QA on real Android phones, including a real Bangla device voice and the focus sounds on headphones
 3. The team's checks listed under "For the team to double-check" below, especially the Bangla copy and the new medicines
 4. First-load JavaScript is about 263 KB gzipped against the plan's 200 KB budget (it was 254 KB at Screen 3). Most of it is React DOM, the router, i18next and Motion; trimming it means lazy-loading Motion and similar structural work
@@ -96,11 +96,11 @@ All five Round 1 screens, the guided tour and the four personas are built. What 
 - **Listen (AX-06):** when read-aloud or Simple Mode is on, a Listen button reads the screen aloud with the device's own voice, choosing Bangla or English per sentence. Only voices on the device are used, so nothing is sent to a server. With no voice, a toast says so and points to the explainer's read-along.
 - **Persona switcher (plan §5.10):** "View the app as" opens a sheet with Rima, Abba, Shahed and Nabila, each with their age, city and what you will see. Choosing one goes to their home. Abba turns on Simple Mode and read-aloud, and leaving him puts back the earlier settings. A strip says whose eyes you are seeing through, with "Back to Rima". The sheet also has "Restart the guided tour" and "Reset the demo". `?as=abba` and the other ids work in any link.
 
-**Welcome and demo accounts (SUP-01)**
+**Simulated login and registration (SUP-01)**
 
-The signed-out root offers registration, email sign-in and a simulated Google option. The bilingual forms include field validation, a password visibility control and a password reset preview. A successful entry opens the original Doel homepage. A visitor following an in-app link returns to that screen. The tab remembers its demo account. Form entries are discarded. Sign-out is available on the homepage and in the persona menu.
+The homepage is open to everyone, with a "Log in / Register" button in its navigation bar. It leads to the login screen, which links to registration and a password reset preview. Every account screen carries a notice that login, registration, Google sign-in and password reset are simulated, that no real account is created and that nothing is sent to a server.
 
-Email and Google registration require a sample Bangladesh NID. The form checks for 10, 13 or 17 digits in either Bangla or English and discards the number after entry. First-time sign-ins continue to registration. Returning demo accounts sign in directly. [Bangladesh government NID format reference](https://www.ytms.gov.bd/Home/ApplicationForm)
+Any made-up email and password work, on either screen, and the Google button enters in one tap. No NID number is asked for. The bilingual forms include field validation and a password visibility control, and form entries are discarded. Logging in opens Home; a visitor who followed an in-app link, or pressed "Take the guided tour", continues there. The tab remembers its demo account. Log out is on the homepage and in the persona menu.
 
 **Blood-network invitations (GRO-04)**
 
@@ -110,9 +110,9 @@ Invite appears in the main navigation and Doel asks for invitations on both side
 
 On Invite, staff and volunteers can select a partner organization and activate free demo Pro. The account remembers the organization on this device and shows its name in the persona menu. A 2D network diagram shows all 19 fictional partners, grouped into community NGOs, donor groups and social service teams. Selecting a partner highlights it in the diagram. Sponsorship and earned referral weeks are tracked separately.
 
-**Doel homepage (`/` after demo sign-in)**
+**Doel homepage (`/`)**
 - Visual language: editorial serif headlines (Instrument Serif for English, Tiro Bangla for Bangla), Geist for body text, soft studio-light gradients with faint light rays and film grain, glass cards and dark pill buttons with an arrow in a circle.
-- **Navigation:** a floating pill bar that turns to glass on scroll, with a sliding highlight on the section you are reading, a language toggle and "Try the demo". Phones get a full menu sheet.
+- **Navigation:** a floating pill bar that turns to glass on scroll, with a sliding highlight on the section you are reading, a language toggle and "Log in / Register" (after login, "Log out" and "Take the tour"). Phones get a full menu sheet.
 - **Hero:** the headline reveals word by word. Below it, a product stage: Rima's phone showing the Home screen, surrounded by floating cards (Abba's timeline, a dose-taken notification, the HbA1c result in plain words, a B+ blood request) and Doel. The cards drift with the mouse in layers, and the stage straightens as it scrolls into view.
 - **Feature marquee:** a dark strip of twelve features that pauses on hover.
 - **Three bridges:** five live cards using the real mock data and rules.
@@ -267,6 +267,7 @@ On Invite, staff and volunteers can select a partner organization and activate f
 
 | Date | Change |
 |---|---|
+| 3 Dec 2026 | The homepage opens first for everyone, with "Log in / Register" in its navigation bar. Login and registration no longer ask for an NID number, and every account screen says they are simulated |
 | 2 Dec 2026 | Integrated the interactive 3D Doel model, its page-specific poses and accessories, and the pose viewer on the design page. |
 | 2 Dec 2026 | Fixes after review: read-aloud uses only voices on the device; the explainer is offered only for prescriptions and for lab reports with measured values; sheets return focus to whatever opened them; on phones, keyboard focus stays clear of the dock on every screen; `/family` opened as another persona goes to their home; the Family ring counts doses as Home does; under reduced motion, stamps and the timeline card appear without fading. The newer screens' text now loads with the app, not on the landing page |
 | 2 Dec 2026 | The guided tour (eight steps and a closing card), "Take the guided tour" on the landing page, the social preview image and its meta tags |

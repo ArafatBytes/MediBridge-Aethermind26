@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router'
 import { useLocalized } from '@/i18n/useLocalized'
 import { AccessShowcase } from './AccessShowcase'
 import { Bridges } from './Bridges'
@@ -9,13 +10,15 @@ import { LandingNav } from './LandingNav'
 import { Marquee } from './Marquee'
 import { FinalCta, Footer, Impact } from './Outro'
 
-/** The original Doel homepage, shown after demo sign-in. */
+/** The Doel homepage: the first thing every visitor sees, logged in or not. */
 export function LandingPage() {
   const L = useLocalized()
   const main = useRef<HTMLElement>(null)
+  // Move focus after an in-app navigation only, so a first visit still starts at the skip link and the navigation.
+  const firstLoad = useLocation().key === 'default'
   useEffect(() => {
-    if (!window.location.hash) main.current?.focus({ preventScroll: true })
-  }, [])
+    if (!firstLoad && !window.location.hash) main.current?.focus({ preventScroll: true })
+  }, [firstLoad])
   return (
     <div className="lp relative min-h-dvh">
       <a

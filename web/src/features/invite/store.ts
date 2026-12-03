@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
-import { emptyBook, memberKey, type InviteBook } from './rules'
+import { emptyBook, type InviteBook } from './rules'
 
 const KEY = 'medibridge-invitations-v1'
 const useCache = create<{ book: InviteBook | null; failed: boolean }>(() => ({ book: null, failed: false }))
@@ -26,12 +26,6 @@ function readBook(): InviteBook {
     return stored ? (JSON.parse(stored) as InviteBook) : emptyBook()
   }
   return structuredClone(memory ?? emptyBook())
-}
-
-export function existingAccountKey(email?: string) {
-  const book = readBook()
-  const key = memberKey(book, email)
-  return book.members[key] ? key : null
 }
 
 /** Reserve a slot or credit a week in one exclusive read/modify/write operation. */

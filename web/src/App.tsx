@@ -16,16 +16,15 @@ const queryClient = new QueryClient({
 })
 
 const AccountPage = lazy(() => import('@/features/account/AccountPage'))
-const DoelHomepage = lazy(() => import('@/features/landing/LandingPage').then((m) => ({ default: m.LandingPage })))
 
 function AccountEntry({ mode }: { mode: AccountMode }) {
   const signedIn = useDemoAccess((s) => s.signedIn)
   const { state, search } = useLocation()
   const referral = referralFrom(search)
-  if (signedIn && mode !== 'welcome') return <Navigate replace to={referral ? joinPath(referral) : accountDestination(state)} />
+  if (signedIn) return <Navigate replace to={referral ? joinPath(referral) : accountDestination(state)} />
   return (
     <Suspense fallback={<PageLoader />}>
-      {signedIn ? <DoelHomepage /> : <AccountPage key={mode} mode={mode} />}
+      <AccountPage key={mode} mode={mode} />
     </Suspense>
   )
 }
@@ -48,7 +47,10 @@ const router = createBrowserRouter([
     Component: RootLayout,
     HydrateFallback: PageLoader,
     children: [
-      { index: true, element: <AccountEntry mode="welcome" /> },
+      {
+        index: true,
+        lazy: () => import('@/features/landing/LandingPage').then((m) => ({ Component: m.LandingPage })),
+      },
       { path: 'login', element: <AccountEntry mode="login" /> },
       { path: 'register', element: <AccountEntry mode="register" /> },
       { path: 'forgot-password', element: <AccountEntry mode="reset" /> },
