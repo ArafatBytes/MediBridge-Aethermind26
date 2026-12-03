@@ -501,7 +501,7 @@ Steps 1–4 are the team's own code, official datasets and fixed rules. Step 5 i
 - **GRO-01 · At the point of paper.** A QR code on the diagnostic centre's report envelope or at the pharmacy counter: *"Scan to keep this report forever."*
 - **GRO-02 · Through people who already organise patients:** diabetic associations, thalassaemia foundations and university blood clubs.
 - **GRO-03 · Through the children who pay:** sons and daughters in Dhaka or abroad who want to look after parents at home.
-- **GRO-04 · Blood-network invitations.** Doel invites people to grow Blood Bridge. An account can issue five invitations per calendar month. Each new member who registers through the link and opts into the network earns the sender seven days of Pro.
+- **GRO-04 · Blood-network invitations.** Doel invites people to grow Blood Bridge. An account can issue five invitations per calendar month. Each new member who registers through the link and opts into the network earns the sender seven days of the Family plan.
 
 The pilot and QR onboarding at pharmacies and diagnostic centres are on the roadmap (RM-01, RM-06).
 

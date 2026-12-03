@@ -57,7 +57,7 @@ npm run dev        # open http://localhost:5173
 | `npm run build` | Type-checks and builds the production site into `web/dist` |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs ESLint, including the accessibility rules |
-| `npm run test:invites` | Checks invitation limits, consent, referral rewards and organization-sponsored Pro |
+| `npm run test:invites` | Checks invitation limits, consent, referral rewards and organization-sponsored Family plans |
 
 **Pages:**
 
@@ -73,7 +73,7 @@ npm run dev        # open http://localhost:5173
 | `/family` | Screen 3: the family dashboard |
 | `/blood/request` | Screen 4: a blood request with ranked donors |
 | `/blood` | The donor's side of Blood Bridge (as Nabila) |
-| `/invite` | Doel’s invitations, referral rewards, free Pro through a partner organization and a 2D map of the demo network |
+| `/invite` | Doel’s invitations, referral rewards, a free Family plan through a partner organization and a 2D map of the demo network |
 | `/join/:code` | A friend’s invitation to register and opt into the blood network |
 | `/settings/accessibility` | Screen 5: the accessibility panel |
 | `/add` | Adding a paper record (simulated) |
@@ -85,7 +85,7 @@ Add `?as=abba`, `?as=shahed` or `?as=nabila` to any in-app link to see it throug
 
 Login and registration are simulated. Press **Demo login** to enter; the email and password fields can stay empty. Logging in opens the app at `/home`. The tab remembers its demo account. The browser stores anonymous identifiers for referral tracking and discards the email and password entries. An in-app link, including the guided tour, resumes after login. Shared Bridge Packs, invitation links and the design page open directly.
 
-**Blood-network invitations.** Each account can create five single-use invitation links per Bangladesh calendar month. When a new invited member registers and opts into the network, the sender earns seven days of demo Pro. Further weeks extend an active plan. The frontend credits same-browser referrals automatically. Friends using separate devices can return a confirmation link to the sender’s issuing browser.
+**Blood-network invitations.** Each account can create five single-use invitation links per Bangladesh calendar month. When a new invited member registers and opts into the network, the sender earns seven days of the demo Family plan. Further weeks extend an active plan. The frontend credits same-browser referrals automatically. Friends using separate devices can return a confirmation link to the sender’s issuing browser.
 
 **Deploying:** on Vercel or Netlify, set the project's root directory to `web`. The single-page-app rewrites are already in `web/vercel.json` and `web/public/_redirects`.
 

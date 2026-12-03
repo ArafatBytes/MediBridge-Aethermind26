@@ -109,11 +109,11 @@ The homepage is open to everyone, with a "Log in / Register" button in its navig
 
 **Blood-network invitations (GRO-04)**
 
-Invite appears in the main navigation and Doel asks for invitations on both sides of Blood Bridge and on the Simple Mode home. Each demo account has five link slots per Bangladesh calendar month. Registration and voluntary network opt-in through a single-use link earn the sender seven days of Pro. The Invite page and the persona menu show active Pro access. Browser storage keeps allowances and rewards across reloads. Web Locks coordinate tabs on HTTPS and localhost. A recipient on another device can share a confirmation back to the issuing browser. Production account verification and billing belong to the backend phase.
+Invite appears in the main navigation and Doel asks for invitations on both sides of Blood Bridge and on the Simple Mode home. Each demo account has five link slots per Bangladesh calendar month. Registration and voluntary network opt-in through a single-use link earn the sender seven days of the Family plan. The Invite page and the persona menu show active Family plan access. Browser storage keeps allowances and rewards across reloads. Web Locks coordinate tabs on HTTPS and localhost. A recipient on another device can share a confirmation back to the issuing browser. Production account verification and billing belong to the backend phase.
 
-**Organization-sponsored Pro (PAY-06)**
+**Organization-sponsored Family plan (PAY-06)**
 
-On Invite, staff and volunteers can select a partner organization and activate free demo Pro. The account remembers the organization on this device and shows its name in the persona menu. A 2D network diagram shows all 19 fictional partners, grouped into community NGOs, donor groups and social service teams. Selecting a partner highlights it in the diagram. Sponsorship and earned referral weeks are tracked separately.
+On Invite, staff and volunteers can select a partner organization and activate a free demo Family plan. The account remembers the organization on this device and shows its name in the persona menu. A 2D network diagram shows all 19 fictional partners, grouped into community NGOs, donor groups and social service teams. Selecting a partner highlights it in the diagram. Sponsorship and earned referral weeks are tracked separately.
 
 **Doel homepage (`/`)**
 - Visual language: editorial serif headlines (Instrument Serif for English, Tiro Bangla for Bangla), Geist for body text, soft studio-light gradients with faint light rays and film grain, glass cards and dark pill buttons with an arrow in a circle.
@@ -272,7 +272,7 @@ On Invite, staff and volunteers can select a partner organization and activate f
 
 | Date | Change |
 |---|---|
-| 3 Dec 2026 | Wording reworked against the proposal, in Bangla and English: the homepage, page introductions, guided tour and invitations now lead with the family health timeline, with blood as a supporting service. The homepage no longer says handwriting is read automatically |
+| 3 Dec 2026 | Wording reworked against the proposal, in Bangla and English: the homepage, page introductions, guided tour and invitations now lead with the family health timeline, with blood as a supporting service. The "Pro" plan in the invitations is now the proposal's Family plan. The homepage no longer says handwriting is read automatically |
 | 3 Dec 2026 | "Demo login" that needs nothing typed; a loading screen on which Doel is drawn from the feet up; a skeleton for every screen; and the 3D timeline in the app's own light look, following all six themes |
 | 3 Dec 2026 | A new logo for the app, browser tab, installed app icon and link preview: Doel in a doctor's coat, with a stethoscope and a medical cross on the sleeve. On phones the logo replaces the moving Doel in the top bar |
 | 3 Dec 2026 | The timeline is now a 3D graph on phones and desktop. Added a web app manifest. Fixed the cut-off "How it works" section on phones and the oversized Bangla titles on the account screens |
