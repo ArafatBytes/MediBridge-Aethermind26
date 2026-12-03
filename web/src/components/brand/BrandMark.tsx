@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import logo from '@/assets/brand/logo.svg'
+import logo from '@/assets/brand/logo.webp'
 import { cn } from '@/lib/cn'
 
-/** The logo: a doel in its own dark-and-light markings, with a medical cross on its breast. The 3D Doel is the guide inside the app. */
+/** The logo: the 3D Doel, full figure with stethoscope and prescription, in front of a medical cross. */
 export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
     <img
