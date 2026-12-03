@@ -16,7 +16,7 @@ const fieldsByMode: Record<AccountMode, Field[]> = {
 
 interface FormProps {
   mode: AccountMode
-  onSuccess: (email: string) => void
+  onSuccess: (email?: string) => void
   busy: boolean
 }
 
@@ -27,6 +27,7 @@ export function AccountForm({ mode, onSuccess, busy }: FormProps) {
   const [errors, setErrors] = useState<Errors>({})
   const register = mode === 'register'
   const reset = mode === 'reset'
+  const demo = mode === 'login'
   const fields = fieldsByMode[mode]
   const placeholders: Partial<Record<Field, string>> = {
     name: L(ACCOUNT.nameExample),
@@ -36,6 +37,12 @@ export function AccountForm({ mode, onSuccess, busy }: FormProps) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (busy) return
+    if (demo) {
+      // Nothing typed here can stand between a visitor and the demo. An email only picks which demo account opens.
+      const email = (event.currentTarget.elements.namedItem('email') as HTMLInputElement).value.trim()
+      onSuccess(email || undefined)
+      return
+    }
     const next: Errors = {}
     let firstInvalid: HTMLInputElement | undefined
     for (const field of fields) {
@@ -64,7 +71,10 @@ export function AccountForm({ mode, onSuccess, busy }: FormProps) {
         return (
           <div key={field} className="account-field">
             <div className="account-label-row">
-              <label htmlFor={id}>{L(ACCOUNT[field])}</label>
+              <label htmlFor={id}>
+                {L(ACCOUNT[field])}
+                {demo && <span className="font-normal text-muted"> {L(ACCOUNT.optional)}</span>}
+              </label>
               {password && !register && <Link to={'/forgot-password' + search} state={state}>{L(ACCOUNT.forgot)}</Link>}
             </div>
             <div className="account-input-wrap">
@@ -74,7 +84,7 @@ export function AccountForm({ mode, onSuccess, busy }: FormProps) {
                 type={password ? (visible ? 'text' : 'password') : field === 'email' ? 'email' : 'text'}
                 autoComplete={password ? (register ? 'new-password' : 'current-password') : field}
                 placeholder={placeholders[field]}
-                required
+                required={!demo}
                 minLength={password && register ? 8 : undefined}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? id + '-error' : hint ? id + '-hint' : undefined}
@@ -98,7 +108,7 @@ export function AccountForm({ mode, onSuccess, busy }: FormProps) {
         )
       })}
       <Button type="submit" size="lg" className="account-submit" disabled={busy}>
-        {L(register ? ACCOUNT.create : reset ? ACCOUNT.resetAction : ACCOUNT.signIn)}
+        {L(register ? ACCOUNT.create : reset ? ACCOUNT.resetAction : ACCOUNT.demoLogin)}
         <ArrowRight aria-hidden />
       </Button>
     </form>
