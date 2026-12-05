@@ -10,7 +10,7 @@
 
 </div>
 
-> **This is the Round 1 prototype.** Under the Aethermind 2026 rules, this repository holds only the static frontend mock-up and documentation until **11 December 2026, 12:00 PM**. It has no backend, database, API or AI code yet. Every patient and record in the prototype is invented.
+> **This is the Round 1 prototype.** Under the Aethermind 2026 rules, this repository holds only the static frontend mock-up, the source of the demo video and documentation until **11 December 2026, 12:00 PM**. The app has no backend, database, API or AI code yet. The demo video's narration was made with an AI voice model, listed under [AI and third-party tools](#ai-and-third-party-tools). Every patient and record in the prototype is invented.
 
 ## What MediBridge does
 
@@ -32,13 +32,15 @@ MediBridge is a web app for Bangladeshi families. It:
 - [Feature list](docs/FEATURES.md): every feature, numbered (`TL-09`, `BB-06` and so on)
 - [Implementation plan](docs/IMPLEMENTATION_PLAN.md): the phases from Round 1 to Demo Day
 - [Implementation status](docs/IMPLEMENTATION_STATUS.md): what is built so far, updated with every change
+- [Demo video](DEMO-VIDEO/README.md): what the video shows, how to render it and how it was made
 
 ## Repository layout
 
 ```
-Assets/ Doel mascot artwork (AI-generated, labelled)
-docs/   Feature list, implementation plan and implementation status
-web/    The frontend: React, TypeScript, Vite and Tailwind CSS
+Assets/      Doel mascot artwork (AI-generated, labelled)
+DEMO-VIDEO/  The demo video's source: a Remotion project
+docs/        Feature list, implementation plan and implementation status
+web/         The frontend: React, TypeScript, Vite and Tailwind CSS
 ```
 
 ## Run the prototype locally
@@ -89,6 +91,18 @@ Login and registration are simulated. Press **Demo login** to enter; the email a
 
 **Deploying:** on Vercel or Netlify, set the project's root directory to `web`. The single-page-app rewrites are already in `web/vercel.json` and `web/public/_redirects`.
 
+## Render the demo video
+
+The demo video (2 minutes 57 seconds) is code, so the rendered file is not stored in this repository.
+
+```bash
+cd DEMO-VIDEO
+npm install
+npm run render     # writes DEMO-VIDEO/out/medibridge-demo.mp4
+```
+
+Every phone in it shows a screenshot of the deployed prototype. [DEMO-VIDEO/README.md](DEMO-VIDEO/README.md) says which features in the narration are planned and not yet built.
+
 ## AI and third-party tools
 
 Rulebook §7.2 asks every team to list each AI tool, outside API and open-source tool it uses. This section is updated with every change.
@@ -97,9 +111,11 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 
 | Tool | What it is used for |
 |---|---|
-| Claude Code (Anthropic) | Helping write the planning documents and the frontend code |
+| Claude Code (Anthropic) | Helping write the planning documents, the frontend code, and the demo video's code and narration script |
 | Codex (OpenAI) | Helping author the interactive 3D Doel, the account screens and blood-network invitations |
 | ChatGPT image generation (OpenAI) | The Doel mascot art in `Assets/Mascot Asset Library/`, labelled as AI-generated in `Assets/README.md` |
+| Kokoro-82M text-to-speech (via kokoro-js), voice "af_heart" | The narrator's voice in the demo video. It is AI-generated speech, made on the team's own computer; no text is sent to a service. |
+| Whisper base.en speech recognition (via transformers.js) | Only to check the demo video's narration, by transcribing the generated speech. Nothing from it appears in the video. |
 
 **Planned for the build phase from 11 December, and not used yet:** Gemini 3 Flash or Google Vision to read documents and write plain-Bangla text, a Bengali text-to-speech service, and whisper-large-v3-turbo-bn for Bangla speech recognition.
 
@@ -115,6 +131,7 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 - The social preview image (`web/public/og.png`) was drawn as an HTML page with the logo, the brand colours and the bundled fonts, then rendered to PNG with Playwright.
 - The focus sounds (white, pink and brown noise, and rain) are generated in the browser with the Web Audio API; there are no recordings.
 - The sample "scans" of papers are drawn as SVG.
+- The demo video (`DEMO-VIDEO/`) is built from screenshots of the deployed prototype, the Doel artwork above and the app's own fonts. Its narrator's voice is AI-generated (Kokoro, in the table above). Its background music is not a recording: `DEMO-VIDEO/scripts/generate-music.mjs` computes every sample.
 
 **Open-source tools**
 
@@ -138,7 +155,11 @@ Rulebook §7.2 asks every team to list each AI tool, outside API and open-source
 | clsx and tailwind-merge | MIT | Combining class names |
 | Geist, Instrument Serif, Tiro Bangla, Hind Siliguri, Anek Bangla and OpenDyslexic fonts (via Fontsource) | SIL Open Font License | Body text, editorial headings in English and Bangla, and the dyslexia-friendly option |
 | ESLint, typescript-eslint, eslint-plugin-jsx-a11y, eslint-plugin-react-hooks | MIT | Code and accessibility linting |
-| Playwright and axe-core | Apache-2.0 / MPL-2.0 | Screenshots and automated accessibility checks during development, and rendering the social preview image |
+| Playwright and axe-core | Apache-2.0 / MPL-2.0 | Screenshots and automated accessibility checks during development, rendering the social preview image, and taking the demo video's screenshots |
+| Remotion | Remotion Licence (some packages MIT) | Composing and rendering the demo video. Some organisations need a company licence: [read the terms](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) |
+| kokoro-js and transformers.js | Apache-2.0 | Running the demo video's voice model, and the speech recognition that checks it |
+| Pillow | MIT-CMU | Joining the demo video's screenshots of long pages |
+| FFmpeg | LGPL/GPL | Converting the demo video's music to MP3 |
 
 ## Licence
 
