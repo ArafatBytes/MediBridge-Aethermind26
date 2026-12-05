@@ -1,0 +1,143 @@
+{
+  "__gain": 1.6793431657639895,
+  "intro-1": {
+    "scene": "intro",
+    "text": "Meet Doel, your family's health companion, named after Bangladesh's national bird.",
+    "seconds": 5.159
+  },
+  "intro-2": {
+    "scene": "intro",
+    "text": "This is MediBridge, by Team Apocalypse: one health timeline for the whole family, explained in plain Bangla.",
+    "seconds": 6.878
+  },
+  "problem-1": {
+    "scene": "problem",
+    "text": "In Bangladesh, a family's medical history lives in a drawer of paper. Files get lost, and tests get repeated.",
+    "seconds": 7.376
+  },
+  "problem-2": {
+    "scene": "problem",
+    "text": "Four in ten chronic-disease patients have limited health literacy. Doses get missed.",
+    "seconds": 5.233
+  },
+  "problem-3": {
+    "scene": "problem",
+    "text": "And when blood is needed, families turn to strangers.",
+    "seconds": 3.095
+  },
+  "bridges-1": {
+    "scene": "bridges",
+    "text": "MediBridge builds three bridges: from paper to a timeline, from jargon to understanding, and from coping alone to a family caring together.",
+    "seconds": 9.405
+  },
+  "timeline-1": {
+    "scene": "timeline",
+    "text": "Start with a photo. Any prescription or lab report becomes a point on one visual health timeline.",
+    "seconds": 6.117
+  },
+  "timeline-2": {
+    "scene": "timeline",
+    "text": "Every record type has its own shape and colour, and related records are linked.",
+    "seconds": 4.378
+  },
+  "timeline-3": {
+    "scene": "timeline",
+    "text": "Medicines are checked against the national drug registry, and abnormal values are flagged.",
+    "seconds": 5.192
+  },
+  "explain-1": {
+    "scene": "explain",
+    "text": "Tap any record, and Doel explains it in plain Bangla, read aloud sentence by sentence.",
+    "seconds": 5.719
+  },
+  "explain-2": {
+    "scene": "explain",
+    "text": "Picture schedules show a sun for morning and a moon for night, with questions to ask your doctor.",
+    "seconds": 5.363
+  },
+  "family-1": {
+    "scene": "family",
+    "text": "Reminders arrive at every dose time, and each dose is ticked off as it is taken.",
+    "seconds": 4.934
+  },
+  "family-2": {
+    "scene": "family",
+    "text": "So a daughter in Dhaka can see that her father back home took his medicine, and she is alerted if a dose is missed.",
+    "seconds": 6.574
+  },
+  "family-3": {
+    "scene": "family",
+    "text": "With consent, family links also prompt relatives to screen for hereditary conditions.",
+    "seconds": 5.267
+  },
+  "blood-1": {
+    "scene": "blood",
+    "text": "When blood is needed, Blood Bridge ranks compatible donors nearby by distance, eligibility and reliability.",
+    "seconds": 6.989
+  },
+  "blood-2": {
+    "scene": "blood",
+    "text": "Every donor card shows a verified blood group and donation history. It is always free, and no money ever changes hands.",
+    "seconds": 7.727
+  },
+  "more-1": {
+    "scene": "more",
+    "text": "Travelling for treatment? The Bridge Pack puts a whole history on one page, with every brand mapped to its generic name, shared by QR code.",
+    "seconds": 8.875
+  },
+  "more-2": {
+    "scene": "more",
+    "text": "Plus a free emergency card, a care finder, and lessons for living well.",
+    "seconds": 4.244
+  },
+  "inclusive-1": {
+    "scene": "inclusive",
+    "text": "And MediBridge is built for everyone.",
+    "seconds": 2.151
+  },
+  "inclusive-2": {
+    "scene": "inclusive",
+    "text": "Simple Mode gives older users large buttons and one action per screen.",
+    "seconds": 4.556
+  },
+  "inclusive-3": {
+    "scene": "inclusive",
+    "text": "For people who cannot read, every screen can be read aloud, and voice questions are coming next.",
+    "seconds": 5.514
+  },
+  "inclusive-4": {
+    "scene": "inclusive",
+    "text": "For colour blindness, there are three colour-safe themes, and shapes carry the meaning, never colour alone.",
+    "seconds": 5.75
+  },
+  "inclusive-5": {
+    "scene": "inclusive",
+    "text": "Text grows to two hundred percent, with high contrast, a dyslexia-friendly font, Focus Mode and reduced motion.",
+    "seconds": 7.257
+  },
+  "inclusive-6": {
+    "scene": "inclusive",
+    "text": "And it works fully by keyboard and screen reader, in Bangla and in English.",
+    "seconds": 4.243
+  },
+  "trust-1": {
+    "scene": "trust",
+    "text": "Rules and official data decide what is true. The AI only puts it into words, and must cite a fact or decline.",
+    "seconds": 7.287
+  },
+  "trust-2": {
+    "scene": "trust",
+    "text": "Doel never diagnoses, never changes a dose, and your records always stay yours.",
+    "seconds": 5.167
+  },
+  "outro-1": {
+    "scene": "outro",
+    "text": "MediBridge. Your family's health, in one place.",
+    "seconds": 2.72
+  },
+  "outro-2": {
+    "scene": "outro",
+    "text": "Made with care, by Team Apocalypse.",
+    "seconds": 2.153
+  }
+}
