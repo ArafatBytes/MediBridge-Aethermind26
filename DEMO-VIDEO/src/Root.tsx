@@ -11,8 +11,9 @@ import { Outro } from "./scenes/Outro";
 import { Problem } from "./scenes/Problem";
 import { Timeline } from "./scenes/Timeline";
 import { Trust } from "./scenes/Trust";
+import { ThumbnailDoel, ThumbnailEveryone, ThumbnailPapers, ThumbnailScreens } from "./Thumbnails";
 
-// The film, then each scene on its own so it can be opened and edited by itself.
+// The film, each scene on its own so it can be opened and edited by itself, and the cover images.
 export const RemotionRoot = () => {
   return (
     <>
@@ -29,6 +30,12 @@ export const RemotionRoot = () => {
         <Composition id="Inclusive" component={Inclusive} width={1920} height={1080} fps={30} durationInFrames={985} />
         <Composition id="Trust" component={Trust} width={1920} height={1080} fps={30} durationInFrames={429} />
         <Composition id="Outro" component={Outro} width={1920} height={1080} fps={30} durationInFrames={293} />
+      </Folder>
+      <Folder name="Thumbnails">
+        <Composition id="Thumbnail-Doel" component={ThumbnailDoel} width={1920} height={1080} fps={30} durationInFrames={240} />
+        <Composition id="Thumbnail-Papers" component={ThumbnailPapers} width={1920} height={1080} fps={30} durationInFrames={240} />
+        <Composition id="Thumbnail-Screens" component={ThumbnailScreens} width={1920} height={1080} fps={30} durationInFrames={240} />
+        <Composition id="Thumbnail-Everyone" component={ThumbnailEveryone} width={1920} height={1080} fps={30} durationInFrames={240} />
       </Folder>
     </>
   );

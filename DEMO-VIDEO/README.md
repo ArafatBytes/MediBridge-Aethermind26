@@ -50,7 +50,8 @@ The first render downloads the browser Remotion draws with. After that, renderin
 ```
 src/
   MediBridgeDemo.tsx   the film: eleven scenes in order, plus the music
-  Root.tsx             registers the film, and each scene on its own
+  Root.tsx             registers the film, each scene on its own, and the covers
+  Thumbnails.tsx       four cover images, built from the same components
   scenes/              one file per scene, with its voice lines and captions
   components/          the phone, Doel, headlines, chips, cards and captions
   fonts.ts             loads the app's typefaces from public/fonts
@@ -60,7 +61,8 @@ public/
   voice/               the narration, one file per sentence, and its timings
   audio/music.mp3      the background music
   fonts/               Geist, Instrument Serif, Hind Siliguri and Tiro Bangla
-scripts/               how the screenshots, voice and music were made
+scripts/               how the screenshots, voice, music and covers were made
+thumbnails/            the four cover images, 1920 x 1080
 ```
 
 Each scene holds its own narration and captions, so moving or trimming a scene in Studio keeps its sound with it. Neighbouring scenes cross-fade over 15 frames.
@@ -73,6 +75,7 @@ Each scene holds its own narration and captions, so moving or trimming a scene i
 | The narration | Edit `scripts/narration.mjs`, then follow the steps below |
 | The screenshots | `npm run screens` (needs Python with `playwright` and `pillow`). It skips screens that already exist; name one to capture it again: `npm run screens -- https://medibridge-tan-three.vercel.app home` |
 | The music | Edit `scripts/generate-music.mjs`, then `npm run music` |
+| The cover images | Edit `src/Thumbnails.tsx`, then `npm run thumbnails` |
 | Check a change without a full render | `npm run frames -- some-folder Intro:200,420 Blood:340` writes those frames, at half size, into `some-folder` |
 
 **After changing the narration:**
@@ -86,7 +89,7 @@ Names the voice would mispronounce have a phonetic spelling in `narration.mjs` (
 
 ## AI and third-party tools used for the video
 
-Rulebook §7.2 asks for every AI tool, outside API and open-source tool. These are the ones this folder adds; **the main [README](../README.md) should list them too.**
+Rulebook §7.2 asks for every AI tool, outside API and open-source tool. These are the ones this folder adds. The main [README](../README.md) lists them too; keep the two in step.
 
 **AI tools**
 
