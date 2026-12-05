@@ -20,7 +20,7 @@ import { Trust } from "./scenes/Trust";
  * Each scene carries its own voice lines and captions, so moving or trimming a
  * scene keeps its sound with it. Neighbouring scenes cross-fade over 15 frames,
  * so the film is the sum of the scene lengths minus 10 x 15 frames:
- * 5,301 frames, or 176.7 seconds at 30 frames a second.
+ * 5,308 frames, or 176.9 seconds at 30 frames a second.
  */
 export const MediBridgeDemo = () => {
   const frame = useCurrentFrame();
@@ -28,7 +28,7 @@ export const MediBridgeDemo = () => {
   return (
     <>
       <TransitionSeries>
-        <TransitionSeries.Sequence name="1 · Meet Doel" durationInFrames={441}>
+        <TransitionSeries.Sequence name="1 · Meet Doel" durationInFrames={448}>
           <Intro />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: 15 })} />

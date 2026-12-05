@@ -2,7 +2,7 @@
 
 The demo video for MediBridge by **Team_Apocalypse** (Aethermind 2026, Track 2.2 Medical & Healthcare).
 
-- **Length:** 2 minutes 57 seconds (5,301 frames at 30 frames a second), inside the 3-minute limit
+- **Length:** 2 minutes 57 seconds (5,308 frames at 30 frames a second), inside the 3-minute limit
 - **Size:** 1920 × 1080
 - **Sound:** a female narrator, soft background music, and captions for every spoken line
 - **Built with:** [Remotion](https://www.remotion.dev), which makes video from React code

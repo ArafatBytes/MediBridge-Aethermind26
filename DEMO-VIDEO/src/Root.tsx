@@ -16,9 +16,9 @@ import { Trust } from "./scenes/Trust";
 export const RemotionRoot = () => {
   return (
     <>
-      <Composition id="MediBridgeDemo" component={MediBridgeDemo} width={1920} height={1080} fps={30} durationInFrames={5301} />
+      <Composition id="MediBridgeDemo" component={MediBridgeDemo} width={1920} height={1080} fps={30} durationInFrames={5308} />
       <Folder name="Scenes">
-        <Composition id="Intro" component={Intro} width={1920} height={1080} fps={30} durationInFrames={441} />
+        <Composition id="Intro" component={Intro} width={1920} height={1080} fps={30} durationInFrames={448} />
         <Composition id="Problem" component={Problem} width={1920} height={1080} fps={30} durationInFrames={537} />
         <Composition id="Bridges" component={Bridges} width={1920} height={1080} fps={30} durationInFrames={326} />
         <Composition id="Timeline" component={Timeline} width={1920} height={1080} fps={30} durationInFrames={537} />

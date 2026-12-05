@@ -7,8 +7,8 @@
   },
   "intro-2": {
     "scene": "intro",
-    "text": "This is MediBridge, by Team Apocalypse: one health timeline for the whole family, explained in plain Bangla.",
-    "seconds": 6.878
+    "text": "This is MediBridge, by Team Apocalypse: one health timeline for the whole family, explained in English and Bangla.",
+    "seconds": 7.128
   },
   "problem-1": {
     "scene": "problem",

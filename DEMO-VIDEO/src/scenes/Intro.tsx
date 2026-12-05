@@ -58,8 +58,8 @@ const IntroInner = () => {
           From loose papers to one health timeline for the whole family.
         </Headline>
 
-        <Lede name="Plain Bangla" from={362} style={{ marginTop: 26, fontSize: 42 }}>
-          Explained in plain Bangla, by text and voice.
+        <Lede name="English and Bangla" from={362} style={{ marginTop: 26, fontSize: 38 }}>
+          Explained in English and Bangla, by text and voice.
         </Lede>
       </div>
 
@@ -85,11 +85,11 @@ const IntroInner = () => {
         <Subtitle from={211} durationInFrames={76}>
           This is MediBridge, by Team Apocalypse:
         </Subtitle>
-        <Subtitle from={287} durationInFrames={80}>
+        <Subtitle from={287} durationInFrames={74}>
           one health timeline for the whole family,
         </Subtitle>
-        <Subtitle from={367} durationInFrames={51}>
-          explained in plain Bangla.
+        <Subtitle from={361} durationInFrames={64}>
+          explained in English and Bangla.
         </Subtitle>
       </Track>
     </>

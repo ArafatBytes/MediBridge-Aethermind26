@@ -15,8 +15,8 @@ export const scenes = [
         say: "Meet Doh-el, your family's health companion, named after Bangladesh's national bird.",
       },
       {
-        text: "This is MediBridge, by Team Apocalypse: one health timeline for the whole family, explained in plain Bangla.",
-        say: "This is Medi Bridge, by Team Apocalypse: one health timeline for the whole family, explained in plain Bahngla.",
+        text: "This is MediBridge, by Team Apocalypse: one health timeline for the whole family, explained in English and Bangla.",
+        say: "This is Medi Bridge, by Team Apocalypse: one health timeline for the whole family, explained in English and Bahngla.",
       },
     ],
   },
